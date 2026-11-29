@@ -17,6 +17,7 @@
     "lint:fix": "oxlint --type-aware --fix .",
     "lint:css": "stylelint \"**/*.{ts,tsx}\" --ignore-path .gitignore",
     "test": "pnpm -r test",
+    "test:hooks": "node --test scripts/claude-hooks/guard-git-commands.test.mjs",
     "coverage": "pnpm -r --no-bail --if-present test:ci; status=$?; node scripts/coverage-summary.mjs; exit $status",
     "coverage:report": "node scripts/coverage-summary.mjs",
     "lint:colors": "./scripts/lint-colors.sh",
