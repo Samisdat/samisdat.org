@@ -31,13 +31,13 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2007",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "postcss-styled-syntax": "^0.7.4",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
-    "syncpack": "^15.3.3"
+    "syncpack": "^15.3.4"
   },
   "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621"
 }
