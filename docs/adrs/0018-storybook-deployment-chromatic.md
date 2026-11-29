@@ -33,3 +33,16 @@ nur statisches Hosting.
   Review-Schritt des Users.
 - Kostenlos im Free-Tier; bei Limit-Themen wäre der Fallback ein
   statisches Hosting des `build-storybook`-Artefakts.
+
+## Nachtrag 2026-11-29: nur manuelle Läufe
+
+Das Snapshot-Budget des Free-Tiers ist knapp. Der Workflow läuft deshalb
+nur noch manuell (`workflow_dispatch`), nicht mehr bei Push oder PR:
+
+- Auf einem Feature-Branch gestartet, liefert er die visuelle Regression
+  vor dem Merge.
+- Auf `main` gestartet, deployed er die Doku und schreibt die Baseline fort
+  (`autoAcceptChanges: main`).
+- Die gehosteten Stories sind so aktuell wie der letzte manuelle Lauf.
+- Die Dependabot-Ausnahme im Job entfällt, weil Dependabot den Workflow
+  nicht manuell starten kann.
