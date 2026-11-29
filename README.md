@@ -33,8 +33,8 @@ Dieses Projekt ist ein pnpm Workspace mit 5 Packages:
 # Dependencies installieren
 pnpm install
 
-# Library bauen (vor erstem dev empfohlen)
-pnpm build:lib
+# Panorama-Library und Farben bauen (vor erstem dev/storybook nötig, einmal pro Worktree)
+pnpm bootstrap
 ```
 
 **Deployment**: Siehe [docs/deployment.md](./docs/deployment.md) für Chromatic (Storybook), Vercel (Website) und npm (Library).

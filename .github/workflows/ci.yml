@@ -39,7 +39,7 @@ jobs:
         run: pnpm lint:tokens
 
       - name: Build panorama library
-        run: pnpm --filter @samisdat/wtal-panorama build:colors && pnpm build:lib
+        run: pnpm bootstrap
 
       - name: Lint and typecheck
         run: pnpm lint

@@ -53,7 +53,7 @@ jobs:
         run: pnpm --filter @samisdat/storybook exec playwright install chromium --with-deps
 
       - name: Build panorama library
-        run: pnpm --filter @samisdat/wtal-panorama build:colors && pnpm build:lib
+        run: pnpm bootstrap
 
       - name: Publish to Chromatic
         uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18.15.3

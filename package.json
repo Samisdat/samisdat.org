@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "bootstrap": "pnpm --filter @samisdat/wtal-panorama build:colors && pnpm build:lib",
     "build:lib": "pnpm --filter @samisdat/wtal-panorama build:lib",
     "dev:app": "pnpm --filter @samisdat/wtal-panorama dev",
     "dev:lib": "pnpm --filter @samisdat/wtal-panorama dev:lib",

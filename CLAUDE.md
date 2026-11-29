@@ -1,6 +1,6 @@
 # Dev server
 
-- Fresh worktrees have no built `@samisdat/wtal-panorama` (`dist` is missing). Run `pnpm build:lib` once before the first `pnpm dev`, otherwise pages that import it return a 500.
+- Fresh worktrees have no built `@samisdat/wtal-panorama` (`dist` is missing). Run `pnpm bootstrap` (`build:colors` + `build:lib`) once before the first `pnpm dev`, `pnpm storybook` or `pnpm build-storybook`, otherwise pages that import it return a 500 and Storybook cannot resolve `colors.css`.
 - Start the server only after `devs --here` reports none for this worktree (see the global dev server rule).
 
 # Commits und PRs
