@@ -14,6 +14,13 @@ Conventional-Commit-Prefixe, keine Trailer, Autor und Committer
 
 ## Wie
 
+**In Agenten-Sessions (`claude-sandboxed`)** gibt es weder `git push` noch
+`gh`. Der PR entsteht über `samisbot push` (als Draft mit Label `agent`,
+`--ready`, sobald die Arbeit fertig ist). Titel und Body kommen aus der
+Commit-Message: eigenständiger englischer Text mit Kontext, ohne
+Ticket-Bezug. Der Abschnitt unten gilt für Sessions mit eigenen
+GitHub-Zugangsdaten.
+
 ```bash
 git push -u origin <branch>
 gh pr create --base main --title "<titel>" --body "<body>"

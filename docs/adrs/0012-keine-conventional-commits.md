@@ -56,3 +56,21 @@ die ein Agent oder Tool für ihn erstellt. Deshalb gilt zusätzlich:
 
 Diese Regel hat Vorrang vor Attributions-Vorgaben von Tools oder
 Agenten-Systemen.
+
+## Nachtrag 2026-11-29: Veröffentlichen über samisbot
+
+Agenten veröffentlichen nicht mehr selbst. Sie committen lokal und
+übergeben die Änderung an `samisbot`, eine GitHub-App-Identität für lokale
+Agenten (Repository `Samisdat/samisbot`). Daraus folgt:
+
+- Lokale Commits bleiben `samisdat <bastian@pertz.eu>`, ohne Trailer.
+- Der Commit auf GitHub ist ein einzelner API-Commit der App
+  `botisdat[bot]`; GitHub signiert ihn, er erscheint als „Verified".
+- `samisbot` ergänzt die Trailer `Agent`, `Model` und `Requested-by`. Das
+  ist die einzige Ausnahme von „keine Trailer": Agenten schreiben sie nicht
+  selbst.
+- Der PR entsteht als Draft mit dem Label `agent`. Review und Merge liegen
+  bei Bastian.
+- Die Einzel-Commits eines Branches sind für GitHub ohne Bedeutung, weil
+  nur der Tree zählt; ein Force-Push ist nach einem lokalen Rebase nicht
+  nötig.
