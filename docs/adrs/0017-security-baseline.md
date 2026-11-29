@@ -56,7 +56,15 @@ in Teams Sinn ergibt.
 ## Konsequenzen
 
 - Dependabot erzeugt PRs; die laufen durch das CI-Gate und werden wie
-  alle PRs vom User per `scripts/merge-pr.sh` gemerged (ADR 0016).
+  alle PRs vom User per Squash-Merge im PR gemerged (ADR 0028, vorher
+  ADR 0016).
 - Push Protection kann False Positives blockieren — Bypass ist bewusst
   ein manueller Einzelfall-Schritt.
 - Umsetzungsplan: `docs/plan/SECURITY.md` (temporär, ADR 0013).
+
+## Nachtrag 2026-11-29
+
+Die Rulesets für `samisbot` verlangen auf `main` inzwischen einen PR mit
+einem Approval, den Check `samisbot/gate` und signierte Commits, und sie
+lassen nur Squash zu (ADR 0028). Die oben zurückgestellten Punkte „Required
+Reviews" und „Required Status Checks" gelten damit nicht mehr.

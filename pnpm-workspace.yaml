@@ -28,7 +28,7 @@ catalog:
   # React ecosystem - shared across all packages
   react: ^19.3.1
   react-dom: ^19.3.1
-  '@types/react': ^19.3.0
+  '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
 
   # Next.js
@@ -38,8 +38,8 @@ catalog:
   typescript: ^6.0.3
 
   # Linaria/wyw-in-js
-  '@linaria/core': ^8.3.0
-  '@linaria/react': ^8.3.0
+  '@linaria/core': ^8.4.0
+  '@linaria/react': ^8.4.0
   '@wyw-in-js/nextjs': ^2.7.2
   '@wyw-in-js/vite': ^2.7.2
 
@@ -64,9 +64,9 @@ catalog:
   '@types/node': ^26.6.6
 
   # Testing
-  vitest: ^5.1.1
-  '@vitest/browser-playwright': ^5.1.1
-  '@vitest/coverage-v8': ^5.1.1
+  vitest: ^5.1.2
+  '@vitest/browser-playwright': ^5.1.2
+  '@vitest/coverage-v8': ^5.1.2
   playwright: ^1.65.1
   '@testing-library/react': ^16.3.0
   '@testing-library/dom': ^10.4.0

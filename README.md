@@ -1,28 +1,28 @@
 # Blog Monorepo
 
-Dieses Projekt ist ein pnpm Workspace mit 5 Packages:
+This project is a pnpm workspace with 5 packages:
 
-- `packages/panorama` — npm Library (gebaut mit tsup, npm-publishable)
-- `packages/website` — Next.js Blog
-- `packages/ui-components` — UI-Komponenten (React/Linaria)
-- `packages/storybook` — Storybook (Stories, Tests, Chromatic)
-- `packages/tools` — Shared utilities (React hooks, helpers)
+- `packages/panorama` — npm library (built with tsup, publishable to npm)
+- `packages/website` — Next.js blog
+- `packages/ui-components` — UI components (React/Linaria)
+- `packages/storybook` — Storybook (stories, tests, Chromatic)
+- `packages/tools` — shared utilities (React hooks, helpers)
 
 ---
 
-## Struktur
+## Structure
 
 ```
 .
 ├── packages/
-│   ├── panorama/        (Library, npm-publishable)
-│   ├── website/         (Next.js App, blog)
-│   ├── ui-components/   (UI-Komponenten)
+│   ├── panorama/        (library, publishable to npm)
+│   ├── website/         (Next.js app, blog)
+│   ├── ui-components/   (UI components)
 │   ├── storybook/       (Storybook)
-│   └── tools/           (Shared utilities)
+│   └── tools/           (shared utilities)
 ├── pnpm-workspace.yaml
-├── package.json         (Root, Scripts)
-└── README.md            (diese Datei)
+├── package.json         (root, scripts)
+└── README.md            (this file)
 ```
 
 ---
@@ -30,118 +30,118 @@ Dieses Projekt ist ein pnpm Workspace mit 5 Packages:
 ## Setup
 
 ```bash
-# Dependencies installieren
+# Install dependencies
 pnpm install
 
-# Library bauen (vor erstem dev empfohlen)
-pnpm build:lib
+# Build the panorama library and its colors (required before the first dev/storybook run, once per worktree)
+pnpm bootstrap
 ```
 
-**Deployment**: Siehe [docs/deployment.md](./docs/deployment.md) für Chromatic (Storybook), Vercel (Website) und npm (Library).
+**Deployment**: see [docs/deployment.md](./docs/deployment.md) for Chromatic (Storybook), Vercel (website) and npm (library).
 
 ---
 
-## Root Scripts
+## Root scripts
 
 ```bash
-# Panorama Library bauen
+# Build the panorama library
 pnpm build:lib
 
-# Website dev (mit Turbopack)
+# Website dev (with Turbopack)
 pnpm dev
 
-# Alles bauen: panorama → website
+# Build everything: panorama → website
 pnpm build
 
 # Storybook dev
 pnpm storybook
 
-# Storybook bauen
+# Build Storybook
 pnpm build-storybook
 
-# Beide parallel: library + website
+# Both in parallel: library + website
 pnpm dev:all
 ```
 
 ---
 
-## npm vs pnpm Befehlsreferenz
+## npm vs pnpm command reference
 
-| Aufgabe                     | npm                              | pnpm                                |
-| --------------------------- | -------------------------------- | ----------------------------------- |
-| **Installation**            | `npm install`                    | `pnpm install`                      |
-|                             | `npm ci`                         | `pnpm install --frozen-lockfile`    |
-| **Packages hinzufügen**     | `npm install lodash`             | `pnpm add lodash`                   |
-|                             | `npm install -D vitest`          | `pnpm add -D vitest`                |
-|                             | `npm install -P react` (peer)    | `pnpm add -P react`                 |
-| **Packages entfernen**      | `npm uninstall lodash`           | `pnpm remove lodash`                |
-| **Aktualisieren**           | `npm update`                     | `pnpm update`                       |
-|                             | `npm update lodash --latest`     | `pnpm update lodash --latest`       |
-| **One-off Commands**        | `npx storybook@latest upgrade`   | `pnpm dlx storybook@latest upgrade` |
-| **Audit**                   | `npm audit`                      | `pnpm audit`                        |
-|                             | `npm audit fix`                  | `pnpm audit --fix`                  |
-| **Scripts laufen**          | `npm run build`                  | `pnpm build`                        |
-| **Monorepo: ein Package**   | `npm run build -w packages/blog` | `pnpm --filter blog build`          |
-| **Monorepo: alle Packages** | `npm run build --workspaces`     | `pnpm -r build`                     |
-| **List/Info**               | `npm list lodash`                | `pnpm list lodash`                  |
-|                             | `npm view lodash`                | `pnpm info lodash`                  |
-| **Cache löschen**           | `npm cache clean --force`        | `pnpm store prune`                  |
-| **Global installl**         | `npm install -g typescript`      | `pnpm add -g typescript`            |
+| Task                       | npm                              | pnpm                                |
+| -------------------------- | -------------------------------- | ----------------------------------- |
+| **Install**                | `npm install`                    | `pnpm install`                      |
+|                            | `npm ci`                         | `pnpm install --frozen-lockfile`    |
+| **Add packages**           | `npm install lodash`             | `pnpm add lodash`                   |
+|                            | `npm install -D vitest`          | `pnpm add -D vitest`                |
+|                            | `npm install -P react` (peer)    | `pnpm add -P react`                 |
+| **Remove packages**        | `npm uninstall lodash`           | `pnpm remove lodash`                |
+| **Update**                 | `npm update`                     | `pnpm update`                       |
+|                            | `npm update lodash --latest`     | `pnpm update lodash --latest`       |
+| **One-off commands**       | `npx storybook@latest upgrade`   | `pnpm dlx storybook@latest upgrade` |
+| **Audit**                  | `npm audit`                      | `pnpm audit`                        |
+|                            | `npm audit fix`                  | `pnpm audit --fix`                  |
+| **Run scripts**            | `npm run build`                  | `pnpm build`                        |
+| **Monorepo: one package**  | `npm run build -w packages/blog` | `pnpm --filter blog build`          |
+| **Monorepo: all packages** | `npm run build --workspaces`     | `pnpm -r build`                     |
+| **List/info**              | `npm list lodash`                | `pnpm list lodash`                  |
+|                            | `npm view lodash`                | `pnpm info lodash`                  |
+| **Clear cache**            | `npm cache clean --force`        | `pnpm store prune`                  |
+| **Global install**         | `npm install -g typescript`      | `pnpm add -g typescript`            |
 
 ---
 
-## Häufige Workflows
+## Common workflows
 
-### Neue Package-Dependency hinzufügen
+### Add a dependency to a package
 
 ```bash
-# In packages/website eine Dependency hinzufügen
+# Add a dependency in packages/website
 cd packages/website
 pnpm add lodash
 
-# Oder vom Root aus mit --filter
+# Or from the root with --filter
 pnpm --filter blog add lodash
 
-# Dann vom Root install (optional, aber empfohlen)
+# Then install from the root (optional, but recommended)
 pnpm install
 ```
 
-### Ein Package upgraden (z.B. Storybook)
+### Upgrade a package (e.g. Storybook)
 
 ```bash
-# Option A: Storybook's eigenes Upgrade-Skript
+# Option A: Storybook's own upgrade script
 cd packages/storybook
 pnpm dlx storybook@latest upgrade
 
-# Option B: Manuell updaten
+# Option B: update manually
 pnpm update @storybook/* --latest
 pnpm install
 
-# Dann testen
+# Then test
 pnpm build-storybook
 ```
 
-### Audit in einem Package
+### Audit a package
 
 ```bash
-# Im Package selbst
+# Inside the package
 cd packages/ui-components
 pnpm audit
 pnpm audit --fix
 
-# Oder mit --filter
+# Or with --filter
 pnpm --filter @samisdat/ui-components audit --fix
-pnpm install  # vom Root nach Änderungen
+pnpm install  # from the root after changes
 ```
 
-### Alle Packages bauen
+### Build all packages
 
 ```bash
-pnpm build        # panorama + website (standardmäßig)
-pnpm -r build     # alle Packages mit build-Script
+pnpm build        # panorama + website (default)
+pnpm -r build     # all packages with a build script
 ```
 
-### Nur ein Package bauen
+### Build a single package
 
 ```bash
 pnpm --filter blog build
@@ -150,21 +150,21 @@ pnpm --filter @samisdat/wtal-panorama build:lib
 
 ---
 
-## pnpm dlx — Was ist das?
+## pnpm dlx — what is it?
 
-`dlx` = **d**ownload and e**x**ecute (pnpm-Entsprechung zu `npx`)
+`dlx` = **d**ownload and e**x**ecute (pnpm's equivalent of `npx`)
 
-Lädt ein Package herunter, führt einen Command aus, und löscht es dann wieder. Praktisch für:
+It downloads a package, runs a command, and then removes the package again. Useful for:
 
-- **One-off Commands** (einmalige Befehle)
-- **Tools die nicht installt bleiben sollen**
-- **Immer die neuste Version ohne Update**
+- **One-off commands**
+- **Tools that should not stay installed**
+- **Always using the latest version without updating**
 
 ```bash
-# Storybook upgraden (benutzt Storybooks Upgrade-Logik)
+# Upgrade Storybook (uses Storybook's upgrade logic)
 pnpm dlx storybook@latest upgrade
 
-# TypeScript lokal runnen
+# Run TypeScript without installing it
 pnpm dlx typescript --version
 
 # Create a new Next.js app
@@ -173,65 +173,65 @@ pnpm dlx create-next-app@latest
 
 ---
 
-## Dependency Ranges
+## Dependency ranges
 
 In `package.json`:
 
-| Syntax   | Bedeutung                              | pnpm              |
-| -------- | -------------------------------------- | ----------------- |
-| `^1.2.3` | `>=1.2.3 <2.0.0` (minor+patch updates) | Standard          |
-| `~1.2.3` | `>=1.2.3 <1.3.0` (nur patch updates)   | Strikt            |
-| `1.2.3`  | Exakte Version                         | Keine Updates     |
-| `*`      | Beliebige Version                      | Nicht empfohlen   |
-| `latest` | Neueste Version                        | mit `pnpm update` |
+| Syntax   | Meaning                                  | pnpm               |
+| -------- | ---------------------------------------- | ------------------ |
+| `^1.2.3` | `>=1.2.3 <2.0.0` (minor + patch updates) | Default            |
+| `~1.2.3` | `>=1.2.3 <1.3.0` (patch updates only)    | Strict             |
+| `1.2.3`  | Exact version                            | No updates         |
+| `*`      | Any version                              | Not recommended    |
+| `latest` | Latest version                           | with `pnpm update` |
 
-pnpm used **lockfile** (`pnpm-lock.yaml`):
+pnpm uses a **lockfile** (`pnpm-lock.yaml`):
 
-- Alle Versions sind **pinned**
-- `pnpm install` ist **deterministisch** (gleiche Versions immer)
-- `pnpm install --frozen-lockfile` schlägt fehl wenn Lockfile veraltet ist (gut für CI)
+- All versions are **pinned**
+- `pnpm install` is **deterministic** (same versions every time)
+- `pnpm install --frozen-lockfile` fails if the lockfile is out of date (good for CI)
 
 ---
 
 ## Troubleshooting
 
-### `pnpm install` schlägt fehl
+### `pnpm install` fails
 
 ```bash
-# Lokale pnpm-cache löschen
+# Clear the local pnpm cache
 pnpm store prune
 
-# Lockfile neu generieren
+# Regenerate the lockfile
 rm pnpm-lock.yaml
 pnpm install
 ```
 
-### Ein Package hat falschen Node
+### A package uses the wrong Node version
 
 ```bash
-# Check Node Version
+# Check the Node version
 node --version
 
-# pnpm nutzt System Node, also Node Update oder nvm benutzen
-nvm use 20  # oder deine Version
+# pnpm uses the system Node, so update Node or use nvm
+nvm use 20  # or your version
 pnpm install
 ```
 
-### Dependency-Konflikt zwischen Packages
+### Dependency conflict between packages
 
 ```bash
-# Lockfile prüfen (sollte keine Duplikate geben)
+# Check the lockfile (there should be no duplicates)
 pnpm ls lodash
 
-# Ggfs. in root package.json auf gemeinsame Version einigen
-# oder in pnpm-workspace.yaml overrides nutzen
+# If needed, agree on a common version in the root package.json
+# or use overrides in pnpm-workspace.yaml
 ```
 
 ---
 
 ## Links
 
-- [pnpm Docs](https://pnpm.io)
-- [pnpm Workspaces](https://pnpm.io/workspaces)
-- [Storybook Upgrade Guide](https://storybook.js.org/docs/releases/upgrading)
-- [Next.js Docs](https://nextjs.org/docs)
+- [pnpm docs](https://pnpm.io)
+- [pnpm workspaces](https://pnpm.io/workspaces)
+- [Storybook upgrade guide](https://storybook.js.org/docs/releases/upgrading)
+- [Next.js docs](https://nextjs.org/docs)

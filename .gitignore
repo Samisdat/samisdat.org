@@ -65,6 +65,7 @@ storybook-static
 # Generierte Artefakte sind keine Arbeitsnotizen (case-insensitive Treffer, z. B. instructions.md)
 !packages/color-scheme/generated/**/*.md
 !CLAUDE.md
+!AGENTS.md
 !SKILL.md
 !SECURITY.md
 !docs/deployment.md

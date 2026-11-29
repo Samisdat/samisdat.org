@@ -51,6 +51,16 @@ Keine Git-Trailer jeglicher Art: kein `Co-Authored-By`, kein
 Messages bleiben plain. Das gilt auch dann, wenn ein Tool oder
 Agenten-System solche Zeilen standardmäßig anhängen will.
 
+## Veröffentlichen in Agenten-Sessions
+
+Agenten in `claude-sandboxed`-Sessions pushen nicht selbst. Sie committen
+lokal auf einem `feature/*`-Branch (Identität und Trailer-Regel wie oben)
+und veröffentlichen mit `samisbot push`. Auf GitHub entsteht dann ein
+einzelner API-Commit der App `botisdat[bot]`, den GitHub signiert.
+`samisbot` ergänzt die Trailer `Agent`, `Model` und `Requested-by`; der
+Agent schreibt sie nie selbst. Die lokalen Einzel-Commits sind dafür ohne
+Bedeutung, auf GitHub zählt der Tree.
+
 ## Signierung
 
 Commits werden automatisch SSH-signiert (repo-lokal konfiguriert:

@@ -1,35 +1,19 @@
 name: Chromatic Deployment
 
-# Deploy Storybook to Chromatic on pushes to main and on PRs, but only when
-# something the stories render has changed. The free plan has a monthly
-# snapshot budget, so every run has to earn its snapshots.
+# Deploy Storybook to Chromatic, manually only. The free plan has a monthly
+# snapshot budget, so a run is started on purpose from the Actions tab: on a
+# feature branch to review visual changes before a merge, on main to publish
+# Storybook and advance the baseline.
 on:
-  push:
-    branches:
-      - main
-    paths: &visual-paths
-      - 'packages/ui-components/**'
-      - 'packages/storybook/**'
-      - 'packages/color-scheme/**'
-      - 'packages/panorama/**'
-      - 'packages/tools/**'
-      - '.github/workflows/chromatic.yml'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths: *visual-paths
+  workflow_dispatch:
 
-# A newer push to the same PR supersedes the running build. Builds on main are
-# never cancelled so the baseline always advances.
+# Runs are never cancelled so the baseline always advances.
 concurrency:
   group: chromatic-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   chromatic:
-    # Dependabot-Läufe bekommen keine Actions-Secrets (CHROMATIC_PROJECT_TOKEN
-    # fehlt) — und visuelle Regression auf Dependency-Bumps braucht es nicht.
-    # Draft-PRs werden erst bei ready_for_review gebaut.
-    if: github.actor != 'dependabot[bot]' && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,10 +37,10 @@ jobs:
         run: pnpm --filter @samisdat/storybook exec playwright install chromium --with-deps
 
       - name: Build panorama library
-        run: pnpm --filter @samisdat/wtal-panorama build:colors && pnpm build:lib
+        run: pnpm bootstrap
 
       - name: Publish to Chromatic
-        uses: chromaui/action@9cb4d65a86fe1c4c67a76a8d90f35a51a118e55f # v18.15.1
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18.15.3
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: packages/storybook

@@ -6,10 +6,12 @@ Dieses Dokument beschreibt die Deployment-Konfiguration für das Blog-Monorepo.
 
 ## Storybook (Chromatic)
 
-Die Storybook-Dokumentation wird automatisch via **Chromatic** deployed:
+Die Storybook-Dokumentation wird via **Chromatic** deployed, und zwar nur
+manuell (der Free-Plan hat ein monatliches Snapshot-Budget):
 
-- **Auf jedem PR**: Visual Regression Tests + Preview-Link
-- **Auf `main`**: Automatisches Deployment (Änderungen werden auto-akzeptiert)
+- **Auf einem Feature-Branch**: Visual Regression Tests + Preview-Link, um
+  Änderungen vor dem Merge zu prüfen
+- **Auf `main`**: Deployment der Doku, Änderungen werden auto-akzeptiert
 
 ### Einrichtung (einmalig)
 
@@ -30,13 +32,15 @@ Die Storybook-Dokumentation wird automatisch via **Chromatic** deployed:
 
 ### Workflow
 
-Nach dem Setup:
+Nach dem Setup startest du den Workflow selbst: GitHub → Actions →
+„Chromatic Deployment" → „Run workflow", dort den Branch wählen.
 
-- Jeder Push zu `main` deployed automatisch zu Chromatic
-- Jeder PR bekommt einen Chromatic-Check:
+- Auf `main` wird die Doku deployed und die Baseline fortgeschrieben.
+- Auf einem Feature-Branch erscheint der Chromatic-Check am Commit:
     - ✅ Keine visuellen Änderungen → auto-pass
     - ⚠️ Änderungen erkannt → Review auf Chromatic-Dashboard
-    - Link zur Preview erscheint im PR-Kommentar
+- Es gibt keine automatischen Läufe bei Push oder PR. Die gehosteten Stories
+  sind deshalb so aktuell wie der letzte manuelle Lauf auf `main`.
 
 ### Konfiguration
 
