@@ -1,6 +1,6 @@
 # ADR 0016: Lokaler Rebase-Merge-Flow statt GitHub-UI-Merges
 
-Datum: 2026-07-13 · Status: Akzeptiert
+Datum: 2026-07-13 · Status: Ersetzt durch ADR 0028
 
 ## Kontext
 

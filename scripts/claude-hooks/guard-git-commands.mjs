@@ -54,7 +54,7 @@ export const check = command => {
     if (GIT_COMMIT.test(command)) found.push(...commitViolations(command));
     if (GIT_ADD.test(command)) found.push(...addViolations(command));
     if (PR_WRITE.test(command)) found.push(...prViolations(command));
-    if (PR_MERGE.test(command)) found.push('never merge a PR, the user merges via scripts/merge-pr.sh, pr skill');
+    if (PR_MERGE.test(command)) found.push('never merge a PR, the user squash-merges in the PR, ADR 0028');
     return found;
 };
 

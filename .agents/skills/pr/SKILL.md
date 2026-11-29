@@ -58,5 +58,7 @@ gh pr create --base main --title "<titel>" --body "<body>"
 - Keine Force-Pushes auf den PR-Branch, nachdem der PR gemeldet wurde,
   außer der User bittet um Nacharbeit.
 
-Gemerged wird vom User per lokalem Rebase-Flow (`scripts/merge-pr.sh`) —
-nicht über die GitHub-UI-Buttons.
+Gemerged wird vom User im PR per Squash-Merge (ADR 0028). Auf `main` ist
+laut Ruleset nur Squash erlaubt, PR-Titel und -Body werden zur
+Commit-Message. Ein Rebase oder Force-Push des Branches ist dafür nicht
+nötig.
