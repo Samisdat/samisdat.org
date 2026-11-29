@@ -4,8 +4,11 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const GIT_COMMIT = /\bgit(?:\s+-[Cc]\s+\S+|\s+--?\S+)*\s+commit\b/;
-const GIT_ADD = /\bgit(?:\s+-[Cc]\s+\S+|\s+--?\S+)*\s+add\b[^\n;&|]*/;
+// Global git options before the subcommand. `-C <path>` and other flags are disjoint
+// alternatives (a flag may not be a bare -C/-c), so the repetition cannot backtrack exponentially.
+const GIT_OPTIONS = String.raw`(?:\s+-[Cc]\s+\S+|\s+--?(?![Cc](?:\s|$))\S+)*`;
+const GIT_COMMIT = new RegExp(String.raw`\bgit${GIT_OPTIONS}\s+commit\b`);
+const GIT_ADD = new RegExp(String.raw`\bgit${GIT_OPTIONS}\s+add\b[^\n;&|]*`);
 const PR_CREATE = /\bgh\s+pr\s+create\b/;
 const PR_WRITE = /\bgh\s+pr\s+(?:create|edit)\b/;
 const PR_MERGE = /\bgh\s+pr\s+merge\b/;
