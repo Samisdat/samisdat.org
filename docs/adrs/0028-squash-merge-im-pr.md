@@ -40,3 +40,13 @@ Force-Push des Branches ist nicht nötig.
   wird, wenn die App den PR angelegt hat.
 - Eigene Änderungen und Dependabot-PRs tragen das Gate nicht. Dafür bleibt
   der Admin-Bypass nötig, bis `samisbot` einen Owner-Modus hat.
+
+## Nachtrag 2026-11-29: Autor des Squash-Commits geprüft
+
+PR #368 war der erste Squash-Merge nach diesem Flow (Commit `eb2f6565`).
+Autor ist `samisdat <bastian@pertz.eu>`, Committer `GitHub`, die Signatur
+ist von GitHub und gilt als verifiziert, es gibt genau einen Parent und
+keine Trailer. Titel und Body des PRs wurden zur Commit-Message. Der PR
+war allerdings vom User angelegt, nicht von der App. Der Fall „App legt den
+PR an" (Draft mit Label `agent`) ist damit weiter ungeprüft und am ersten
+`samisbot push` zu prüfen.
