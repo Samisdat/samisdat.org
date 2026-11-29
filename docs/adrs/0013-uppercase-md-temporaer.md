@@ -23,6 +23,7 @@ Ausnahmen (bleiben getrackt):
 - `README.md` — GitHub-/npm-Konvention, Teil des Package-Inhalts
 - `SECURITY.md` — GitHub-/npm-Konvention, Security-Policy (ADR 0017)
 - `CLAUDE.md` — Tooling-Konfiguration, falls sie angelegt wird
+- `AGENTS.md` — Agenten-Anweisungen, die Quelle für `CLAUDE.md` (das sie per `@AGENTS.md` einbindet)
 - `SKILL.md` — Skill-Definitionen unter `.claude/skills/` sind dauerhafte
   Konfiguration, keine Arbeitsnotizen
 
