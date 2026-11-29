@@ -17,6 +17,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths: *visual-paths
+  # Manual run from the Actions tab, e.g. on main. Path filters do not apply.
+  workflow_dispatch:
 
 # A newer push to the same PR supersedes the running build. Builds on main are
 # never cancelled so the baseline always advances.
