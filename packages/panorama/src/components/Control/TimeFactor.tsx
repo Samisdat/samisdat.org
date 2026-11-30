@@ -1,9 +1,9 @@
 import { ChangeEvent } from 'react';
 
-import { useTal } from '@/lib/TalContext';
+import { useClock } from '@/lib/TalContext';
 
 export const TimeFactor = () => {
-    const { timeFactor, setTimeFactor } = useTal();
+    const { timeFactor, setTimeFactor } = useClock();
 
     if (undefined === timeFactor) {
         return null;

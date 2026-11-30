@@ -1,14 +1,10 @@
-import './panorama.css';
-
-import { useAnimationFrame, useParallax } from '@samisdat/tools';
-import { ReactElement, ReactNode, useRef } from 'react';
+import { ReactElement, ReactNode } from 'react';
 
 import { TimeControl } from '@/components/Clock/TimeControl';
-import { Heaven } from '@/components/Heaven/Heaven';
-import { Landscape } from '@/components/Landscape';
-import { useTal } from '@/lib/TalContext';
+import { useScene } from '@/lib/SceneContext';
+import { useClock } from '@/lib/TalContext';
 
-import { VIEW_HEIGHT, VIEW_WIDTH } from './viewBox';
+import { PanoramaScene } from './PanoramaScene';
 
 import type { Star } from '@/lib/stars';
 
@@ -17,33 +13,31 @@ interface PanoramaProps {
     controls?: ReactNode;
 }
 
+/** From this time factor on sun and moon do not glide: the time changes every few frames. */
+const GLIDE_LIMIT = 10;
+
+/** The scene of the nearest `TalProvider`, with its time control. */
 export const Panorama = ({ stars, controls }: PanoramaProps): ReactElement => {
-    const ref = useRef<HTMLDivElement | null>(null);
+    const { time, weather, sunTimes, animate } = useScene();
+    const { timeFactor } = useClock();
 
-    useParallax(ref, { scroll: true });
-
-    const { windowOpacity } = useTal().sunTimes;
-
-    const applyTwilight = () => ref.current?.style.setProperty('--twilight', String(windowOpacity));
-
-    useAnimationFrame(applyTwilight);
+    // The clock publishes a new time every simulated second, so sun and moon glide for as long as that takes in real
+    // time. From about ten times normal speed on it changes every few frames: a transition would be restarted before
+    // it ever moved, and the steps are small enough to look smooth without one.
+    const glide = timeFactor >= GLIDE_LIMIT ? 0 : 1000 / timeFactor;
 
     return (
-        <>
-            <div
-                ref={ref}
-                className={'panorama'}
-            >
-                <svg
-                    aria-hidden="true"
-                    height="100%"
-                    viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-                >
-                    <Heaven stars={stars} />
-                    <Landscape />
-                </svg>
-                <TimeControl footer={controls} />
-            </div>
-        </>
+        <PanoramaScene
+            time={time}
+            weather={weather}
+            sunTimes={sunTimes}
+            animate={animate}
+            glide={glide}
+            stars={stars}
+            fit="header"
+            parallax={{ pointer: true, scroll: true }}
+        >
+            <TimeControl footer={controls} />
+        </PanoramaScene>
     );
 };

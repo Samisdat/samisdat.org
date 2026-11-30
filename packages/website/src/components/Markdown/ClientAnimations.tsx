@@ -71,6 +71,10 @@ const demoRegistry = {
         import('@samisdat/ui-components/Demo/Animations/DemoAnimationsMorphCoffee').then(mod => ({
             default: mod.DemoAnimationsMorphCoffee,
         })),
+    DemoAnimationPanorama: () =>
+        import('@samisdat/ui-components/Demo/Panorama/DemoAnimationPanorama').then(mod => ({
+            default: mod.DemoAnimationPanorama,
+        })),
     DemoParallaxSectors: () =>
         import('@samisdat/ui-components/Demo/Parallax/Sectors').then(mod => ({ default: mod.DemoParallaxSectors })),
     DemoParallaxHills: () =>
@@ -142,6 +146,7 @@ export const DemoAnimationsCssJs = demos.DemoAnimationsCssJs;
 export const DemoAnimationsJsAttributes = demos.DemoAnimationsJsAttributes;
 export const DemoAnimationsMorphThumb = demos.DemoAnimationsMorphThumb;
 export const DemoAnimationsMorphCoffee = demos.DemoAnimationsMorphCoffee;
+export const DemoAnimationPanorama = demos.DemoAnimationPanorama;
 export const DemoParallaxSectors = demos.DemoParallaxSectors;
 export const DemoParallaxHills = demos.DemoParallaxHills;
 export const DemoGhostSectors = demos.DemoGhostSectors;

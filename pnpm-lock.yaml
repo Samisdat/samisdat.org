@@ -266,6 +266,9 @@ importers:
       astronomy-engine:
         specifier: ^2.1.19
         version: 2.1.19
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
       next:
         specifier: 'catalog:'
         version: 16.4.6(@babel/core@8.0.6)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

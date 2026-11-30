@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, useMemo } from 'react';
 
+import { useScene } from '@/lib/SceneContext';
+import { useScopedId } from '@/lib/ScopeContext';
 import { getSkyState, seasonFromArcHeight, skyPalette } from '@/lib/sky';
-import { useTal } from '@/lib/TalContext';
 
 import { SUN_X } from '../Clouds/cloudLight';
 import { Clouds } from '../Clouds/Clouds';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../viewBox';
-import { seasonalPoint } from './arcPoint';
+import { seasonalArcPath, seasonalProgress } from './arcPath';
 import { DuskGlow } from './DuskGlow';
 import { Moon } from './Moon';
 import { SkyGradient } from './SkyGradient';
@@ -17,56 +18,48 @@ import { Sun } from './Sun';
 
 import type { Star } from '@/lib/stars';
 
-interface Point {
-    x: number;
-    y: number;
-}
-
 interface MoonHoleProps {
-    /** Centre of the moon while it is up. */
-    moon?: { x: number; y: number };
+    /** The moon is up: its disc is cut out, at the place of `--moon-progress`. */
+    moon: boolean;
 }
 
 /** The moon is opaque, but its dark side is drawn translucent: this mask cuts the moon's disc out of the stars. */
-const MoonHole = ({ moon }: MoonHoleProps) => (
-    <mask
-        id="starsBehindMoon"
-        maskUnits="userSpaceOnUse"
-        x="0"
-        y="0"
-        width={VIEW_WIDTH}
-        height={VIEW_HEIGHT}
-    >
-        <rect
+const MoonHole = ({ moon }: MoonHoleProps) => {
+    const id = useScopedId('starsBehindMoon');
+
+    return (
+        <mask
+            id={id}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
             width={VIEW_WIDTH}
             height={VIEW_HEIGHT}
-            fill="#fff"
-        />
-        {moon && (
-            <circle
-                cx={moon.x}
-                cy={moon.y}
-                r="25"
-                fill="#000"
+        >
+            <rect
+                width={VIEW_WIDTH}
+                height={VIEW_HEIGHT}
+                fill="#fff"
             />
-        )}
-    </mask>
-);
+            {moon && (
+                <circle
+                    className="moon-hole"
+                    r="25"
+                    fill="#000"
+                />
+            )}
+        </mask>
+    );
+};
 
 interface HeavenProps {
     stars?: readonly Star[];
 }
 
 export const Heaven = ({ stars }: HeavenProps) => {
-    const pathRef = useRef<SVGPathElement>(null);
-
-    const { time, weather, sunTimes } = useTal();
-
-    const [sunPosition, setSunPosition] = useState<Point>({ x: 146.43, y: 306 });
-    const [moonPosition, setMoonPosition] = useState<Point>({
-        x: 146.43,
-        y: 306,
-    });
+    const { time, weather, sunTimes } = useScene();
+    const skyId = useScopedId('dayskyGradient');
+    const holeId = useScopedId('starsBehindMoon');
 
     // Before solar noon the sun rises on the left, after it the sun sets on the right.
     const morning = sunTimes.currentTime < (sunTimes.sunrise + sunTimes.sunset) / 2;
@@ -80,45 +73,36 @@ export const Heaven = ({ stars }: HeavenProps) => {
         [sky.sunAltitudeDeg, arcHeightFactor]
     );
 
-    useEffect(() => {
-        if (!pathRef.current) return;
-
-        const pathLength = pathRef.current.getTotalLength();
-        const distance = pathLength * celestialProgress;
-        const point = pathRef.current.getPointAtLength(distance);
-
-        // Only the height scales with the season; both ends of the path stay put.
-        const scaled = seasonalPoint(point, arcHeightFactor);
-
-        if (isDay) {
-            setSunPosition(scaled);
-        } else {
-            setMoonPosition(scaled);
-        }
-    }, [celestialProgress, arcHeightFactor, isDay]);
+    // Sun and moon take the same path, only the height scales with the season; both ends of the path stay put. The
+    // stylesheet moves them along it by the share of its length, so a glide between two places follows the path too.
+    const arc = useMemo(() => `path("${seasonalArcPath(arcHeightFactor)}")`, [arcHeightFactor]);
+    const progress = seasonalProgress(celestialProgress, arcHeightFactor).toFixed(5);
+    const placement: Record<string, string> = {
+        '--arc': arc,
+        [isDay ? '--sun-progress' : '--moon-progress']: progress,
+    };
 
     return (
-        <g id={'heaven'}>
+        <g
+            id={'heaven'}
+            style={placement as CSSProperties}
+            // The place follows the clock, which differs by milliseconds between the server and the browser.
+            suppressHydrationWarning
+        >
             <defs>
                 <SkyGradient palette={palette} />
 
-                <MoonHole moon={isDay ? undefined : moonPosition} />
-
-                <path
-                    ref={pathRef}
-                    id="sunAndMoonPath"
-                    d="M432.054,220.087c0.409,-105.344 187.757,-167.513 419.022,-167.513c231.264,0 418.626,81.505 419.021,188.513c0.126,34.091 0.305,34.807 0.305,34.807"
-                />
+                <MoonHole moon={!isDay} />
             </defs>
 
             <rect
                 x="0"
                 width={VIEW_WIDTH}
                 height={VIEW_HEIGHT}
-                fill="url(#dayskyGradient)"
+                fill={`url(#${skyId})`}
             />
             {stars && stars.length > 0 && (
-                <g mask="url(#starsBehindMoon)">
+                <g mask={`url(#${holeId})`}>
                     <Stars
                         stars={stars}
                         amount={palette.stars}
@@ -131,20 +115,9 @@ export const Heaven = ({ stars }: HeavenProps) => {
                 amount={palette.glow}
             />
             {/* Sun and moon are infinitely far away: no parallax layer, only their own path moves them */}
-            {isDay && (
-                <Sun
-                    x={sunPosition.x}
-                    y={sunPosition.y}
-                    color={palette.sun}
-                />
-            )}
+            {isDay && <Sun color={palette.sun} />}
 
-            {!isDay && (
-                <Moon
-                    x={moonPosition.x}
-                    y={moonPosition.y}
-                />
-            )}
+            {!isDay && <Moon />}
 
             <Clouds
                 weather={weather}
