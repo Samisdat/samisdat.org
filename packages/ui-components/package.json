@@ -25,6 +25,14 @@
       "types": "./src/Demo/Animations/Compare/index.tsx",
       "import": "./src/Demo/Animations/Compare/index.tsx"
     },
+    "./Demo/Panorama/useStars": {
+      "types": "./src/Demo/Panorama/useStars.ts",
+      "import": "./src/Demo/Panorama/useStars.ts"
+    },
+    "./Demo/Panorama/*": {
+      "types": "./src/Demo/Panorama/*.tsx",
+      "import": "./src/Demo/Panorama/*.tsx"
+    },
     "./Demo/Parallax/*": {
       "types": "./src/Demo/Parallax/*.tsx",
       "import": "./src/Demo/Parallax/*.tsx"

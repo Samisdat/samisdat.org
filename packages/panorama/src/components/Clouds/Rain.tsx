@@ -1,6 +1,6 @@
 import { CSSProperties } from 'react';
 
-import { useTal } from '@/lib/TalContext';
+import { useScene } from '@/lib/SceneContext';
 import { Rain as RainIntensity } from '@/lib/weather';
 
 import { VIEW_HEIGHT } from '../viewBox';
@@ -63,7 +63,7 @@ const strokes = (drops: Drops, seed: number) => {
 
 /** Slanted rain over the whole panorama. Two tiles, so the fall loops without a seam. */
 export const Rain = () => {
-    const { weather } = useTal();
+    const { weather } = useScene();
 
     if ('none' === weather.rain) {
         return null;

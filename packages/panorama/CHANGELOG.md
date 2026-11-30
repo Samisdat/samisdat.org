@@ -6,9 +6,18 @@
 
 - `WtalPanorama` takes the optional props `weather`, `stars` and `controls`. The library exports `COVERS`, `RAINS`, `percentToOktas`, `skyFromCover`, `skyFromPercent`, `MoonPhaseIcon`, `useSkyJump`, `LAT`, `LNG` and the types `Cover`, `Rain`, `Weather`, `Oktas`, `Sky`, `SkyBand`, `CloudType` and `Star`.
 - A static glow on the horizon at dusk and dawn: a yellow core in a red halo, two blurred ellipses behind the hills where the sun sets and rises, independent of the parallax. They fade in and out with the twilight.
+- `PanoramaScene`, a controlled export that draws sky, clouds, stars, rain and landscape for the `time`, `weather` and `sunTimes` it is given. It has no clock and runs no clock loop, so a host drives it with its own time. Content passed as children is laid over the scene.
+- `PanoramaScene` takes `view` (a crop in viewBox units, default the whole panorama; the box takes the aspect ratio of the crop and fills the width of its parent), `moon` (0 to 1, overrides only the moon phase: the time still decides the path and whether the moon is up) and `parallax` (`pointer` and `scroll`, both off by default; with both off no listener is attached). `fit="header"` keeps the old sizing; the header sets it and both parallax switches explicitly.
+- The parallax strength follows `--parallax-unit`: 1px in the header as before, `100cqw / view.width` in a scene that fills its parent.
+- `PanoramaScene` takes the optional prop `playing` (default `true`). While it is `false` the scene stands still: the clouds' frame loop stops (and resumes where it was) and the CSS animations (rain, star flashes) and the SMIL animations (cars) pause. What is drawn for `time` does not change, and the header, which does not set it, behaves as before.
+- The library exports `computeSunTimes`, the sun times and window/sky opacities for a moment at the panorama's location.
 
 ### Changed
 
+- Sun and moon are placed by the custom property `--sun-progress` or `--moon-progress`, the share of the length of the day's path (`--arc`, which the season scales) at which they are, instead of by attributes, and glide along that path to their next place with a CSS transition, also over a big jump. `PanoramaScene` takes `glide`, the milliseconds that takes (default 1000); the header sets it to what the clock needs for the next second and none from ten times normal speed on, where the time changes every few frames. With reduced motion they move in one step.
+- The ids inside the SVG of a scene (sky gradient, moon, dusk glow, star mask) are unique to the scene. With several scenes on a page they used to resolve to the first one, so every scene was drawn with the sky of the first.
+- The time and weather context is split in two: the scene part (time, weather, sun times) is read by the sky, and the clock part (speed, pause, reset, jumps) only by the time control. The header looks the same.
+- Sun and moon positions are computed from the time instead of being read from the document after rendering and set in state. The sun no longer starts at a default position before it moves into place, and Heaven, Moon and Stars render once per simulated second instead of twice.
 - On a phone the time control is smaller and sits in the bottom right corner, where the hill leaves room; its overlay opens to the left.
 - Cumulus, stratocumulus, altocumulus and cirrocumulus are drawn by a new generator in the look of hand-drawn
   comic clouds: a row of round lobes with sharp notches, a round crown, pointed tails and a lens-shaped darker

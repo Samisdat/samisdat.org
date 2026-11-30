@@ -1,6 +1,7 @@
 import { usePrefersReducedMotion } from '@samisdat/tools';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
+import { SceneContext, type SceneValue, useScene } from './SceneContext';
 import { computeSunTimes, type SunTimes } from './sunTimes';
 import { testParam } from './testParams';
 import { useWeather } from './useWeather';
@@ -8,9 +9,8 @@ import { Weather } from './weather';
 
 export type { SunTimes };
 
-interface TalContextType {
-    animate: boolean;
-    time: Date;
+/** The clock part: the speed, the pause and the jumps. The scene part (time, weather, sun) is in `SceneContext`. */
+interface ClockValue {
     timeFactor: number;
     setTimeFactor: (factor: number) => void;
     /** False once the clock has moved away from the real time. */
@@ -21,14 +21,14 @@ interface TalContextType {
     reset: () => void;
     /** Moves the simulated clock to this moment; the speed and a pause stay as they are. */
     jumpTo: (moment: Date) => void;
-    sunTimes: SunTimes;
-    weather: Weather;
 }
+
+type TalContextType = SceneValue & ClockValue;
 
 /** How far the clock may be off the real time and still count as on it. */
 const REAL_TIME_TOLERANCE_MS = 1500;
 
-const TalContext = createContext<TalContextType | undefined>(undefined);
+const ClockContext = createContext<ClockValue | undefined>(undefined);
 
 export const TalProvider: React.FC<{ children: React.ReactNode; weather?: Weather }> = ({
     children,
@@ -117,30 +117,30 @@ export const TalProvider: React.FC<{ children: React.ReactNode; weather?: Weathe
         setTime(new Date(moment));
     }, []);
 
-    const value = useMemo(
-        () => ({
-            animate,
-            time,
-            timeFactor,
-            setTimeFactor,
-            atRealTime,
-            paused,
-            setPaused,
-            reset,
-            jumpTo,
-            sunTimes,
-            weather,
-        }),
-        [animate, time, timeFactor, atRealTime, paused, reset, jumpTo, sunTimes, weather]
+    const scene = useMemo(() => ({ animate, time, sunTimes, weather }), [animate, time, sunTimes, weather]);
+
+    const clock = useMemo(
+        () => ({ timeFactor, setTimeFactor, atRealTime, paused, setPaused, reset, jumpTo }),
+        [timeFactor, atRealTime, paused, reset, jumpTo]
     );
 
-    return <TalContext.Provider value={value}>{children}</TalContext.Provider>;
+    return (
+        <SceneContext.Provider value={scene}>
+            <ClockContext.Provider value={clock}>{children}</ClockContext.Provider>
+        </SceneContext.Provider>
+    );
 };
 
-export const useTal = (): TalContextType => {
-    const context = useContext(TalContext);
+/** Reads the clock of the nearest `TalProvider`; it changes when the speed or the pause does, not with the time. */
+export const useClock = (): ClockValue => {
+    const context = useContext(ClockContext);
+
     if (!context) {
-        throw new Error('useTalmust be used within a TalProvider');
+        throw new Error('useClock must be used within a TalProvider');
     }
+
     return context;
 };
+
+/** Scene and clock together, for the parts that need both. */
+export const useTal = (): TalContextType => ({ ...useScene(), ...useClock() });

@@ -9,6 +9,11 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 export type ParallaxCoords = { x: number; y: number };
 
 export type UseParallaxOptions = {
+    /**
+     * Follow the pointer (default `true`). With `false` no pointer listener is attached and `--parallax-x` / `--parallax-y`
+     * stay 0; a `source` handed in as third argument still drives them.
+     */
+    pointer?: boolean;
     /** Also write `--scroll` (0..1): how far the element has scrolled out of view. */
     scroll?: boolean;
 };
@@ -22,7 +27,7 @@ export type UseParallaxOptions = {
  */
 export const useParallax = (
     ref: RefObject<ParallaxElement | null>,
-    { scroll = false }: UseParallaxOptions = {},
+    { scroll = false, pointer = true }: UseParallaxOptions = {},
     source?: NormSource
 ) => {
     const reduceMotion = usePrefersReducedMotion();
@@ -39,7 +44,7 @@ export const useParallax = (
         let unsubscribe: () => void;
         if (source) {
             unsubscribe = source.subscribe(handleNorm);
-        } else {
+        } else if (pointer) {
             // touch: vertical swipes keep scrolling the page, horizontal drags and taps drive the parallax
             el.style.touchAction = 'pan-y';
             const stop = pointerSource(el).subscribe(handleNorm);
@@ -47,6 +52,8 @@ export const useParallax = (
                 el.style.touchAction = '';
                 stop();
             };
+        } else {
+            unsubscribe = () => {};
         }
 
         if (scroll) {
@@ -61,5 +68,5 @@ export const useParallax = (
             window.removeEventListener('resize', writer.refresh);
             writer.dispose();
         };
-    }, [ref, reduceMotion, scroll, source]);
+    }, [ref, reduceMotion, scroll, pointer, source]);
 };
