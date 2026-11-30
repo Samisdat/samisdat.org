@@ -47,11 +47,11 @@
     "test:ci": "vitest run --coverage"
   },
   "devDependencies": {
-    "@terrazzo/cli": "^2.10.0",
-    "@terrazzo/parser": "^2.10.0",
-    "@terrazzo/plugin-css": "^2.10.0",
-    "@terrazzo/plugin-js": "^2.10.0",
-    "@terrazzo/token-tools": "^2.10.0",
+    "@terrazzo/cli": "^2.11.0",
+    "@terrazzo/parser": "^2.11.0",
+    "@terrazzo/plugin-css": "^2.11.0",
+    "@terrazzo/plugin-js": "^2.11.0",
+    "@terrazzo/token-tools": "^2.11.0",
     "@types/culori": "^4.0.1",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
