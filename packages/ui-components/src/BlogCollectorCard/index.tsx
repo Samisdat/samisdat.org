@@ -110,7 +110,7 @@ export const BlogCollectorCard = (card: BlogCollectorCardProps) => {
 
     // The pointer is tracked on the unrotated wrapper, so the tilt does not feed back into the measured rect
     // and the overlay button does not swallow pointer events.
-    useParallax(ref);
+    useParallax(ref, { returnHome: true });
 
     return (
         <BlogCollectorCardStyling ref={ref}>
