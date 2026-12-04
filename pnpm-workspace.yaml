@@ -1,14 +1,11 @@
 packages:
   - 'packages/*'
 
-# Pin Vite to 7.x: under Vite 8 the source maps of files that @wyw-in-js/vite
-# (Linaria) transforms collapse (Post/index.tsx: 501 mapped lines under Vite 7,
-# 5 under Vite 8), so the V8 coverage provider counts about half of the lines
-# of Linaria files and the story-test coverage drops below the thresholds in
-# packages/storybook/vitest.config.ts. Still true with Vite 8.4.1,
-# @wyw-in-js/vite 2.8.0 and @babel/core 8.1.5. To check whether the pin can go,
-# lift it and run `pnpm --filter @samisdat/storybook test:ci`; the lines
-# coverage must stay near 65% (it was 59.97% under Vite 8).
+# Pin Vite to 7.x: Storybook's @storybook/builder-vite@10.6 declares a Vite ^8
+# peer range but its dep pre-bundling does not run under Vite 8 — the preview's
+# optimized deps (e.g. storybook_internal_preview_runtime.js) are never built,
+# so every story hangs on an endless loading spinner. Vite 7 works. Remove once
+# Storybook's Vite 8 support is fixed.
 overrides:
   vite: ^7.1.0
   # security: patched versions of transitive dependencies

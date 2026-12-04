@@ -1,21 +1,15 @@
 import { GhostPath } from '@samisdat/ui-components/InteractionGhost/GhostPath';
 
-import { Stage } from './Stage';
+import { withStage } from './Stage';
 
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'InteractionGhost/GhostPath',
+    title: 'Interaction/InteractionGhost/GhostPath',
     component: GhostPath,
     parameters: { layout: 'centered' },
     tags: ['autodocs'],
-    decorators: [
-        (Story) => (
-            <Stage>
-                <Story />
-            </Stage>
-        ),
-    ],
+    decorators: [withStage],
 } satisfies Meta<typeof GhostPath>;
 
 export default meta;

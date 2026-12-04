@@ -3,7 +3,7 @@ import { DemoCanvas } from '@samisdat/ui-components/DemoCanvas';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'DemoCanvas',
+    title: 'Demo/DemoCanvas',
     component: DemoCanvas,
     tags: ['autodocs'],
 } satisfies Meta<typeof DemoCanvas>;

@@ -20,7 +20,7 @@ interface PanoramaProps {
 export const Panorama = ({ stars, controls }: PanoramaProps): ReactElement => {
     const ref = useRef<HTMLDivElement | null>(null);
 
-    useParallax(ref, { scroll: true, returnHome: true });
+    useParallax(ref, { scroll: true });
 
     const { windowOpacity } = useTal().sunTimes;
 

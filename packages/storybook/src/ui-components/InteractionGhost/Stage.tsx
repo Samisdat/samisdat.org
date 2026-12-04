@@ -1,3 +1,4 @@
+import type { Decorator } from '@storybook/react';
 import type { ReactNode } from 'react';
 
 /** Demo-like stage: the ghost components expect a 150x100 viewBox. */
@@ -14,4 +15,11 @@ export const Stage = ({ children }: { children: ReactNode }) => (
     >
         {children}
     </svg>
+);
+
+/** Decorator form of `Stage` for the meta's `decorators`. */
+export const withStage: Decorator = Story => (
+    <Stage>
+        <Story />
+    </Stage>
 );

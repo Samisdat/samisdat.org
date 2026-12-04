@@ -1,7 +1,6 @@
 import { DemoAnimation } from '@samisdat/ui-components/DemoAnimation';
 import { useState } from 'react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { viewportModes } from '../../../.storybook/chromaticModes';
 
@@ -12,8 +11,7 @@ const meta = {
     component: DemoAnimation,
     tags: ['autodocs'],
     parameters: {
-        // Disable autoplay in Storybook to test manual controls
-        chromatic: { disableSnapshot: false, modes: viewportModes },
+        chromatic: { modes: viewportModes },
     },
 } satisfies Meta<typeof DemoAnimation>;
 
@@ -50,11 +48,25 @@ export const Default: Story = {
         },
         children: <DemoContent />,
     },
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas }) => {
         // Verify PlaybackControl is rendered
-        expect(canvas.getByRole('button', { name: /play/i })).toBeInTheDocument();
+        await expect(canvas.getByRole('button', { name: /play/i })).toBeInTheDocument();
+    },
+};
+
+/** Empty content in a fixed-height box. */
+export const Rect: Story = {
+    args: {
+        children: '',
+        style: { height: '100px' },
+        playbackControl: {
+            isPlaying: false,
+            speed: 50,
+            onPlay: fn(),
+            onPause: fn(),
+            onReset: fn(),
+            onSpeedChange: fn(),
+        },
     },
 };
 
@@ -74,13 +86,11 @@ export const WithReducedMotion: Story = {
         // Simulate reduced motion preference
         viewport: { defaultViewport: 'mobile1' },
     },
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas }) => {
         // When reduced motion is active, a notice should be displayed
         // Note: This test would need to mock usePrefersReducedMotion
         // For now, we just verify the component renders
-        expect(canvas.getByRole('button', { name: /play/i })).toBeInTheDocument();
+        await expect(canvas.getByRole('button', { name: /play/i })).toBeInTheDocument();
     },
 };
 
@@ -96,12 +106,10 @@ export const PlaybackInteraction: Story = {
         },
         children: <DemoContent speed={50} />,
     },
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas }) => {
         // Verify Play button is rendered and clickable
         const playButton = canvas.getByRole('button', { name: /play/i });
-        expect(playButton).toBeInTheDocument();
+        await expect(playButton).toBeInTheDocument();
 
         // Click it (the mock will be called internally)
         await userEvent.click(playButton);
@@ -120,14 +128,12 @@ export const SpeedChange: Story = {
         },
         children: <DemoContent speed={50} />,
     },
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas }) => {
         // Find increment button and verify it's clickable
         const buttons = canvas.getAllByRole('button');
         const incrementButton = buttons.find(btn => btn.textContent?.includes('+'));
 
-        expect(incrementButton).toBeInTheDocument();
+        await expect(incrementButton).toBeInTheDocument();
 
         if (incrementButton) {
             await userEvent.click(incrementButton);
@@ -161,9 +167,7 @@ const DemoAnimationWithState = () => {
 
 export const Interactive: StoryObj = {
     render: () => <DemoAnimationWithState />,
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas }) => {
         // DemoAnimation autoplays via IntersectionObserver, so the initial state
         // is racy. Click Play only while it is offered and wait for the Pause
         // button, which every path ends in.
@@ -173,7 +177,7 @@ export const Interactive: StoryObj = {
                 await userEvent.click(playButton);
             }
 
-            expect(canvas.getByRole('button', { name: /pause/i })).toBeInTheDocument();
+            await expect(canvas.getByRole('button', { name: /pause/i })).toBeInTheDocument();
         });
     },
 };

@@ -203,7 +203,8 @@ const ContrastGrid = () => (
 const meta = {
     title: 'Color Scheme/Contrast Grid',
     component: ContrastGrid,
-    parameters: { layout: 'fullscreen' },
+    parameters: { layout: 'fullscreen', a11y: { test: 'todo' } },
+    tags: ['!autodocs'],
 } satisfies Meta<typeof ContrastGrid>;
 
 export default meta;

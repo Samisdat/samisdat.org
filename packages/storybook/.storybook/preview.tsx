@@ -82,7 +82,7 @@ const preview: Preview = {
         },
         viewport: { options: viewportOptions },
         a11y: {
-            test: 'todo',
+            test: 'error',
         },
     },
 };

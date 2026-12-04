@@ -33,13 +33,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Frame: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <p>Frozen content</p>
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
+    args: {
+        children: <p>Frozen content</p>,
+    },
+    play: async ({ canvas, canvasElement }) => {
         const figure = canvasElement.querySelector('figure');
 
         await expect(figure).toHaveAttribute('data-snapshot', data.id);
@@ -49,35 +46,35 @@ export const Frame: Story = {
 
 /** Picking a mode freezes the frame to it: the body switches to that mode's tokens. */
 export const ModeSwitch: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <p>Frozen content</p>
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
+    args: {
+        children: <p>Frozen content</p>,
+    },
+    play: async ({ canvas, canvasElement, step }) => {
         const body = canvasElement.querySelector('figure > div') as HTMLElement;
 
-        await userEvent.click(canvas.getByLabelText('Light'));
-        await expect(canvas.getByLabelText('Light')).toBeChecked();
-        await expect(body.style.getPropertyValue('--cs-surface-default')).toBe(
-            data.modes.light.colors['surface.default']
-        );
+        await step('Light', async () => {
+            await userEvent.click(canvas.getByLabelText('Light'));
+            await expect(canvas.getByLabelText('Light')).toBeChecked();
+            await expect(body.style.getPropertyValue('--cs-surface-default')).toBe(
+                data.modes.light.colors['surface.default']
+            );
+        });
 
-        await userEvent.click(canvas.getByLabelText('Dark'));
-        await expect(canvas.getByLabelText('Dark')).toBeChecked();
-        await expect(body.style.getPropertyValue('--cs-surface-default')).toBe(
-            data.modes.dark.colors['surface.default']
-        );
+        await step('Dark', async () => {
+            await userEvent.click(canvas.getByLabelText('Dark'));
+            await expect(canvas.getByLabelText('Dark')).toBeChecked();
+            await expect(body.style.getPropertyValue('--cs-surface-default')).toBe(
+                data.modes.dark.colors['surface.default']
+            );
+        });
     },
 };
 
 /** A dirty working tree is marked with a plus after the commit. */
 export const DirtyStamp: Story = {
     args: { data: { ...data, git: { commit: 'abc1234', dirty: true } } },
-    render: args => <ColorSchemeSnapshot {...args} />,
-    play: async ({ canvasElement }) => {
-        await expect(within(canvasElement).getByText(/abc1234\+/)).toBeVisible();
+    play: async ({ canvas }) => {
+        await expect(canvas.getByText(/abc1234\+/)).toBeVisible();
     },
 };
 
@@ -100,22 +97,18 @@ export const BlockOutsideFrame: Story = {
             <SnapshotScales title="Orphan" />
         </Boundary>
     ),
-    play: async ({ canvasElement }) => {
-        await expect(within(canvasElement).getByRole('alert')).toHaveTextContent(
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('alert')).toHaveTextContent(
             'Snapshot blocks must be placed inside <ColorSchemeSnapshot>'
         );
     },
 };
 
 export const Inks: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotInks title="Tinten">Contrast per accent colour.</SnapshotInks>
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
-
+    args: {
+        children: <SnapshotInks title="Tinten">Contrast per accent colour.</SnapshotInks>,
+    },
+    play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { name: 'Tinten' })).toBeVisible();
         // Scoped to the block's own control: the frame's Dark/Light switch is a radio group too
         const surfaces = within(canvas.getByRole('group', { name: 'Gemessen auf' }));
@@ -130,52 +123,46 @@ export const Inks: Story = {
 };
 
 export const Matrix: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotMatrix title="Text auf Flächen" />
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        await expect(within(canvasElement).getByRole('heading', { name: 'Text auf Flächen' })).toBeVisible();
+    args: {
+        children: <SnapshotMatrix title="Text auf Flächen" />,
+    },
+    play: async ({ canvas, canvasElement }) => {
+        await expect(canvas.getByRole('heading', { name: 'Text auf Flächen' })).toBeVisible();
         await expect(canvasElement.querySelector('table')).not.toBeNull();
     },
 };
 
 export const Code: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotCode title="Code" />
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
+    args: {
+        children: <SnapshotCode title="Code" />,
+    },
+    play: async ({ canvas, canvasElement, step }) => {
         const before = canvasElement.querySelector('pre')?.textContent;
 
-        await userEvent.click(canvas.getByLabelText('Diff'));
-        await expect(canvas.getByLabelText('Diff')).toBeChecked();
-        await expect(canvasElement.querySelector('pre')?.textContent).not.toBe(before);
+        await step('Diff', async () => {
+            await userEvent.click(canvas.getByLabelText('Diff'));
+            await expect(canvas.getByLabelText('Diff')).toBeChecked();
+            await expect(canvasElement.querySelector('pre')?.textContent).not.toBe(before);
+        });
 
-        await userEvent.click(canvas.getByLabelText('Theme'));
-        await expect(canvasElement.querySelector('pre')?.textContent).toBe(before);
+        await step('Theme', async () => {
+            await userEvent.click(canvas.getByLabelText('Theme'));
+            await expect(canvasElement.querySelector('pre')?.textContent).toBe(before);
+        });
     },
 };
 
 export const Modes: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotModes title="Dunkel und Hell" />
-        </ColorSchemeSnapshot>
-    ),
+    args: {
+        children: <SnapshotModes title="Dunkel und Hell" />,
+    },
 };
 
 export const Cvd: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotCvd title="Farbfehlsichtigkeit" />
-        </ColorSchemeSnapshot>
-    ),
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
+    args: {
+        children: <SnapshotCvd title="Farbfehlsichtigkeit" />,
+    },
+    play: async ({ canvas }) => {
         // Scoped to the block's own control: the frame's Dark/Light switch is a radio group too
         const visions = within(canvas.getByRole('group', { name: 'Sehtyp' })).getAllByRole('radio');
         const checked = visions.find(v => (v as HTMLInputElement).checked);
@@ -188,27 +175,22 @@ export const Cvd: Story = {
 };
 
 export const Distinct: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotDistinct title="Unterscheidbarkeit" />
-        </ColorSchemeSnapshot>
-    ),
+    args: {
+        children: <SnapshotDistinct title="Unterscheidbarkeit" />,
+    },
 };
 
 export const Scales: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotScales title="Die Skalen" />
-        </ColorSchemeSnapshot>
-    ),
+    parameters: { a11y: { test: 'todo' } },
+    args: {
+        children: <SnapshotScales title="Die Skalen" />,
+    },
 };
 
 export const Exceptions: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotExceptions title="Bewusste Ausnahmen" />
-        </ColorSchemeSnapshot>
-    ),
+    args: {
+        children: <SnapshotExceptions title="Bewusste Ausnahmen" />,
+    },
 };
 
 /** No exceptions: the block shows nothing to justify. */
@@ -221,18 +203,12 @@ export const NoExceptions: Story = {
                 light: { ...data.modes.light, exceptions: [] },
             },
         },
+        children: <SnapshotExceptions title="Bewusste Ausnahmen" />,
     },
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotExceptions title="Bewusste Ausnahmen" />
-        </ColorSchemeSnapshot>
-    ),
 };
 
 export const Editor: Story = {
-    render: args => (
-        <ColorSchemeSnapshot {...args}>
-            <SnapshotEditor title="Im Editor" />
-        </ColorSchemeSnapshot>
-    ),
+    args: {
+        children: <SnapshotEditor title="Im Editor" />,
+    },
 };

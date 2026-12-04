@@ -2,7 +2,6 @@ import { type NormSource, useParallax } from '@samisdat/tools';
 import { HillsView } from '@samisdat/ui-components/Demo/Parallax/HillsView';
 import { DemoParallaxSectors } from '@samisdat/ui-components/Demo/Parallax/Sectors';
 import { InteractionGhost, trackpadDemoScript } from '@samisdat/ui-components/InteractionGhost';
-
 import { useRef } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react';
@@ -20,7 +19,7 @@ const HillsPicture = ({ source }: { source: NormSource }) => {
 };
 
 const meta = {
-    title: 'InteractionGhost/InteractionGhost',
+    title: 'Interaction/InteractionGhost/InteractionGhost',
     component: InteractionGhost,
     parameters: { layout: 'centered' },
     tags: ['autodocs'],
@@ -38,7 +37,7 @@ const meta = {
         children: { control: false },
     },
     decorators: [
-        (Story) => (
+        Story => (
             <div style={{ width: 450 }}>
                 <Story />
             </div>
@@ -50,21 +49,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Sectors: Story = {
-    render: (args) => (
-        <InteractionGhost {...args}>{(source) => <DemoParallaxSectors source={source} />}</InteractionGhost>
-    ),
+    render: args => <InteractionGhost {...args}>{source => <DemoParallaxSectors source={source} />}</InteractionGhost>,
 };
 
 export const Hills: Story = {
     args: { aspectRatio: 450 / 600 },
     decorators: [
-        (Story) => (
+        Story => (
             <div style={{ width: 300 }}>
                 <Story />
             </div>
         ),
     ],
-    render: (args) => (
-        <InteractionGhost {...args}>{(source) => <HillsPicture source={source} />}</InteractionGhost>
-    ),
+    render: args => <InteractionGhost {...args}>{source => <HillsPicture source={source} />}</InteractionGhost>,
 };

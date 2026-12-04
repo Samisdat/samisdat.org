@@ -3,7 +3,7 @@ import { DemoBox } from '@samisdat/ui-components/DemoBox';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'DemoBox',
+    title: 'Demo/DemoBox',
     component: DemoBox,
     tags: ['autodocs'],
 } satisfies Meta<typeof DemoBox>;

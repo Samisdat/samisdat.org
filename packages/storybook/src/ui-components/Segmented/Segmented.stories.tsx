@@ -1,6 +1,6 @@
 import { Segmented as SegmentedComponent } from '@samisdat/ui-components/Segmented';
 import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -8,7 +8,6 @@ const meta = {
     title: 'Controls/Segmented',
     component: SegmentedComponent,
     tags: ['autodocs'],
-    parameters: {},
 } satisfies Meta<typeof SegmentedComponent>;
 
 export default meta;
@@ -25,9 +24,9 @@ export const Segmented: Story = {
         label: 'Gemessen auf',
         value: 'raised',
         options,
-        onChange: () => {},
+        onChange: fn(),
     },
-    render: args => {
+    render: function Render(args) {
         const [value, setValue] = useState(args.value);
         return (
             <SegmentedComponent
@@ -37,21 +36,24 @@ export const Segmented: Story = {
             />
         );
     },
-    play: async ({ canvasElement }) => {
-        const canvas = within(canvasElement);
+    play: async ({ canvas, step }) => {
         const group = canvas.getByRole('group', { name: 'Gemessen auf' });
         const raised = within(group).getByLabelText('raised · highlight · selection');
         await expect(raised).toBeChecked();
 
-        // Pointer: picking another option moves the selection.
-        await userEvent.click(within(group).getByLabelText('code'));
-        await expect(within(group).getByLabelText('code')).toBeChecked();
-        await expect(raised).not.toBeChecked();
+        await step('Pointer', async () => {
+            // Picking another option moves the selection.
+            await userEvent.click(within(group).getByLabelText('code'));
+            await expect(within(group).getByLabelText('code')).toBeChecked();
+            await expect(raised).not.toBeChecked();
+        });
 
-        // Keyboard: arrow keys move the selection inside the radio group.
-        await userEvent.keyboard('{ArrowLeft}');
-        await expect(raised).toBeChecked();
-        await expect(raised).toHaveFocus();
+        await step('Keyboard', async () => {
+            // Arrow keys move the selection inside the radio group.
+            await userEvent.keyboard('{ArrowLeft}');
+            await expect(raised).toBeChecked();
+            await expect(raised).toHaveFocus();
+        });
     },
 };
 
@@ -88,7 +90,7 @@ const Controlled = ({ width }: { width: number }) => {
     );
 };
 
-const manyArgs = { label: 'Typography preset', value: 'plex', options: presets, onChange: () => {} };
+const manyArgs = { label: 'Typography preset', value: 'plex', options: presets, onChange: fn() };
 
 /** 13 options in a container too narrow for them: one row, scrolls, fades only where content is hidden. */
 export const ManyOptions: Story = {
