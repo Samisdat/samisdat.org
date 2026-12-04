@@ -24,8 +24,8 @@ describe('pointerSource', () => {
     const setup = () => {
         const target = new EventTarget();
         const element = Object.assign(target, { getBoundingClientRect: () => rect }) as unknown as HTMLElement;
-        const fire = (type: string, clientX: number, clientY: number) =>
-            target.dispatchEvent(Object.assign(new Event(type), { clientX, clientY }));
+        const fire = (type: string, clientX: number, clientY: number, pointerType = 'mouse') =>
+            target.dispatchEvent(Object.assign(new Event(type), { clientX, clientY, pointerType }));
         return { element, fire };
     };
 
@@ -50,5 +50,43 @@ describe('pointerSource', () => {
         fire('pointermove', 200, 100);
 
         expect(listener).not.toHaveBeenCalled();
+    });
+
+    it('follows touch like the mouse by default', () => {
+        const { element, fire } = setup();
+        const listener = vi.fn();
+        pointerSource(element).subscribe(listener);
+
+        fire('pointerdown', 100, 150, 'touch');
+        fire('pointerup', 100, 150, 'touch');
+
+        expect(listener).toHaveBeenCalledTimes(1);
+        expect(listener).toHaveBeenCalledWith({ x: -1, y: 1 });
+    });
+
+    describe("with touch: 'drag'", () => {
+        it('ignores a touch pointerdown but follows a touch drag', () => {
+            const { element, fire } = setup();
+            const listener = vi.fn();
+            pointerSource(element, { touch: 'drag' }).subscribe(listener);
+
+            fire('pointerdown', 100, 150, 'touch');
+            fire('pointermove', 250, 75, 'touch');
+
+            expect(listener).toHaveBeenCalledTimes(1);
+            expect(listener).toHaveBeenCalledWith({ x: 0.5, y: -0.5 });
+        });
+
+        it('keeps the mouse unchanged', () => {
+            const { element, fire } = setup();
+            const listener = vi.fn();
+            pointerSource(element, { touch: 'drag' }).subscribe(listener);
+
+            fire('pointerdown', 100, 150);
+            fire('pointerup', 100, 150);
+
+            expect(listener).toHaveBeenCalledTimes(1);
+            expect(listener).toHaveBeenCalledWith({ x: -1, y: 1 });
+        });
     });
 });
