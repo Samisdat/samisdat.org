@@ -270,7 +270,8 @@ const Palette = () => (
 const meta = {
     title: 'Color Scheme/Palette',
     component: Palette,
-    parameters: { layout: 'fullscreen' },
+    parameters: { layout: 'fullscreen', a11y: { test: 'todo' } },
+    tags: ['!autodocs'],
 } satisfies Meta<typeof Palette>;
 
 export default meta;

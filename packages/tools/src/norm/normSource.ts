@@ -26,23 +26,10 @@ export const pointerToNorm = (
     return { x: (relativeX - 0.5) * 2, y: (relativeY - 0.5) * 2 };
 };
 
-export type PointerSourceOptions = {
-    /**
-     * How touch input is read. Mouse and pen always follow pointermove / pointerdown.
-     * - `follow` (default): like the mouse, a tap or drag sets the position.
-     * - `drag`: only a drag moves the position. A touch that starts a scroll does not make the position jump.
-     */
-    touch?: 'follow' | 'drag';
-};
-
 /** Norm of pointermove / pointerdown on `element`; listeners are attached lazily per subscriber. */
-export const pointerSource = (
-    element: ParallaxElement,
-    { touch = 'follow' }: PointerSourceOptions = {}
-): NormSource => ({
-    subscribe: listener => {
+export const pointerSource = (element: ParallaxElement): NormSource => ({
+    subscribe: (listener) => {
         const handle = (event: PointerEvent) => {
-            if (event.type === 'pointerdown' && touch === 'drag' && event.pointerType === 'touch') return;
             const norm = pointerToNorm(event.clientX, event.clientY, element.getBoundingClientRect());
             if (norm) listener(norm);
         };

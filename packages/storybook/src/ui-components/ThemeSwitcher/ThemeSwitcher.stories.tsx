@@ -1,15 +1,13 @@
 import { ThemeName, ThemeSwitcher } from '@samisdat/ui-components/ThemeSwitcher';
 import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent } from 'storybook/test';
 
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'Interaction/ThemeSwitcher',
+    title: 'Controls/ThemeSwitcher',
     component: ThemeSwitcher,
     tags: ['autodocs'],
-    parameters: {},
 } satisfies Meta<typeof ThemeSwitcher>;
 
 export default meta;
@@ -31,16 +29,14 @@ export const LightMode: Story = {
         theme: 'light',
         onUpdate: fn(),
     },
-    play: async ({ canvasElement, args: _args }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas, args: _args }) => {
         // Find the checkbox
         const checkbox = canvas.getByRole('checkbox');
-        expect(checkbox).toBeInTheDocument();
-        expect(checkbox).not.toBeChecked(); // light = unchecked
+        await expect(checkbox).toBeInTheDocument();
+        await expect(checkbox).not.toBeChecked(); // light = unchecked
 
         // Label is static; the checked state conveys on/off
-        expect(canvas.getByRole('checkbox', { name: 'Dark Mode' })).toBeInTheDocument();
+        await expect(canvas.getByRole('checkbox', { name: 'Dark Mode' })).toBeInTheDocument();
     },
 };
 
@@ -49,16 +45,14 @@ export const DarkMode: Story = {
         theme: 'dark',
         onUpdate: fn(),
     },
-    play: async ({ canvasElement, args: _args }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas, args: _args }) => {
         // Find the checkbox
         const checkbox = canvas.getByRole('checkbox');
-        expect(checkbox).toBeInTheDocument();
-        expect(checkbox).toBeChecked(); // dark = checked
+        await expect(checkbox).toBeInTheDocument();
+        await expect(checkbox).toBeChecked(); // dark = checked
 
         // Label is static; the checked state conveys on/off
-        expect(canvas.getByRole('checkbox', { name: 'Dark Mode' })).toBeInTheDocument();
+        await expect(canvas.getByRole('checkbox', { name: 'Dark Mode' })).toBeInTheDocument();
     },
 };
 
@@ -67,18 +61,16 @@ export const ToggleTheme: Story = {
         theme: 'light',
         onUpdate: fn(),
     },
-    play: async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas, args }) => {
         // Find the checkbox
         const checkbox = canvas.getByRole('checkbox');
 
         // Initially light (unchecked)
-        expect(checkbox).not.toBeChecked();
+        await expect(checkbox).not.toBeChecked();
 
         // Click to toggle to dark
         await userEvent.click(checkbox);
-        expect(args.onUpdate).toHaveBeenCalledWith('dark');
+        await expect(args.onUpdate).toHaveBeenCalledWith('dark');
     },
 };
 
@@ -87,18 +79,16 @@ export const ToggleFromDark: Story = {
         theme: 'dark',
         onUpdate: fn(),
     },
-    play: async ({ canvasElement, args }) => {
-        const canvas = within(canvasElement);
-
+    play: async ({ canvas, args }) => {
         // Find the checkbox
         const checkbox = canvas.getByRole('checkbox');
 
         // Initially dark (checked)
-        expect(checkbox).toBeChecked();
+        await expect(checkbox).toBeChecked();
 
         // Click to toggle to light
         await userEvent.click(checkbox);
-        expect(args.onUpdate).toHaveBeenCalledWith('light');
+        await expect(args.onUpdate).toHaveBeenCalledWith('light');
     },
 };
 

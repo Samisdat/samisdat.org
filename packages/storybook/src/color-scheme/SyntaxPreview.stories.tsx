@@ -109,6 +109,7 @@ const meta = {
     title: 'Color Scheme/Syntax Preview',
     component: SyntaxPreview,
     parameters: { layout: 'fullscreen' },
+    tags: ['!autodocs'],
 } satisfies Meta<typeof SyntaxPreview>;
 
 export default meta;

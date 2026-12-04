@@ -76,6 +76,18 @@ const config: StorybookConfig = {
             '@samisdat/ui-components > @fortawesome/free-regular-svg-icons',
             '@samisdat/ui-components > @fortawesome/free-solid-svg-icons',
             '@samisdat/ui-components > @fortawesome/fontawesome-svg-core',
+            // The scholion story compiles MDX in the browser with the website's pipeline (website/.../compile.ts).
+            '@samisdat/website > @mdx-js/mdx',
+            '@samisdat/website > rehype-accessible-emojis',
+            '@samisdat/website > rehype-autolink-headings',
+            '@samisdat/website > rehype-pretty-code',
+            '@samisdat/website > rehype-slug',
+            '@samisdat/website > remark-breaks',
+            '@samisdat/website > remark-frontmatter',
+            '@samisdat/website > remark-gfm',
+            '@samisdat/website > remark-mdx-frontmatter',
+            '@samisdat/website > shiki',
+            '@samisdat/codeprose > unist-util-visit',
         ];
 
         config.resolve = config.resolve || {};

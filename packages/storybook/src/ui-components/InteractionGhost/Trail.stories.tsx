@@ -1,6 +1,6 @@
 import { Trail } from '@samisdat/ui-components/InteractionGhost/Trail';
 
-import { Stage } from './Stage';
+import { withStage } from './Stage';
 
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -10,19 +10,13 @@ const points = Array.from({ length: 19 }, (_, i) => ({
 }));
 
 const meta = {
-    title: 'InteractionGhost/Trail',
+    title: 'Interaction/InteractionGhost/Trail',
     component: Trail,
     parameters: { layout: 'centered' },
     tags: ['autodocs'],
     args: { points, presence: 1 },
     argTypes: { presence: { control: { type: 'range', min: 0, max: 1, step: 0.01 } } },
-    decorators: [
-        (Story) => (
-            <Stage>
-                <Story />
-            </Stage>
-        ),
-    ],
+    decorators: [withStage],
 } satisfies Meta<typeof Trail>;
 
 export default meta;

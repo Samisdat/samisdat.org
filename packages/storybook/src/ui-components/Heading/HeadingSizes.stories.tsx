@@ -22,9 +22,10 @@ const Sample = ({ presetId }: { presetId: string }) => {
 };
 
 const meta = {
-    title: 'Typo/Heading sizes',
+    title: 'Typo/Heading/Sizes',
     component: Sample,
     parameters: { chromatic: { viewports: [360, 800, 1280] } },
+    tags: ['autodocs'],
 } satisfies Meta<typeof Sample>;
 
 export default meta;

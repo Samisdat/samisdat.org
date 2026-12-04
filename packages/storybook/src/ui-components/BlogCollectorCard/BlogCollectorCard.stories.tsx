@@ -6,7 +6,6 @@ const meta = {
     title: 'Blog/BlogCollectorCard',
     component: BlogCollectorCardComponent,
     tags: ['autodocs'],
-    parameters: {},
 } satisfies Meta<typeof BlogCollectorCardComponent>;
 
 export default meta;

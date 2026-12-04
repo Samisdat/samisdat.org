@@ -1,7 +1,7 @@
 import { DeviceSketch } from '@samisdat/ui-components/InteractionGhost/devices/DeviceSketch';
 
-import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ComponentProps } from 'react';
 
 type DeviceFrame = ComponentProps<typeof DeviceSketch>['frame'];
 
@@ -32,8 +32,10 @@ const panel = (dark: boolean) => ({
 
 const range = { control: { type: 'range', min: -1, max: 1, step: 0.01 } } as const;
 
+// No `component`: the args are a synthetic model (x, y, down, tilt) that `toFrame` maps to the real `frame` prop,
+// so the component's props table would not match the controls.
 const meta = {
-    title: 'InteractionGhost/DeviceSketch',
+    title: 'Interaction/InteractionGhost/DeviceSketch',
     parameters: { layout: 'centered' },
     tags: ['autodocs'],
     args: { kind: 'pad', x: 0.3, y: -0.2, down: false, betaDeg: 15, gammaDeg: -20, dimmed: false },
@@ -44,13 +46,21 @@ const meta = {
         betaDeg: { control: { type: 'range', min: -30, max: 30, step: 1 } },
         gammaDeg: { control: { type: 'range', min: -30, max: 30, step: 1 } },
     },
-    render: (args) => (
+    render: args => (
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
             <div style={panel(true)}>
-                <DeviceSketch kind={args.kind} frame={toFrame(args)} dimmed={args.dimmed} />
+                <DeviceSketch
+                    kind={args.kind}
+                    frame={toFrame(args)}
+                    dimmed={args.dimmed}
+                />
             </div>
             <div style={panel(false)}>
-                <DeviceSketch kind={args.kind} frame={toFrame(args)} dimmed={args.dimmed} />
+                <DeviceSketch
+                    kind={args.kind}
+                    frame={toFrame(args)}
+                    dimmed={args.dimmed}
+                />
             </div>
         </div>
     ),

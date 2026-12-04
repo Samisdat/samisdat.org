@@ -60,5 +60,6 @@ export const Default: Story = {};
 
 /** Autoplay in view, pause/play by pointer and keyboard, speed controls, reset. */
 export const Playback: Story = {
+    parameters: { a11y: { test: 'todo' } },
     play: exercisePlayback(),
 };

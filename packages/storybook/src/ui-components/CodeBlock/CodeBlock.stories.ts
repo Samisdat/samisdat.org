@@ -3,7 +3,7 @@ import { CodeBlock } from '@samisdat/ui-components/CodeBlock';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'CodeBlock',
+    title: 'Typo/CodeBlock',
     component: CodeBlock,
     tags: ['autodocs'],
 } satisfies Meta<typeof CodeBlock>;

@@ -9,11 +9,14 @@ import {
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactNode } from 'react';
 
+// No `component`: the stories compose TopDock, BottomDock and DockProvider, so there is no single props table.
 const meta = {
     title: 'Layout/Docks',
     tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
+        // Sticky and fixed positioning need the story's own viewport; inline, the docs page's overflow containers swallow it.
+        docs: { story: { inline: false, height: '480px' } },
     },
 } satisfies Meta;
 

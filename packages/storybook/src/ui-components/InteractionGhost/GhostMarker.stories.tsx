@@ -1,11 +1,11 @@
 import { GhostMarker } from '@samisdat/ui-components/InteractionGhost/GhostMarker';
 
-import { Stage } from './Stage';
+import { withStage } from './Stage';
 
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-    title: 'InteractionGhost/GhostMarker',
+    title: 'Interaction/InteractionGhost/GhostMarker',
     component: GhostMarker,
     parameters: { layout: 'centered' },
     tags: ['autodocs'],
@@ -16,13 +16,7 @@ const meta = {
         y: { control: { type: 'range', min: 10, max: 85, step: 1 } },
         kind: { control: 'inline-radio', options: ['pad', 'touch', 'mouse'] },
     },
-    decorators: [
-        Story => (
-            <Stage>
-                <Story />
-            </Stage>
-        ),
-    ],
+    decorators: [withStage],
 } satisfies Meta<typeof GhostMarker>;
 
 export default meta;
