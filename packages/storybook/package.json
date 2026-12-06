@@ -10,9 +10,9 @@
     "test:ci": "vitest run --coverage"
   },
   "devDependencies": {
-    "@babel/preset-react": "^8.0.1",
-    "@babel/preset-typescript": "^8.0.7",
-    "@chromatic-com/storybook": "^5.6.0",
+    "@babel/preset-react": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
+    "@chromatic-com/storybook": "^5.6.1",
     "@fontsource-variable/source-code-pro": "^5.3.1",
     "@fontsource/playwrite-no": "^5.3.0",
     "@linaria/react": "catalog:",
