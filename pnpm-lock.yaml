@@ -343,8 +343,8 @@ importers:
         specifier: workspace:*
         version: link:../panorama
       '@storybook/addon-a11y':
-        specifier: ^10.6.9
-        version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+        specifier: ^11.0.1
+        version: 11.0.1(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
@@ -3152,10 +3152,10 @@ packages:
   '@stitches/core@1.2.8':
     resolution: {integrity: sha512-Gfkvwk9o9kE9r9XNBmJRfV8zONvXThnm1tcuojL04Uy5uRyqg93DC83lDebl0rocZCfKSjUv+fWYtMQmEDJldg==}
 
-  '@storybook/addon-a11y@10.6.9':
-    resolution: {integrity: sha512-z+nQJ0yCIRovchelyzE5I1ReujJ0FdTcA3eMyzB7zM+zZbUc3OO6NqDMdyYNhybocNbhVH5+wa2Jd470HeOnvQ==}
+  '@storybook/addon-a11y@11.0.1':
+    resolution: {integrity: sha512-xlQQe3eYpgIF/X9sIy42MkmOJsaDKJwD7FvDz9RAgHaBmxn89SrPyGUVk0UduJMAgDQpwSmdI2uWqJvWGIR0hw==}
     peerDependencies:
-      storybook: ^10.6.9
+      storybook: ^11.0.1
 
   '@storybook/addon-docs@10.6.9':
     resolution: {integrity: sha512-7OkDticuH8CUDRUtsV34Dk1vs6tgbGQ/wUQIGTerV5w4+17l+5r8ZhuSkcdVHhoxhfsodPGhB+x2Nmk5ROAqJg==}
@@ -3713,11 +3713,6 @@ packages:
 
   baseline-browser-mapping@2.11.34:
     resolution: {integrity: sha512-Aqr8mA1kIvyJ3UY5YAY7ib8LSo1DmDMbMnVqGPtsKW1LxaFQFwn9Eb3yvq2fUKJsRvaXjnAV7R5osqETapzNiA==}
-    engines: {node: '>=6.0.0'}
-    hasBin: true
-
-  baseline-browser-mapping@2.11.39:
-    resolution: {integrity: sha512-Q9buOYhr2ggrEZpImICecZTJHCCd8yXkRUokFlUEQ8uiD6oP82F4W4jWnhOHZYV+wlvrC51V7Wy0ULyWjil5Wg==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -7905,9 +7900,8 @@ snapshots:
 
   '@stitches/core@1.2.8': {}
 
-  '@storybook/addon-a11y@10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+  '@storybook/addon-a11y@11.0.1(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
-      '@storybook/global': 5.0.0
       axe-core: 4.14.1
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
 
@@ -8577,8 +8571,6 @@ snapshots:
 
   baseline-browser-mapping@2.11.34: {}
 
-  baseline-browser-mapping@2.11.39: {}
-
   baseline-browser-mapping@2.11.40: {}
 
   bignumber.js@9.3.1: {}
@@ -8595,7 +8587,7 @@ snapshots:
 
   browserslist@4.29.5:
     dependencies:
-      baseline-browser-mapping: 2.11.39
+      baseline-browser-mapping: 2.11.40
       caniuse-lite: 1.0.30001820
       electron-to-chromium: 1.5.468
       node-releases: 2.0.62
