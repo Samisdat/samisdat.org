@@ -1,5 +1,6 @@
 import { SandpackFiles } from '@codesandbox/sandpack-react';
 import { BlogCollectorCard } from '@samisdat/ui-components/BlogCollectorCard';
+import { HistoryCode, HistorySteps } from '@samisdat/ui-components/ColorHistory';
 import {
     SnapshotCode,
     SnapshotCvd,
@@ -27,6 +28,7 @@ import { Sandbox } from '../Sandbox';
 import { SandPackCSS } from '../Sandbox/SandPackCSS';
 import { TypeSpecimen } from '../TypeSpecimen';
 import * as ClientDemos from './ClientAnimations';
+import { HistoryFrame } from './HistoryFrame';
 import { SnapshotFrame } from './SnapshotFrame';
 import { TypographySnapshotFrame } from './TypographySnapshotFrame';
 
@@ -118,6 +120,10 @@ const baseComponents = {
     SnapshotScales,
     SnapshotExceptions,
     SnapshotEditor,
+    // Color history: frame loads content/history/<id>.json
+    ColorHistory: HistoryFrame,
+    HistorySteps,
+    HistoryCode,
     TypeSpecimen,
     TypographySnapshot: TypographySnapshotFrame,
 };

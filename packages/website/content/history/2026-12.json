@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "id": "2026-12",
+  "inks": [
+    "ruby",
+    "copper",
+    "gold",
+    "jade",
+    "turquoise",
+    "steel",
+    "sapphire",
+    "amethyst",
+    "rose",
+    "lapis"
+  ],
+  "states": [
+    {
+      "id": "e5942f93",
+      "date": "2026-10-05",
+      "inks": {
+        "ruby": "oklch(0.64 0.22 10)",
+        "copper": "oklch(0.73 0.16 60)",
+        "gold": "oklch(0.83 0.16 85)",
+        "jade": "oklch(0.6806 0.1689 154.78)",
+        "turquoise": "oklch(0.78 0.11 190)",
+        "steel": "oklch(0.659 0.112 201.2)",
+        "sapphire": "oklch(0.62 0.19 265)",
+        "amethyst": "oklch(0.6 0.22 305)",
+        "rose": "oklch(0.72 0.28 330)",
+        "lapis": null
+      },
+      "surface": "oklch(0.22 0.05 300)",
+      "text": "oklch(0.8497 0.037 30)",
+      "textSecondary": "oklch(0.7797 0.037 30)"
+    },
+    {
+      "id": "374889a6",
+      "date": "2026-10-05",
+      "inks": {
+        "ruby": "oklch(0.68 0.208 25)",
+        "copper": "oklch(0.775 0.119 69)",
+        "gold": "oklch(0.832 0.162 85.7)",
+        "jade": "oklch(0.746 0.172 158.1)",
+        "turquoise": "oklch(0.793 0.132 202.6)",
+        "steel": "oklch(0.782 0.048 198.4)",
+        "sapphire": "oklch(0.767 0.125 248)",
+        "amethyst": "oklch(0.777 0.078 303.2)",
+        "rose": "oklch(0.807 0.189 326.9)",
+        "lapis": "oklch(0.838 0.08 262.6)"
+      },
+      "surface": "oklch(0.22 0.05 300)",
+      "text": "oklch(0.8497 0.037 30)",
+      "textSecondary": "oklch(0.7797 0.037 30)"
+    },
+    {
+      "id": "b30d2c1a",
+      "date": "2026-10-13",
+      "inks": {
+        "ruby": "oklch(0.75 0.15 32)",
+        "copper": "oklch(0.775 0.119 69)",
+        "gold": "oklch(0.832 0.162 85.7)",
+        "jade": "oklch(0.746 0.172 158.1)",
+        "turquoise": "oklch(0.793 0.132 202.6)",
+        "steel": "oklch(0.782 0.048 198.4)",
+        "sapphire": "oklch(0.767 0.125 248)",
+        "amethyst": "oklch(0.777 0.078 303.2)",
+        "rose": "oklch(0.807 0.189 326.9)",
+        "lapis": "oklch(0.838 0.08 262.6)"
+      },
+      "surface": "oklch(0.22 0.05 300)",
+      "text": "oklch(0.854 0.037 30)",
+      "textSecondary": "oklch(0.7797 0.037 30)"
+    },
+    {
+      "id": "heute",
+      "date": "",
+      "inks": {
+        "ruby": "oklch(0.64 0.22 10.075)",
+        "copper": "oklch(0.744 0.16 60.228)",
+        "gold": "oklch(0.832 0.162 85.7)",
+        "jade": "oklch(0.714 0.17 154.582)",
+        "turquoise": "oklch(0.78 0.11 189.969)",
+        "steel": "oklch(0.72 0.114 200.887)",
+        "sapphire": "oklch(0.735 0.136 260.897)",
+        "amethyst": "oklch(0.751 0.164 307.17)",
+        "rose": "oklch(0.764 0.24 327.936)",
+        "lapis": "oklch(0.838 0.08 262.6)"
+      },
+      "surface": "oklch(0.22 0.05 300)",
+      "text": "oklch(0.854 0.037 30)",
+      "textSecondary": "oklch(0.7797 0.037 30)"
+    }
+  ],
+  "delta": [
+    {
+      "ruby": 0.06973140166398832,
+      "copper": 0.06461290885060943,
+      "gold": 0.003445117821231776,
+      "jade": 0.06621392688913504,
+      "turquoise": 0.03677468196053871,
+      "steel": 0.1387005277974994,
+      "sapphire": 0.16706143807520582,
+      "amethyst": 0.22695800238865363,
+      "rose": 0.1265103901372285,
+      "lapis": null
+    },
+    {
+      "ruby": 0.0934297604491283,
+      "copper": 0,
+      "gold": 0,
+      "jade": 0,
+      "turquoise": 0,
+      "steel": 0,
+      "sapphire": 0,
+      "amethyst": 0,
+      "rose": 0,
+      "lapis": 0
+    },
+    {
+      "ruby": 0.14755864714995134,
+      "copper": 0.05556456383186302,
+      "gold": 0,
+      "jade": 0.03373724136017122,
+      "turquoise": 0.03682131014901551,
+      "steel": 0.09061075119704956,
+      "sapphire": 0.04475178214408531,
+      "amethyst": 0.0901853114220586,
+      "rose": 0.06681938196096224,
+      "lapis": 0
+    }
+  ],
+  "notes": [
+    {
+      "state": 1,
+      "text": "APCA-Gate und Farbfehlsichtigkeits-Lint: Fast alle Inks werden heller, die Kommentarfarbe kommt dazu."
+    },
+    {
+      "state": 1,
+      "ink": "ruby",
+      "text": "Bleibt kräftig, obwohl es die APCA-Marke nicht erreicht. Die Entscheidung fiel gegen einen Lachs-Ton."
+    },
+    {
+      "state": 1,
+      "ink": "copper",
+      "text": "Für die APCA-Marke Lc 60,5 aufgehellt."
+    },
+    {
+      "state": 1,
+      "ink": "steel",
+      "text": "Heller und blasser, damit es sich von Turquoise trennt."
+    },
+    {
+      "state": 1,
+      "ink": "sapphire",
+      "text": "Stufe 600 war für APCA zu dunkel, Wechsel auf Stufe 400."
+    },
+    {
+      "state": 1,
+      "ink": "amethyst",
+      "text": "Heller für APCA, dann die Sättigung halbiert, damit der Abstand zu Rose ΔE 0,082 hält. Daher fast Grau."
+    },
+    {
+      "state": 1,
+      "ink": "lapis",
+      "text": "Neue Farbe für Kommentare."
+    },
+    {
+      "state": 2,
+      "ink": "ruby",
+      "text": "Muss auch auf Raised, Highlight und Selection 4,5:1 erreichen. Das gelang nur mit dem helleren, lachsfarbenen Ton."
+    },
+    {
+      "state": 3,
+      "text": "Zurück zu den gesättigten Inks, aber mit AAA auf der Fläche und 4,5:1 auf Raised. Ruby bleibt als bewusste Ausnahme das Original (AA)."
+    }
+  ],
+  "variants": [
+    {
+      "id": "Vorschlag A",
+      "mapping": {
+        "num": "copper",
+        "prop": "text",
+        "comp": "steel"
+      }
+    }
+  ]
+}
