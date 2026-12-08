@@ -28,6 +28,7 @@ const Row = styled.div`
     align-items: center;
     gap: 0.5rem;
     font-size: 0.8125rem;
+    font-weight: 700;
 `;
 
 const Track = styled.div`
@@ -74,7 +75,7 @@ export const SnapshotModes: FC<BlockProps> = props => {
                 <Grid>
                     {(['dark', 'light'] as const).map(mode => {
                         const m = data.modes[mode];
-                        const bg = m.colors['syntax.background'];
+                        const bg = m.colors['surface.default'];
                         return (
                             <Side
                                 key={mode}
@@ -88,13 +89,13 @@ export const SnapshotModes: FC<BlockProps> = props => {
                                     {mode === 'dark' ? 'Dunkel' : 'Hell'}
                                 </strong>
                                 {data.inks.map(ink => {
-                                    const r = m.contrast[ink]['syntax.background'];
+                                    const r = m.contrast[ink]['surface.default'];
                                     return (
                                         <Row key={ink}>
                                             <Mono style={{ color: m.colors[ink] }}>{label(ink)}</Mono>
                                             <Track
                                                 style={
-                                                    { '--track': m.colors['surface.default'] } as React.CSSProperties
+                                                    { '--track': m.colors['surface.raised'] } as React.CSSProperties
                                                 }
                                             >
                                                 <div

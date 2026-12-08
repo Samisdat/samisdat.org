@@ -34,6 +34,7 @@ export type ModeSnapshot = {
     /** foreground id -> surface id -> rating. */
     contrast: Record<string, Record<string, Rating>>;
     code: {
+        /** Background of code blocks on the site (`surface.default`). */
         bg: string;
         fg: string;
         theme: CodeLine[];

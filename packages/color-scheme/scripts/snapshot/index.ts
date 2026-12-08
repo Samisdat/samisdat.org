@@ -101,7 +101,8 @@ function buildMode(mode: Mode): ModeSnapshot {
         }
     }
 
-    const bg = colors['syntax.background'];
+    // Code blocks on the site render on surface-default (see plugin-shiki); measure against that.
+    const bg = colors['surface.default'];
     const legend = tokens
         .filter(t => t.id.startsWith('syntax.') && t.id !== 'syntax.background')
         .map(t => {
