@@ -91,7 +91,6 @@ export const shikiTheme: ShikiTheme = {
         "constant",
         "constant.language",
         "support.constant",
-        "variable.other.constant",
         "variable.language"
       ],
       "settings": {
@@ -160,7 +159,6 @@ export const shikiTheme: ShikiTheme = {
     {
       "scope": [
         "entity.name.tag",
-        "support.class.component",
         "punctuation.definition.tag"
       ],
       "settings": {

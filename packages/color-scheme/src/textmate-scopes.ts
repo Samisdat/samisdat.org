@@ -62,9 +62,10 @@ export const captures = [
         scopes: ['constant.numeric', 'keyword.other.unit'],
     },
     {
-        // Includes booleans, null/undefined and `this`/`super`.
+        // Includes booleans, null/undefined and `this`/`super`. Not `variable.other.constant`:
+        // that is every `const` binding, which belongs to `variable`.
         capture: 'constant',
-        scopes: ['constant', 'constant.language', 'support.constant', 'variable.other.constant', 'variable.language'],
+        scopes: ['constant', 'constant.language', 'support.constant', 'variable.language'],
     },
     {
         capture: 'function',
@@ -109,8 +110,9 @@ export const captures = [
         ],
     },
     {
+        // JSX components (`support.class.component`) fall through to `support.class` in `type`.
         capture: 'tag',
-        scopes: ['entity.name.tag', 'support.class.component', 'punctuation.definition.tag'],
+        scopes: ['entity.name.tag', 'punctuation.definition.tag'],
     },
     {
         capture: 'tag.attribute',

@@ -222,10 +222,10 @@
       "$value": "{ink.steel}"
     },
     "number": {
-      "$value": "{ink.jade}"
+      "$value": "{ink.copper}"
     },
     "constant": {
-      "$value": "{ink.jade}"
+      "$value": "{ink.copper}"
     },
     "function": {
       "$value": "{ink.sapphire}"
@@ -240,7 +240,7 @@
       "$value": "{ink.gold}"
     },
     "property": {
-      "$value": "{ink.turquoise}"
+      "$value": "{text.default}"
     },
     "tag": {
       "$value": "{ink.rose}"
