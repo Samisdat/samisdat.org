@@ -33,7 +33,7 @@
         "entity.other.inherited-class"
       ],
       "settings": {
-        "foreground": "#fe8770"
+        "foreground": "#f2396d"
       }
     },
     {
@@ -45,7 +45,7 @@
         "markup.inline.raw"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#21c171"
       }
     },
     {
@@ -57,7 +57,7 @@
         "keyword.control.anchor.regexp"
       ],
       "settings": {
-        "foreground": "#94c2c3"
+        "foreground": "#2bbac2"
       }
     },
     {
@@ -66,7 +66,7 @@
         "keyword.other.unit"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#21c171"
       }
     },
     {
@@ -78,7 +78,7 @@
         "variable.language"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#21c171"
       }
     },
     {
@@ -90,7 +90,7 @@
         "meta.definition.method entity.name.function"
       ],
       "settings": {
-        "foreground": "#6fbaff"
+        "foreground": "#77a9fe"
       }
     },
     {
@@ -103,7 +103,7 @@
         "meta.type.annotation entity.name.type"
       ],
       "settings": {
-        "foreground": "#94c2c3"
+        "foreground": "#2bbac2"
       }
     },
     {
@@ -137,7 +137,7 @@
         "entity.name.tag.yaml"
       ],
       "settings": {
-        "foreground": "#1ad4e0"
+        "foreground": "#51cec7"
       }
     },
     {
@@ -147,7 +147,7 @@
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "#fe90ff"
+        "foreground": "#ff6dfe"
       }
     },
     {
@@ -155,7 +155,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#c0abe0"
+        "foreground": "#ca8ffe"
       }
     },
     {
@@ -184,7 +184,7 @@
         "meta.diff.header.to-file"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#21c171"
       }
     },
     {
@@ -193,7 +193,7 @@
         "meta.diff.header.from-file"
       ],
       "settings": {
-        "foreground": "#fe8770"
+        "foreground": "#f2396d"
       }
     }
   ],

@@ -249,7 +249,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.75, 0.15, 32]
+          "components": [0.64, 0.22, 10.075]
         },
         "$description": "Dark-Ink (ink.ruby): AAA (WCAG ≥ 7:1) auf surface.default (7,46:1), heller und wärmer als die Skala; L 0.75, Chroma 0.15, Farbton 32 statt 10. Auf surface.raised, highlight und selection (#45385b) nur 4,52:1, knappe Marge über AA 4,5:1. Vorher: oklch(0.738 0.16 32), 4,30:1 dort."
       },
@@ -322,7 +322,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.775, 0.119, 69]
+          "components": [0.744, 0.16, 60.228]
         },
         "$description": "Dark-Ink (ink.copper), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.775, Chroma 0.119, Farbton 69 (Skalen-Hue 60). Letzte Feinabstimmung ab oklch(0.771 0.122 69.2), ΔE OK 0.0050. Vorher: oklch(0.73 0.16 60)."
       },
@@ -468,7 +468,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.746, 0.172, 158.1]
+          "components": [0.714, 0.17, 154.582]
         },
         "$description": "Dark-Ink (ink.jade), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.746, Chroma 0.172, Farbton 158.1 (Skalen-Hue 155). Letzte Feinabstimmung ab oklch(0.742 0.17 157.5), ΔE OK 0.0048. Vorher: oklch(0.758 0.1554 155)."
       },
@@ -542,7 +542,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.793, 0.132, 202.6]
+          "components": [0.78, 0.11, 189.969]
         },
         "$description": "Dark-Ink (ink.turquoise), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.793, Chroma 0.132, Farbton 202.6 (Skalen-Hue 190). Letzte Feinabstimmung ab oklch(0.794 0.128 202.6), ΔE OK 0.0041. Vorher: oklch(0.78 0.11 190)."
       },
@@ -615,7 +615,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.782, 0.048, 198.4]
+          "components": [0.72, 0.114, 200.887]
         },
         "$description": "Dark-Ink (ink.steel), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.782, Chroma 0.048, Farbton 198.4 (Skalen-Hue 200). Letzte Feinabstimmung ab oklch(0.781 0.048 198.4), ΔE OK 0.0010. Vorher: oklch(0.7417 0.103 200)."
       },
@@ -689,7 +689,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.767, 0.125, 248]
+          "components": [0.735, 0.136, 260.897]
         },
         "$description": "Dark-Ink (ink.sapphire), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.767, Chroma 0.125, Farbton 248 (Skalen-Hue 265). Letzte Feinabstimmung ab oklch(0.764 0.125 250.2), ΔE OK 0.0057. Vorher: oklch(0.767 0.1182 265)."
       },
@@ -834,7 +834,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.777, 0.078, 303.2]
+          "components": [0.751, 0.164, 307.17]
         },
         "$description": "Dark-Ink (ink.amethyst), ΔE OK ≥ 0,082 und CVD ≥ 0,041 (Marge gegenüber den Schwellen 0,08 / 0,04); L 0.777, Chroma 0.078, Farbton 303.2 (Skalen-Hue 305). Letzte Feinabstimmung ab oklch(0.773 0.08 303.4), ΔE OK 0.0045. Vorher: oklch(0.7548 0.1579 305)."
       },
@@ -908,7 +908,7 @@
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.72, 0.28, 330]
+          "components": [0.764, 0.24, 327.936]
         },
         "$description": "Farbupdate: von keinem Ebene-2-Token mehr genutzt (war Dark-Ink ink.rose); Wert unverändert (Skalen-Hue 330). Abgeleitet aus dem Roh-Primitive oklch(72% 0.20 345) (c * 1.4, h - 15); das Primitive wurde nie direkt gerendert und entfällt."
       },
