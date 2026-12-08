@@ -31,10 +31,12 @@ export const Steps: Story = {
     },
 };
 
-/** The same eight lines in every state, only the inks change. */
+/** The same sample in every state and variant, only the inks change. */
 export const Code: Story = {
     args: { children: <HistoryCode title="Derselbe Code in vier Ständen" /> },
     play: async ({ canvasElement }) => {
-        await expect(canvasElement.querySelectorAll('pre')).toHaveLength(data.states.length);
+        await expect(canvasElement.querySelectorAll('pre')).toHaveLength(
+            data.states.length + (data.variants?.length ?? 0)
+        );
     },
 };
