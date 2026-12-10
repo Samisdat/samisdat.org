@@ -107,6 +107,8 @@ const baseComponents = {
     DemoSmilDisc: ClientDemos.DemoSmilDisc,
     DemoSmilCrank: ClientDemos.DemoSmilCrank,
     DemoSmilCrankFormula: ClientDemos.DemoSmilCrankFormula,
+    GamutComparison: ClientDemos.GamutComparison,
+    HueSlice: ClientDemos.HueSlice,
     // Color scheme snapshot: frame loads content/snapshots/<id>.json, blocks render it
     ColorSchemeSnapshot: SnapshotFrame,
     SnapshotInks,
