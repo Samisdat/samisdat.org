@@ -7,14 +7,12 @@
  * the OKLCH primitives to CSS `oklch()` strings. Ink names are today's; the later rename to
  * material names is not counted as a change. Format: ./types.ts.
  */
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-
-import { formatCss } from 'culori';
 
 import { deltaE } from '../snapshot/measure';
 import { NOTES } from './notes';
+import { css, darkTokens, git, INKS } from './tokens';
 
 import type { History, HistoryState, HistoryVariant } from './types';
 
@@ -28,68 +26,14 @@ const out = new URL(`../../../website/content/history/${id}.json`, import.meta.u
 /** The states in order; the last one is the working tree. */
 const COMMITS = ['e5942f93', '374889a6', 'b30d2c1a'];
 
-/** Today's ink name -> token name at the commits (before the rename to materials). */
 /** Syntax mappings shown as extra code cards; role names are those of the ColorHistory `Code` block. */
 const VARIANTS: HistoryVariant[] = [
     // Number apart from string, property in the foreground, components in the type colour.
     { id: 'Vorschlag A', mapping: { num: 'copper', prop: 'text', comp: 'steel' } },
 ];
 
-const OLD_NAME: Record<string, string> = {
-    ruby: 'red',
-    copper: 'orange',
-    gold: 'yellow',
-    jade: 'green',
-    turquoise: 'teal',
-    steel: 'cyan',
-    sapphire: 'blue',
-    amethyst: 'purple',
-    rose: 'pink',
-    lapis: 'comment',
-};
-const INKS = Object.keys(OLD_NAME);
-
-type Node = { $value?: unknown; [key: string]: unknown };
-
-const tokensDir = new URL('../../tokens/', import.meta.url);
-const gitRoot = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
-const tokenFile = (name: string, commit?: string): Node =>
-    JSON.parse(
-        commit
-            ? execFileSync('git', ['show', `${commit}:packages/color-scheme/tokens/${name}`], {
-                  cwd: gitRoot,
-                  encoding: 'utf8',
-              })
-            : readFileSync(new URL(name, tokensDir), 'utf8')
-    ) as Node;
-
-const lookup = (tree: Node, path: string): Node | undefined =>
-    path.split('.').reduce<Node | undefined>((node, key) => node?.[key] as Node | undefined, tree);
-
-type Oklch = { l: number; c: number; h: number };
-
-const resolve = (primitives: Node, dark: Node, path: string): Oklch => {
-    const value = (lookup(dark, path) ?? lookup(primitives, path))?.$value;
-    if (typeof value === 'string') return resolve(primitives, dark, value.replace(/^\{|\}$/g, ''));
-    const components = (value as { components?: number[] } | undefined)?.components;
-    if (!components) throw new Error(`cannot resolve ${path}`);
-    const [l, c, h] = components;
-    return { l, c, h };
-};
-
-const css = ({ l, c, h }: Oklch) => formatCss({ mode: 'oklch', l, c, h });
-
 const state = (commit?: string): HistoryState => {
-    const primitives = tokenFile('primitives.tokens.json', commit);
-    const dark = tokenFile('dark.tokens.json', commit);
-    const at = (path: string): Oklch | null => {
-        try {
-            return resolve(primitives, dark, path);
-        } catch {
-            return null;
-        }
-    };
-    const ink = (name: string) => at(`ink.${name}`) ?? at(`ink.${OLD_NAME[name]}`);
+    const { at, ink } = darkTokens(commit);
     const required = (path: string) =>
         at(path) ??
         (() => {
@@ -97,9 +41,7 @@ const state = (commit?: string): HistoryState => {
         })();
     return {
         id: commit ?? 'heute',
-        date: commit
-            ? execFileSync('git', ['show', '-s', '--format=%cs', commit], { cwd: gitRoot, encoding: 'utf8' }).trim()
-            : '',
+        date: commit ? git('show', '-s', '--format=%cs', commit) : '',
         inks: Object.fromEntries(INKS.map(name => [name, ink(name) ? css(ink(name)!) : null])),
         surface: css(required('surface.default')),
         text: css(required('text.default')),
