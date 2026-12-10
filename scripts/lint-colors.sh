@@ -64,6 +64,7 @@ fi
 # Excluded on purpose:
 # - packages/ui-components/src/tokens/** (theme definition and its consumers)
 # - packages/storybook/src/color-scheme/** (tooling stories that visualise values)
+# - packages/ui-components/src/ColorSpace/color/** (color math: formats and tests oklch() values as data)
 # - MiniPano, DemoAnimationsMorphHills, codesandboxes/templates (as above)
 # - black drop shadows (`box-shadow`/`text-shadow`, in JSX `boxShadow`/`textShadow`,
 #   with rgba(0, 0, 0, a)): an
@@ -84,7 +85,7 @@ LITERAL_RESULTS=$(grep -rnE \
   --exclude="*CodeBlock.stories.ts" \
   "\b(oklch|rgba?|hsla?)\(" \
   packages/website/src packages/ui-components/src packages/storybook/src 2>/dev/null \
-  | grep -vE "^packages/(ui-components/src/tokens|storybook/src/color-scheme)/" \
+  | grep -vE "^packages/(ui-components/src/tokens|ui-components/src/ColorSpace/color|storybook/src/color-scheme)/" \
   | grep -vE "(box|text)(-s|S)hadow:[^;]*rgba\(0, 0, 0, [0-9.]+\)" \
   || true)
 

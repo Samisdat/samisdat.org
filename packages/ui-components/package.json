@@ -13,6 +13,10 @@
       "types": "./src/*/index.tsx",
       "import": "./src/*/index.tsx"
     },
+    "./ColorSpace/*": {
+      "types": "./src/ColorSpace/*.tsx",
+      "import": "./src/ColorSpace/*.tsx"
+    },
     "./Demo/DemoContext": {
       "types": "./src/Demo/DemoContext.tsx",
       "import": "./src/Demo/DemoContext.tsx"
@@ -80,12 +84,14 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-shiki": "^0.11.3",
-    "shiki": "catalog:"
+    "shiki": "catalog:",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/culori": "^4.0.1",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/three": "^0.187.0",
     "happy-dom": "catalog:",
     "prettier": "catalog:",
     "prettier-plugin-multiline-arrays": "catalog:",

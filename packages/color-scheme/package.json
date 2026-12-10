@@ -23,6 +23,14 @@
       "types": "./scripts/snapshot/types.ts",
       "import": "./scripts/snapshot/types.ts"
     },
+    "./history-types": {
+      "types": "./scripts/history/types.ts",
+      "import": "./scripts/history/types.ts"
+    },
+    "./ink-history-types": {
+      "types": "./scripts/ink-history/types.ts",
+      "import": "./scripts/ink-history/types.ts"
+    },
     "./contrast": {
       "types": "./src/contrast.ts",
       "import": "./src/contrast.ts"
@@ -43,6 +51,8 @@
     "compare:themes": "tsx scripts/theme-compare/index.ts",
     "names:inks": "tsx scripts/name-distance.ts",
     "snapshot": "tsx scripts/snapshot/index.ts",
+    "history": "tsx scripts/history/index.ts",
+    "ink-history": "tsx scripts/ink-history/index.ts",
     "test": "vitest",
     "test:ci": "vitest run --coverage"
   },

@@ -33,7 +33,7 @@
         "entity.other.inherited-class"
       ],
       "settings": {
-        "foreground": "#fe8770"
+        "foreground": "#ff4985"
       }
     },
     {
@@ -45,7 +45,7 @@
         "markup.inline.raw"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -57,7 +57,7 @@
         "keyword.control.anchor.regexp"
       ],
       "settings": {
-        "foreground": "#94c2c3"
+        "foreground": "#2bbac2"
       }
     },
     {
@@ -66,7 +66,7 @@
         "keyword.other.unit"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -74,11 +74,10 @@
         "constant",
         "constant.language",
         "support.constant",
-        "variable.other.constant",
         "variable.language"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -90,7 +89,7 @@
         "meta.definition.method entity.name.function"
       ],
       "settings": {
-        "foreground": "#6fbaff"
+        "foreground": "#24c3ff"
       }
     },
     {
@@ -103,7 +102,7 @@
         "meta.type.annotation entity.name.type"
       ],
       "settings": {
-        "foreground": "#94c2c3"
+        "foreground": "#2bbac2"
       }
     },
     {
@@ -122,7 +121,7 @@
         "meta.function.parameters variable"
       ],
       "settings": {
-        "foreground": "#f7bf27"
+        "foreground": "#ebc603"
       }
     },
     {
@@ -137,17 +136,16 @@
         "entity.name.tag.yaml"
       ],
       "settings": {
-        "foreground": "#1ad4e0"
+        "foreground": "#07d8c8"
       }
     },
     {
       "scope": [
         "entity.name.tag",
-        "support.class.component",
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "#fe90ff"
+        "foreground": "#ed9cff"
       }
     },
     {
@@ -155,7 +153,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#c0abe0"
+        "foreground": "#a2b1ff"
       }
     },
     {
@@ -184,7 +182,7 @@
         "meta.diff.header.to-file"
       ],
       "settings": {
-        "foreground": "#0fcc82"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -193,7 +191,7 @@
         "meta.diff.header.from-file"
       ],
       "settings": {
-        "foreground": "#fe8770"
+        "foreground": "#ff4985"
       }
     }
   ],
