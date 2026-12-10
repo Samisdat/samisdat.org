@@ -4,23 +4,23 @@
 # `theme = samisdat` in the Ghostty config.
 
 palette = 0=#0f051d
-palette = 1=#f2396d
-palette = 2=#21c171
-palette = 3=#f7bf27
-palette = 4=#77a9fe
-palette = 5=#ca8ffe
+palette = 1=#ff4985
+palette = 2=#4ecc2d
+palette = 3=#ebc603
+palette = 4=#24c3ff
+palette = 5=#a2b1ff
 palette = 6=#2bbac2
 palette = 7=#e6c7c1
 palette = 8=#7b728c
-palette = 9=#f4902b
-palette = 10=#21c171
-palette = 11=#f7bf27
-palette = 12=#77a9fe
-palette = 13=#ff6dfe
-palette = 14=#51cec7
+palette = 9=#ff985b
+palette = 10=#4ecc2d
+palette = 11=#ebc603
+palette = 12=#24c3ff
+palette = 13=#ed9cff
+palette = 14=#07d8c8
 palette = 15=#f6d5d0
 background = #0f051d
 foreground = #e6c7c1
-cursor-color = #51cec7
+cursor-color = #07d8c8
 selection-background = #45385b
 selection-foreground = #e6c7c1

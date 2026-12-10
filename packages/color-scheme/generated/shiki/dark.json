@@ -33,7 +33,7 @@
         "entity.other.inherited-class"
       ],
       "settings": {
-        "foreground": "#f2396d"
+        "foreground": "#ff4985"
       }
     },
     {
@@ -45,7 +45,7 @@
         "markup.inline.raw"
       ],
       "settings": {
-        "foreground": "#21c171"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -66,7 +66,7 @@
         "keyword.other.unit"
       ],
       "settings": {
-        "foreground": "#f4902b"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -77,7 +77,7 @@
         "variable.language"
       ],
       "settings": {
-        "foreground": "#f4902b"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -89,7 +89,7 @@
         "meta.definition.method entity.name.function"
       ],
       "settings": {
-        "foreground": "#77a9fe"
+        "foreground": "#24c3ff"
       }
     },
     {
@@ -121,7 +121,7 @@
         "meta.function.parameters variable"
       ],
       "settings": {
-        "foreground": "#f7bf27"
+        "foreground": "#ebc603"
       }
     },
     {
@@ -136,7 +136,7 @@
         "entity.name.tag.yaml"
       ],
       "settings": {
-        "foreground": "#e6c7c1"
+        "foreground": "#07d8c8"
       }
     },
     {
@@ -145,7 +145,7 @@
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "#ff6dfe"
+        "foreground": "#ed9cff"
       }
     },
     {
@@ -153,7 +153,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#ca8ffe"
+        "foreground": "#a2b1ff"
       }
     },
     {
@@ -182,7 +182,7 @@
         "meta.diff.header.to-file"
       ],
       "settings": {
-        "foreground": "#21c171"
+        "foreground": "#4ecc2d"
       }
     },
     {
@@ -191,7 +191,7 @@
         "meta.diff.header.from-file"
       ],
       "settings": {
-        "foreground": "#f2396d"
+        "foreground": "#ff4985"
       }
     }
   ],

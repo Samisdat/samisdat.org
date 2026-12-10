@@ -29,4 +29,8 @@ export const NOTES: HistoryNote[] = [
         state: 3,
         text: 'Zurück zu den gesättigten Inks, aber mit AAA auf der Fläche und 4,5:1 auf Raised. Ruby bleibt als bewusste Ausnahme das Original (AA).',
     },
+    {
+        state: 4,
+        text: '45°-Palette: Farbtöne in 45°-Schritten mit Gelb bei 95° als Anker, jede Farbe mit der höchsten Chroma, die bei ihrer Helligkeit in sRGB möglich ist.',
+    },
 ];

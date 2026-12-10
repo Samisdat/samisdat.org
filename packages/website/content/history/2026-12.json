@@ -72,8 +72,8 @@
       "textSecondary": "oklch(0.7797 0.037 30)"
     },
     {
-      "id": "heute",
-      "date": "",
+      "id": "ddc4a329",
+      "date": "2026-12-08",
       "inks": {
         "ruby": "oklch(0.64 0.22 10.075)",
         "copper": "oklch(0.744 0.16 60.228)",
@@ -84,6 +84,25 @@
         "sapphire": "oklch(0.735 0.136 260.897)",
         "amethyst": "oklch(0.751 0.164 307.17)",
         "rose": "oklch(0.764 0.24 327.936)",
+        "lapis": "oklch(0.838 0.08 262.6)"
+      },
+      "surface": "oklch(0.22 0.05 300)",
+      "text": "oklch(0.854 0.037 30)",
+      "textSecondary": "oklch(0.7797 0.037 30)"
+    },
+    {
+      "id": "heute",
+      "date": "",
+      "inks": {
+        "ruby": "oklch(0.68 0.22 5.3)",
+        "copper": "oklch(0.776 0.145 50.3)",
+        "gold": "oklch(0.834 0.171 95.3)",
+        "jade": "oklch(0.746 0.221 140.2)",
+        "turquoise": "oklch(0.794 0.139 185.4)",
+        "steel": "oklch(0.72 0.114 200.887)",
+        "sapphire": "oklch(0.767 0.147 230.6)",
+        "amethyst": "oklch(0.779 0.112 275.1)",
+        "rose": "oklch(0.807 0.159 320.2)",
         "lapis": "oklch(0.838 0.08 262.6)"
       },
       "surface": "oklch(0.22 0.05 300)",
@@ -126,6 +145,18 @@
       "sapphire": 0.04475178214408531,
       "amethyst": 0.0901853114220586,
       "rose": 0.06681938196096224,
+      "lapis": 0
+    },
+    {
+      "ruby": 0.04399961487032745,
+      "copper": 0.04408890190677935,
+      "gold": 0.029340681010258447,
+      "jade": 0.07732912975739512,
+      "turquoise": 0.03367758063389386,
+      "steel": 0,
+      "sapphire": 0.08127690997047733,
+      "amethyst": 0.09536200475449852,
+      "rose": 0.09541803918666478,
       "lapis": 0
     }
   ],
@@ -172,6 +203,10 @@
     {
       "state": 3,
       "text": "Zurück zu den gesättigten Inks, aber mit AAA auf der Fläche und 4,5:1 auf Raised. Ruby bleibt als bewusste Ausnahme das Original (AA)."
+    },
+    {
+      "state": 4,
+      "text": "45°-Palette: Farbtöne in 45°-Schritten mit Gelb bei 95° als Anker, jede Farbe mit der höchsten Chroma, die bei ihrer Helligkeit in sRGB möglich ist."
     }
   ],
   "variants": [

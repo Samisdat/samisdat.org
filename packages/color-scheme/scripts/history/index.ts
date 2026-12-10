@@ -24,7 +24,7 @@ if (!id || !/^[a-z0-9-]+$/.test(id)) {
 const out = new URL(`../../../website/content/history/${id}.json`, import.meta.url);
 
 /** The states in order; the last one is the working tree. */
-const COMMITS = ['e5942f93', '374889a6', 'b30d2c1a'];
+const COMMITS = ['e5942f93', '374889a6', 'b30d2c1a', 'ddc4a329'];
 
 /** Syntax mappings shown as extra code cards; role names are those of the ColorHistory `Code` block. */
 const VARIANTS: HistoryVariant[] = [
