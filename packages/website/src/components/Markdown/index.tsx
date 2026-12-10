@@ -29,6 +29,7 @@ import { SandPackCSS } from '../Sandbox/SandPackCSS';
 import { TypeSpecimen } from '../TypeSpecimen';
 import * as ClientDemos from './ClientAnimations';
 import { HistoryFrame } from './HistoryFrame';
+import { InkWheelFrame } from './InkWheelFrame';
 import { SnapshotFrame } from './SnapshotFrame';
 import { TypographySnapshotFrame } from './TypographySnapshotFrame';
 
@@ -124,6 +125,8 @@ const baseComponents = {
     ColorHistory: HistoryFrame,
     HistorySteps,
     HistoryCode,
+    // Ink hue wheel: frame loads content/history/ink-history.json
+    InkWheel: InkWheelFrame,
     TypeSpecimen,
     TypographySnapshot: TypographySnapshotFrame,
 };
