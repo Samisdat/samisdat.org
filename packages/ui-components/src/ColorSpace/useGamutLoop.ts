@@ -1,0 +1,146 @@
+import { type RefObject, useEffect, useRef, useState } from 'react';
+
+import { parseHex } from './color/oklab';
+import { createGamutScene, type GamutScene } from './three/gamutScene';
+import { readTokenColors, watchTheme } from './tokenColors';
+
+import type { Rotation } from './rotation';
+import type { GamutModel } from './three/gamutGeometry';
+
+export type LoopProps = {
+    model: GamutModel;
+    cut: boolean;
+    cutColor: string;
+    rotation: Rotation;
+    autoRotate: boolean;
+    tipCube: boolean;
+};
+
+const CUT_MS = 1800;
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+const hasWebGl = () => {
+    if (typeof document === 'undefined') return true;
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return gl !== null;
+};
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Drives one scene: renders on demand, keeps a rAF loop only while something moves and the
+ * canvas is on screen. Returns false when WebGL is unavailable.
+ */
+export const useGamutLoop = (
+    host: RefObject<HTMLElement | null>,
+    canvas: RefObject<HTMLCanvasElement | null>,
+    props: LoopProps
+) => {
+    const [ok, setOk] = useState(hasWebGl);
+    const live = useRef(props);
+    useEffect(() => {
+        live.current = props;
+    });
+    const anim = useRef({ from: +props.cut, to: +props.cut, t0: 0, now: +props.cut, tip: +props.tipCube });
+    const invalidate = useRef(() => {});
+
+    // one scene per model; everything else is read per frame from `live`
+    useEffect(() => {
+        if (!host.current || !canvas.current) return;
+        const hostEl = host.current;
+        let scene: GamutScene;
+        try {
+            scene = createGamutScene(canvas.current, props.model);
+        } catch {
+            // oxlint-disable-next-line react/set-state-in-effect -- WebGL failed only now, at context creation
+            setOk(false);
+            return;
+        }
+        const reduced = reducedMotion();
+        let raf = 0;
+        let last = 0;
+        let visible = false;
+        let themeKey = '';
+        let color = '';
+
+        // reads computed styles, so only on theme signals while visible, never per frame
+        const syncLines = () => {
+            const tokens = readTokenColors(hostEl);
+            if (tokens.key === themeKey) return false;
+            themeKey = tokens.key;
+            scene.setLineColors(tokens.read());
+            return true;
+        };
+        const syncCutColor = () => {
+            if (live.current.cutColor === color) return;
+            color = live.current.cutColor;
+            scene.setCutColor(parseHex(color) ?? [0.5, 0.5, 0.5]);
+        };
+
+        const frame = (now: number) => {
+            raf = 0;
+            const p = live.current;
+            const a = anim.current;
+            const dt = last ? Math.min(now - last, 50) : 0;
+            last = now;
+            // reduced motion only sets the default (GamutComparison); an explicit autoRotate is honoured
+            if (p.autoRotate) p.rotation.spin(now, dt);
+            const t = reduced ? 1 : Math.min(1, (now - a.t0) / CUT_MS);
+            a.now = a.from + (a.to - a.from) * ease(t);
+            const tipTo = +p.tipCube;
+            a.tip =
+                reduced || Math.abs(tipTo - a.tip) < 1e-3 ? tipTo : a.tip + (tipTo - a.tip) * Math.min(1, dt * 0.005);
+            syncCutColor();
+            scene.render({ ry: p.rotation.ry, rx: p.rotation.rx, tip: a.tip, cut: a.now });
+            const busy = p.autoRotate || t < 1 || a.tip !== tipTo || p.rotation.dragging;
+            if (busy && visible) raf = requestAnimationFrame(frame);
+            else last = 0;
+        };
+        const request = () => {
+            if (visible && !raf) raf = requestAnimationFrame(frame);
+        };
+        invalidate.current = request;
+
+        const io = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) syncLines();
+            request();
+        });
+        io.observe(hostEl);
+        const ro = new ResizeObserver(() => {
+            if (!hostEl.clientWidth || !hostEl.clientHeight) return;
+            scene.resize(hostEl.clientWidth, hostEl.clientHeight);
+            request();
+        });
+        ro.observe(hostEl);
+        const unwatch = watchTheme(() => visible && syncLines() && request());
+
+        return () => {
+            cancelAnimationFrame(raf);
+            invalidate.current = () => {};
+            io.disconnect();
+            ro.disconnect();
+            unwatch();
+            scene.dispose();
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- the other props are read live from `live`
+    }, [props.model]);
+
+    // a new shared rotation (sync on/off) must wake this viewer too
+    useEffect(() => {
+        invalidate.current();
+        return props.rotation.subscribe(() => invalidate.current());
+    }, [props.rotation]);
+
+    useEffect(() => {
+        const a = anim.current;
+        if (a.to === +props.cut) return;
+        a.from = a.now;
+        a.to = +props.cut;
+        a.t0 = performance.now();
+        invalidate.current();
+    }, [props.cut]);
+
+    useEffect(() => invalidate.current(), [props.autoRotate, props.tipCube, props.cutColor]);
+
+    return ok;
+};
