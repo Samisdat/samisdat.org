@@ -70,7 +70,11 @@ export const lchToLinearSrgb = (L: number, C: number, h: number): Rgb =>
 export const lchToSrgb = (L: number, C: number, h: number): Rgb =>
     lchToLinearSrgb(L, C, h).map(x => linearToSrgb(clamp01(x))) as Rgb;
 
-export const inGamut = (c: Rgb) => c.every(x => x >= -1e-4 && x <= 1 + 1e-4);
+/**
+ * No tolerance below 0: near black the linear values are cubic in C, so even -1e-4 would let
+ * a wide chroma pass at L 0 (a black foot under the cut face).
+ */
+export const inGamut = (c: Rgb) => c.every(x => x >= -1e-9 && x <= 1 + 1e-4);
 
 /** Largest C at (L, h) that sRGB can show: binary search, 22 steps (≈1e-7). */
 export const maxChroma = (L: number, h: number) => {

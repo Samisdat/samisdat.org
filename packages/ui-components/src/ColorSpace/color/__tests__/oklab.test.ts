@@ -60,6 +60,11 @@ describe('oklab', () => {
         }
     });
 
+    it('maxChroma closes to 0 at black', () => {
+        // was 0.103 with a -1e-4 tolerance: a visible black foot under the cut face
+        for (const h of [0.0927, 2.5, 4.6]) expect(maxChroma(0, h)).toBeLessThan(0.005);
+    });
+
     it('Ruby hue drifts about −11.5° to +10.1° across its RGB triangle', () => {
         const drift = hueDrift(parseHex('#ff4885')!)!;
         close(drift.lo, -11.5, 0.1);
