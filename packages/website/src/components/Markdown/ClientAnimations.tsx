@@ -165,3 +165,5 @@ export const GradientExplorer = dynamic(() => import('@samisdat/ui-components/Co
 export const RampCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampCompare'));
 export const RampPairs = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampPairs'));
 export const HueLightness = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueLightness'));
+// reads its last state from localStorage on the first render, so it renders on the client only
+export const NeutralAxis = dynamic(() => import('@samisdat/ui-components/ColorSpace/NeutralAxis'), { ssr: false });
