@@ -1,13 +1,13 @@
 'use client';
-/* oxlint-disable jsx-a11y/prefer-tag-over-role -- the bars are CSS gradients, role=img gives them a text alternative */
 
 import { styled } from '@linaria/react';
 import { semantic } from '@samisdat/color-scheme/semantic';
 import { useState } from 'react';
 
 import { parseOklch } from './color/gradient';
-import { GradientChart, SPACE_NAMES, SPACES } from './GradientChart';
-import { cssVar, nameOf, SchemePickers, type SchemeKey } from './SchemePickers';
+import { GradientBars } from './GradientBars';
+import { GradientChart } from './GradientChart';
+import { nameOf, SchemePickers, type SchemeKey } from './SchemePickers';
 
 const Root = styled.figure`
     margin: 0;
@@ -20,33 +20,6 @@ const Root = styled.figure`
         border: 1px solid var(--color-border-default);
         border-radius: 0.5rem;
         background-color: var(--color-surface-raised);
-    }
-
-    .bar {
-        display: grid;
-        grid-template-columns: 4rem 1fr;
-        align-items: center;
-        gap: 0.75rem;
-        font-family: var(--font-code);
-    }
-
-    /* the bar labels double as the chart legend */
-    .bar.srgb {
-        color: var(--color-ink-rose);
-    }
-
-    .bar.oklab {
-        color: var(--color-ink-turquoise);
-    }
-
-    .bar.oklch {
-        color: var(--color-ink-gold);
-    }
-
-    .bar > div {
-        block-size: 3rem;
-        border: 1px solid var(--color-border-muted);
-        border-radius: 0.5rem;
     }
 
     /* the chart is computed per theme on the server; CSS shows the matching one, so nothing re-renders */
@@ -95,7 +68,6 @@ export const GradientCompare = ({
 }: GradientCompareProps) => {
     const [from, setFrom] = useState<Key>(initialFrom);
     const [to, setTo] = useState<Key>(initialTo);
-    const [a, b] = [cssVar(from), cssVar(to)];
 
     return (
         <Root>
@@ -106,19 +78,10 @@ export const GradientCompare = ({
                     onFrom={setFrom}
                     onTo={setTo}
                 />
-                {SPACES.map(space => (
-                    <div
-                        className={`bar ${space}`}
-                        key={space}
-                    >
-                        {space}
-                        <div
-                            role="img"
-                            aria-label={`Verlauf von ${nameOf(from)} nach ${nameOf(to)}, gemischt in ${SPACE_NAMES[space]}`}
-                            style={{ background: `linear-gradient(in ${space} to right, ${a}, ${b})` }}
-                        />
-                    </div>
-                ))}
+                <GradientBars
+                    from={from}
+                    to={to}
+                />
                 {(['dark', 'light'] as const).map(mode => (
                     <div
                         data-mode={mode}
