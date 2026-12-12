@@ -33,6 +33,28 @@ Auch ohne Mischen täuscht RGB: Gleich „voll“ heißt nicht gleich hell. Rein
 
 <HueLightness />
 
+### Welcher Farbraum wofür
+
+**Warum RGB für Rampen nicht passt.** RGB beschreibt Signale für den Bildschirm, keine wahrgenommene Helligkeit. Gleich große Schritte in den Kanälen ergeben ungleich große Schritte im Auge. Reines Gelb hat L 0.97, reines Blau nur 0.45, obwohl beide „voll“ sind. Wie bunt eine Farbe ist, lässt sich nicht getrennt einstellen.
+
+**Warum OKLCH für Rampen passt.** L ist die wahrgenommene Helligkeit: Gleiche Abstände in L sehen gleich groß aus. Der Farbton h bleibt in einer Rampe fest. Die Chroma C ist ein eigener Regler und lässt sich zu den Enden hin zurücknehmen, damit die Farbe im sRGB-Gamut bleibt. Gleiches L heißt über alle Farbtöne gleiche Helligkeit, die Stufen der Rampen passen zueinander.
+
+**Warum OKLab für das Mischen passt.** OKLab ist kartesisch: Eine Mischung ist eine Gerade zwischen beiden Farben. Die Gerade läuft im wahrgenommenen Raum, die Helligkeit ändert sich gleichmäßig. Es tauchen keine fremden Farbtöne auf, und graue Enden machen keine Probleme. Der Preis: Bei Komplementärfarben führt die Gerade durch die Grauachse, die Mitte wird grau.
+
+| Eigenschaft                                   | sRGB                       | OKLab                    | OKLCH                                                   |
+| --------------------------------------------- | -------------------------- | ------------------------ | ------------------------------------------------------- |
+| Gleichmäßige Helligkeitsstufen in einer Rampe | ✗ ungleiche Schritte       | ✓                        | ✓ L direkt                                              |
+| Gleiche Helligkeit über Farbtöne hinweg       | ✗ Gelb 0.97, Blau 0.45     | ✓                        | ✓                                                       |
+| Farbton bleibt in einer Rampe stabil          | ~ verschiebt sich          | ~ nur indirekt über a/b  | ✓ h fest                                                |
+| Chroma unabhängig steuern                     | ✗                          | ~ nur als Betrag von a/b | ✓ C direkt                                              |
+| Im Gamut bleiben                              | ✓ der Würfel ist der Gamut | ✗ Grenze nicht ablesbar  | ~ C reduzieren, Grenze hängt von L und h ab             |
+| Gleichmäßige Helligkeit beim Mischen          | ✗ Mitte bis 0.086 dunkler  | ✓                        | ✓                                                       |
+| Keine fremden Farbtöne beim Mischen           | ✓                          | ✓                        | ✗ der Bogen bringt Zwischentöne                         |
+| Kein Grau in der Mitte bei Komplementärfarben | ✗                          | ✗                        | ✓                                                       |
+| Graue Enden mischen problemlos                | ✓                          | ✓                        | ~ Grau hat keinen Farbton, das andere Ende gibt ihn vor |
+
+Rampen also in OKLCH, weil dort jede Eigenschaft ihren eigenen Regler hat. Gemischt wird in OKLab, weil die Gerade gleichmäßig und ohne fremde Farbtöne läuft. Nur zwischen Komplementärfarben lohnt sich OKLCH, wenn die Mitte nicht grau werden soll.
+
 {/* TODO: Warum Aubergine und Elfenbein? Woher kamen die ersten neun Akzente? */}
 
 ## 2. Aus den Akzenten werden Rampen
@@ -40,6 +62,37 @@ Auch ohne Mischen täuscht RGB: Gleich „voll“ heißt nicht gleich hell. Rein
 Ein einzelner Wert pro Farbe trägt nicht weit. Spätestens beim hellen Modus, bei Rahmen oder beim Codeblock fehlt die passende Stufe. Deshalb bekam jede Farbe eine Rampe mit elf Stufen von 50 bis 950, in einem eigenen Paket als DTCG-Tokens, gebaut mit Terrazzo.
 
 Die Rampen kommen aus einem Skript: Alle Farbtöne teilen sich eine Kurve für die Helligkeit. Die Sättigung nimmt zu beiden Enden ab, und alles bleibt in sRGB. Die Farben aus Schritt 1 sitzen als Anker exakt auf einer Stufe, die Nachbarn werden zwischen den Ankern interpoliert.
+
+Warum OKLCH und nicht die bekannten Wege? Dieselben Grundtöne, dreimal zu Rampen gebaut, jeweils so, wie man es in dem Raum typischerweise tut:
+
+<RampCompare />
+
+### Die drei Schemata, gemessen
+
+Gemessen mit denselben Werkzeugen wie das Farbschema selbst: WCAG-Kontrast, APCA, ΔE OK zwischen den Inks und dieselbe Distanz nach einer Simulation von Farbfehlsichtigkeit (Machado 2009). Alle Inks stehen auf Stufe 300, der Hintergrund ist der dunkle `surface.default`.
+
+| Metrik                                        | Ziel        | sRGB (HSL) | OKLab (Mix) | OKLCH (L-Kurve) |
+| --------------------------------------------- | ----------- | ---------- | ----------- | --------------- |
+| WCAG AA ≥ 4.5                                 | 10/10       | 10/10      | 10/10       | 10/10           |
+| WCAG AAA ≥ 7                                  | 10/10       | 6/10       | 10/10       | 10/10           |
+| Spanne der WCAG-Kontraste                     | eng         | 5.05–13.88 | 8.82–13.09  | 9.91–10.93      |
+| APCA \|Lc\| (nur zur Information)             | –           | 38–90      | 63–86       | 69–75           |
+| kleinster Abstand zwischen zwei Inks (ΔE OK)  | ≥ 0.08      | 0.057      | 0.042       | 0.029           |
+| kleinster Abstand bei Farbfehlsichtigkeit     | ≥ 0.04      | 0.006      | 0.011       | 0.008           |
+| mittlere Chroma                               | hoch = bunt | 0.154      | 0.089       | 0.106           |
+| Helligkeitsunterschied der Farbtöne je Stufe  | 0           | bis 0.405  | bis 0.158   | 0.000           |
+| Farbton-Drift innerhalb einer Rampe           | 0°          | bis 12.3°  | bis 2.5°    | 0.02°           |
+| Gleichmäßigkeit der Stufen (Variationskoeff.) | klein       | 0.40       | 0.43        | 0.22            |
+
+**OKLCH** ist am verlässlichsten. Gleiche Stufe heißt gleicher Kontrast, eine Stufe besteht für alle Inks oder für keine. Die Schritte sind am gleichmäßigsten und gleich hell über alle Farbtöne, weil die Stufen direkt über L gesetzt sind; das ist der Vorteil, den OKLCH möglich macht, nicht einer, den es von selbst liefert. Der Farbton bleibt stehen.
+
+**sRGB** wirkt am buntesten, ist aber unberechenbar. Die Kontraste streuen von 5 bis 14. Amethyst besteht WCAG AA mit 5.05, erreicht in APCA aber nur Lc 38 und ist damit für Fließtext zu schwach: WCAG 2 überschätzt Blau, und HSL nutzt das unbemerkt aus.
+
+**OKLab** liegt dazwischen. Jede Rampe erbt die Helligkeit ihres Grundtons, die hellen Stufen werden blass und rücken nah an die Schriftfarbe.
+
+Keins der drei besteht die Gates für Unterscheidbarkeit, solange alle Inks auf derselben Stufe stehen. OKLCH trifft es am härtesten: Wo alle gleich hell sind, bleibt zur Unterscheidung nur der Farbton. Gleichmäßigkeit und Unterscheidbarkeit ziehen in entgegengesetzte Richtungen. Das Farbschema löst das, indem die Farbtöne 45° auseinanderliegen und jede Ink ihre eigene Stufe bekommt.
+
+{/* Stufen für sRGB (HSL 95 % … 8 %) und OKLab (90 % Weiß … 70 % Schwarz) sind gesetzt, die Werte hängen davon ab. OKLCH folgt dem Generator. */}
 
 Aus den Rampen wird dann gepickt: Ein Ink ist die Stufe, die auf der Fläche das geforderte Kontrastverhältnis erreicht. Ein Lint prüft das bei jedem Build, neue Verstöße brechen ihn.
 
