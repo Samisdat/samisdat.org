@@ -114,6 +114,7 @@ const baseComponents = {
     HueSlice: ClientDemos.HueSlice,
     GradientCompare: ClientDemos.GradientCompare,
     GradientPaths: ClientDemos.GradientPaths,
+    GradientExplorer: ClientDemos.GradientExplorer,
     HueLightness: ClientDemos.HueLightness,
     // Color scheme snapshot: frame loads content/snapshots/<id>.json, blocks render it
     ColorSchemeSnapshot: SnapshotFrame,

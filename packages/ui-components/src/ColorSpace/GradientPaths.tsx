@@ -1,10 +1,11 @@
 'use client';
 
 import { styled } from '@linaria/react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 
 import { DemoAnimation } from '../DemoAnimation';
 import { SPEED_MULTIPLIER_PROPS } from '../PlaybackControl/useSpeedDuration';
+import { GradientBars } from './GradientBars';
 import { Rotation } from './rotation';
 import { cssVar, nameOf, SchemePickers, type SchemeKey } from './SchemePickers';
 import { GLASS, StagePlaceholder } from './Stage';
@@ -70,6 +71,10 @@ export type GradientPathsProps = {
     from?: SchemeKey;
     /** scheme token at the end */
     to?: SchemeKey;
+    /** the gradient as strips above the bodies, mixed in each space */
+    bars?: boolean;
+    /** replaces the caption below */
+    caption?: ReactNode;
 };
 
 /**
@@ -79,6 +84,8 @@ export type GradientPathsProps = {
 export const GradientPaths = ({
     from: initialFrom = 'surface.default',
     to: initialTo = 'ink.gold',
+    bars = false,
+    caption,
 }: GradientPathsProps) => {
     const [from, setFrom] = useState<SchemeKey>(initialFrom);
     const [to, setTo] = useState<SchemeKey>(initialTo);
@@ -119,6 +126,12 @@ export const GradientPaths = ({
                         onFrom={setFrom}
                         onTo={setTo}
                     />
+                    {bars && (
+                        <GradientBars
+                            from={from}
+                            to={to}
+                        />
+                    )}
                     <div className="trio">
                         {VIEWS.map(({ space, model, tag, body }) => {
                             const label = `Weg von ${nameOf(from)} nach ${nameOf(to)} ${body}, ${WAY[space]}`;
@@ -152,11 +165,15 @@ export const GradientPaths = ({
                 </div>
             </DemoAnimation>
             <figcaption>
-                Derselbe Verlauf als Weg durch die Farben. Links mischt sRGB im RGB-Würfel: eine Gerade zwischen beiden
-                Farben. In der Mitte mischt OKLab im OK-Körper, auch das eine Gerade, nur im wahrgenommenen Raum. Rechts
-                mischt OKLCH: Helligkeit und Chroma laufen gerade, der Farbton dreht auf dem kürzeren Weg um die
-                Grauachse, der Weg wird zum Bogen. Seitlich ziehen dreht, senkrecht ziehen kippt, im fokussierten Modell
-                tun das die Pfeiltasten.
+                {caption ?? (
+                    <>
+                        Derselbe Verlauf als Weg durch die Farben. Links mischt sRGB im RGB-Würfel: eine Gerade zwischen
+                        beiden Farben. In der Mitte mischt OKLab im OK-Körper, auch das eine Gerade, nur im
+                        wahrgenommenen Raum. Rechts mischt OKLCH: Helligkeit und Chroma laufen gerade, der Farbton dreht
+                        auf dem kürzeren Weg um die Grauachse, der Weg wird zum Bogen. Seitlich ziehen dreht, senkrecht
+                        ziehen kippt, im fokussierten Modell tun das die Pfeiltasten.
+                    </>
+                )}
             </figcaption>
         </Root>
     );
