@@ -10,7 +10,7 @@ palette = 3=#ebc603
 palette = 4=#24c3ff
 palette = 5=#a2b1ff
 palette = 6=#2bbac2
-palette = 7=#e6c7c1
+palette = 7=#ebcbc5
 palette = 8=#7b728c
 palette = 9=#ff985b
 palette = 10=#4ecc2d
@@ -18,9 +18,9 @@ palette = 11=#ebc603
 palette = 12=#24c3ff
 palette = 13=#ed9cff
 palette = 14=#07d8c8
-palette = 15=#f6d5d0
+palette = 15=#fcdcd6
 background = #0f051d
-foreground = #e6c7c1
+foreground = #ebcbc5
 cursor-color = #07d8c8
 selection-background = #45385b
-selection-foreground = #e6c7c1
+selection-foreground = #ebcbc5

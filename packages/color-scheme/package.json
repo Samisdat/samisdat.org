@@ -46,6 +46,7 @@
     "lint": "tz check && tsx scripts/lint-scale.ts && pnpm lint:contrast && tsx scripts/lint-distinct.ts && tsx scripts/lint-cvd.ts && tsx scripts/lint-fill.ts && tsx scripts/lint-llm-themes.ts",
     "dev": "tz build --watch",
     "generate:scale": "tsx scripts/generate-scale.ts",
+    "ramps": "tsx scripts/ramps.ts",
     "lint:contrast": "tz build && tsx scripts/lint-contrast.ts && MODE=dark tz check -c terrazzo.contrast.config.ts && MODE=light tz check -c terrazzo.contrast.config.ts",
     "contrast:baseline": "tsx scripts/contrast-baseline.ts",
     "compare:themes": "tsx scripts/theme-compare/index.ts",

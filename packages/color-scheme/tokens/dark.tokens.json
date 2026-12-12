@@ -56,10 +56,10 @@
       "$value": "{color.ivory.300}"
     },
     "subtle": {
-      "$value": "{color.ivory.500}"
+      "$value": "{color.ivory.400}"
     },
     "muted": {
-      "$value": "{color.ivory.600}"
+      "$value": "{color.ivory.500}"
     }
   },
   "ink": {
@@ -151,7 +151,7 @@
       "$value": "{color.aubergine.500}"
     },
     "strong": {
-      "$value": "{color.ivory.600}"
+      "$value": "{color.ivory.500}"
     },
     "focus": {
       "$value": "{ink.turquoise}"

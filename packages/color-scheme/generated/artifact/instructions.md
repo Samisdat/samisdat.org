@@ -10,12 +10,12 @@ Values (dark / light):
 --color-surface-default: #1e142e / #f4e4dc
 --color-surface-emphasis: #0f051d / #9d8b81
 --color-surface-raised: #45385b / #f9f2ee
---color-text-default: #e6c7c1 / #1e142e
---color-text-emphasis: #f6d5d0 / #0f051d
---color-text-secondary: #ceafa9 / #45385b
---color-text-subtle: #a58782 / #574c6a
+--color-text-default: #ebcbc5 / #1e142e
+--color-text-emphasis: #fcdcd6 / #0f051d
+--color-text-secondary: #ddbeb8 / #45385b
+--color-text-subtle: #c1a29d / #574c6a
 --color-border-default: #978cae / #5c5049
---color-border-strong: #997c77 / #574c6a
+--color-border-strong: #9f827d / #574c6a
 --color-ink-ruby: #ff4985 / #c02000
 --color-ink-copper: #ff985b / #6e5a3d
 --color-ink-gold: #ebc603 / #8b5f01

@@ -21,11 +21,11 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-surface-raised: oklch(37% 0.06 300);
   --color-surface-subtle: oklch(44% 0.05 300);
   --color-surface-muted: oklch(57% 0.04 300);
-  --color-text-default: oklch(85.4% 0.037 30);
-  --color-text-emphasis: oklch(89.97% 0.037 30);
-  --color-text-secondary: oklch(77.97% 0.037 30);
-  --color-text-subtle: oklch(64.97% 0.037 30);
-  --color-text-muted: oklch(61.29% 0.037 30);
+  --color-text-default: oklch(86.7% 0.037 30);
+  --color-text-emphasis: oklch(92% 0.037 30);
+  --color-text-secondary: oklch(82.6% 0.037 30);
+  --color-text-subtle: oklch(73.8% 0.037 30);
+  --color-text-muted: oklch(63.2% 0.037 30);
   --color-ink-ruby: oklch(68% 0.22 5.3);
   --color-ink-copper: oklch(77.6% 0.145 50.3);
   --color-ink-gold: oklch(83.4% 0.171 95.3);
@@ -42,7 +42,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-status-info: oklch(76.7% 0.147 230.6);
   --color-border-muted: oklch(57% 0.04 300);
   --color-border-default: oklch(66.22% 0.05 300);
-  --color-border-strong: oklch(61.29% 0.037 30);
+  --color-border-strong: oklch(63.2% 0.037 30);
   --color-border-focus: oklch(79.4% 0.139 185.4);
   --color-selection: oklch(37% 0.06 300);
   --color-highlight: oklch(37% 0.06 300);
@@ -51,7 +51,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-diff-add: oklch(37.7% 0.084 139.9);
   --color-diff-delete: oklch(41.6% 0.155 12.5);
   --color-diff-change: oklch(38.64% 0.1425 265);
-  --color-syntax-foreground: oklch(85.4% 0.037 30);
+  --color-syntax-foreground: oklch(86.7% 0.037 30);
   --color-syntax-background: oklch(15% 0.05 300);
   --color-syntax-comment: oklch(83.8% 0.08 262.6);
   --color-syntax-keyword: oklch(68% 0.22 5.3);
@@ -61,13 +61,13 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-syntax-constant: oklch(74.6% 0.221 140.2);
   --color-syntax-function: oklch(76.7% 0.147 230.6);
   --color-syntax-type: oklch(72% 0.114 200.89);
-  --color-syntax-variable: oklch(85.4% 0.037 30);
+  --color-syntax-variable: oklch(86.7% 0.037 30);
   --color-syntax-parameter: oklch(83.4% 0.171 95.3);
   --color-syntax-property: oklch(79.4% 0.139 185.4);
   --color-syntax-tag: oklch(80.7% 0.159 320.2);
   --color-syntax-tag-attribute: oklch(77.9% 0.112 275.1);
-  --color-syntax-operator: oklch(77.97% 0.037 30);
-  --color-syntax-punctuation: oklch(77.97% 0.037 30);
+  --color-syntax-operator: oklch(82.6% 0.037 30);
+  --color-syntax-punctuation: oklch(82.6% 0.037 30);
   --color-syntax-diff-plus: oklch(74.6% 0.221 140.2);
   --color-syntax-diff-minus: oklch(68% 0.22 5.3);
 }

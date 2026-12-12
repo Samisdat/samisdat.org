@@ -80,77 +80,74 @@
       "50": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.9569, 0.0093, 30]
+          "components": [0.975, 0.0122, 30]
         }
       },
       "100": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.8997, 0.037, 30]
+          "components": [0.92, 0.037, 30]
         },
-        "$description": "Bestehender Wert (ivory-bright)."
+        "$description": "Anker: text.emphasis (ADR 0032), exakt statt auf der L-Kurve."
       },
       "200": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.854, 0.037, 30]
+          "components": [0.867, 0.037, 30]
         },
-        "$description": "Bestehender Wert (primitive-ivory, ivory-base). L von 0.8497 auf 0.854 angehoben: Kontrast von text.default auf surface.default etwas angehoben."
+        "$description": "Anker: text.default (ADR 0032), exakt statt auf der L-Kurve."
       },
       "300": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.7797, 0.037, 30]
+          "components": [0.826, 0.037, 30]
         },
-        "$description": "Bestehender Wert (ivory-soft)."
+        "$description": "Anker: text.secondary (ADR 0032), exakt statt auf der L-Kurve."
       },
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.7297, 0.037, 30]
+          "components": [0.738, 0.037, 30]
         },
-        "$description": "Bestehender Wert (ivory-subtle)."
+        "$description": "Anker: text.subtle (ADR 0032), exakt statt auf der L-Kurve."
       },
       "500": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.6497, 0.037, 30]
+          "components": [0.632, 0.037, 30]
         },
-        "$description": "Bestehender Wert (ivory-muted)."
+        "$description": "Anker: text.muted (ADR 0032), exakt statt auf der L-Kurve."
       },
       "600": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.6129, 0.037, 30]
-        },
-        "$description": "Phase 4: L von 0.5747 auf 0.6129 angehoben (vorher generiert). Dark Mode text.muted auf aubergine.900 und Light Mode surface.emphasis unter aubergine.900 erreichen damit ≥ 4.6:1 (vorher 3.94:1)."
+          "components": [0.58, 0.037, 30]
+        }
       },
       "700": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.456, 0.037, 30]
-        },
-        "$description": "Bestehender Wert (ivory-dim). Phase 4: L von 0.4997 auf 0.456 abgesenkt; Light Mode text.muted erreicht damit ≥ 4.6:1 auf ivory.200 (vorher 3.81:1)."
+          "components": [0.49, 0.037, 30]
+        }
       },
       "800": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.4066, 0.037, 30]
+          "components": [0.4, 0.037, 30]
         }
       },
       "900": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.3135, 0.037, 30]
+          "components": [0.31, 0.037, 30]
         }
       },
       "950": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.2307, 0.037, 30]
+          "components": [0.23, 0.037, 30]
         }
-      },
-      "$description": "warmes Elfenbein, leicht rosa, Markenfarbe; Text im Dark Mode, Hintergrund im Light Mode"
+      }
     },
     "linen": {
       "50": {
@@ -952,6 +949,628 @@
         }
       },
       "$description": "leuchtendes Pink"
+    },
+    "plum": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0137, 300]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0307, 300]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.05, 300]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.83, 0.05, 300]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.05, 300]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.05, 300]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.05, 300]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.05, 300]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.37, 0.05, 300]
+        },
+        "$description": "Anker: surface.raised (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.05, 300]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.22, 0.05, 300]
+        },
+        "$description": "Anker: surface.default (ADR 0032), exakt statt auf der L-Kurve."
+      }
+    },
+    "ruby": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0126, 5.3]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0286, 5.3]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0573, 5.3]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.83, 0.099, 5.3]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.1589, 5.3]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.68, 0.22, 5.3]
+        },
+        "$description": "Anker: ink.ruby (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.22, 5.3]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1967, 5.3]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.1606, 5.3]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.1244, 5.3]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0923, 5.3]
+        }
+      }
+    },
+    "copper": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0137, 50.3]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0309, 50.3]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0614, 50.3]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.83, 0.1051, 50.3]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.776, 0.145, 50.3]
+        },
+        "$description": "Anker: ink.copper (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.145, 50.3]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.145, 50.3]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1289, 50.3]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.1052, 50.3]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.0815, 50.3]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0605, 50.3]
+        }
+      }
+    },
+    "gold": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0171, 95.3]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0427, 95.3]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0855, 95.3]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.834, 0.171, 95.3]
+        },
+        "$description": "Anker: ink.gold (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.154, 95.3]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.1376, 95.3]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.1191, 95.3]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1006, 95.3]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.0821, 95.3]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.0636, 95.3]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0472, 95.3]
+        }
+      }
+    },
+    "jade": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0221, 140.2]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0552, 140.2]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.1105, 140.2]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.83, 0.1657, 140.2]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.746, 0.221, 140.2]
+        },
+        "$description": "Anker: ink.jade (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.2166, 140.2]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.1874, 140.2]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1584, 140.2]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.1292, 140.2]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.1001, 140.2]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0743, 140.2]
+        }
+      }
+    },
+    "turquoise": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0148, 172]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.037, 172]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.074, 172]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.794, 0.148, 172]
+        },
+        "$description": "Anker: ink.turquoise (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.1361, 172]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.1298, 172]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.1124, 172]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.0949, 172]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.0775, 172]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.06, 172]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0445, 172]
+        }
+      }
+    },
+    "sapphire": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0133, 238.7]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0296, 238.7]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0578, 238.7]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.83, 0.0959, 238.7]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.767, 0.1346, 238.7]
+        },
+        "$description": "Anker: ink.sapphire (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.135, 238.7]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.13, 238.7]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1098, 238.7]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.0896, 238.7]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.0694, 238.7]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0515, 238.7]
+        }
+      }
+    },
+    "rose": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0171, 325.1]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0427, 325.1]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0855, 325.1]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.807, 0.171, 325.1]
+        },
+        "$description": "Anker: ink.rose (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.1573, 325.1]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.171, 325.1]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.171, 325.1]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.1539, 325.1]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.1282, 325.1]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.1026, 325.1]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0769, 325.1]
+        }
+      }
+    },
+    "lapis": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0.0081, 276.8]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.0202, 276.8]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.895, 0.0405, 276.8]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.838, 0.0808, 276.8]
+        },
+        "$description": "Anker: ink.lapis (ADR 0032), exakt statt auf der L-Kurve."
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.75, 0.0745, 276.8]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.67, 0.081, 276.8]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.081, 276.8]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.0729, 276.8]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.0607, 276.8]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.0486, 276.8]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.0364, 276.8]
+        }
+      }
     }
   }
 }

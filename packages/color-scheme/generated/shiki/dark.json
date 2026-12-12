@@ -1,9 +1,9 @@
 {
   "name": "samisdat",
-  "fg": "#e6c7c1",
+  "fg": "#ebcbc5",
   "bg": "#0f051d",
   "colors": {
-    "editor.foreground": "#e6c7c1",
+    "editor.foreground": "#ebcbc5",
     "editor.background": "#0f051d"
   },
   "tokenColors": [
@@ -112,7 +112,7 @@
         "variable.other.readwrite"
       ],
       "settings": {
-        "foreground": "#e6c7c1"
+        "foreground": "#ebcbc5"
       }
     },
     {
@@ -162,7 +162,7 @@
         "storage.type.function.arrow"
       ],
       "settings": {
-        "foreground": "#ceafa9"
+        "foreground": "#ddbeb8"
       }
     },
     {
@@ -173,7 +173,7 @@
         "punctuation.definition.template-expression"
       ],
       "settings": {
-        "foreground": "#ceafa9"
+        "foreground": "#ddbeb8"
       }
     },
     {

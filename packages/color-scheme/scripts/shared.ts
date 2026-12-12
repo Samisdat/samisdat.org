@@ -17,6 +17,16 @@ export const HUES = [
     'periwinkle',
     'purple',
     'pink',
+    // ramps of the redeveloped scheme (ADR 0032, scripts/ramps.ts); ivory above is one of them
+    'plum',
+    'ruby',
+    'copper',
+    'gold',
+    'jade',
+    'turquoise',
+    'sapphire',
+    'rose',
+    'lapis',
 ] as const;
 export type Hue = (typeof HUES)[number];
 
