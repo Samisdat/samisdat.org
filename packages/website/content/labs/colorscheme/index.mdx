@@ -23,6 +23,12 @@ Eine L-Kurve und ein Chroma-Verlauf für alle Rampen, 50 bis 950. Jede Rolle aus
 
 <RampBuilder />
 
+## Schritt 4: Füllungen
+
+selection, diff.add und diff.delete: getönte Flächen ohne eigene Rampe. Jede Ink und der Code-Text müssen darauf 4.5 halten (Ruby als Ausnahme nach ADR 0032), und jede Füllung muss sich vom Grund (ΔE ≥ 0.10) und von raised und den anderen Füllungen (≥ 0.08) abheben.
+
+<FillPlanner />
+
 ## Farbraum
 
 <GamutComparison />

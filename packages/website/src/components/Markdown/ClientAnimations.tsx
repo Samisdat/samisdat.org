@@ -169,3 +169,4 @@ export const HueLightness = dynamic(() => import('@samisdat/ui-components/ColorS
 export const NeutralAxis = dynamic(() => import('@samisdat/ui-components/ColorSpace/NeutralAxis'), { ssr: false });
 export const InkPlanner = dynamic(() => import('@samisdat/ui-components/ColorSpace/InkPlanner'), { ssr: false });
 export const RampBuilder = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampBuilder'), { ssr: false });
+export const FillPlanner = dynamic(() => import('@samisdat/ui-components/ColorSpace/FillPlanner'), { ssr: false });

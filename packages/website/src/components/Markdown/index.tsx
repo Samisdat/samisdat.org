@@ -127,6 +127,7 @@ const baseComponents = {
     NeutralAxis: ClientDemos.NeutralAxis,
     InkPlanner: ClientDemos.InkPlanner,
     RampBuilder: ClientDemos.RampBuilder,
+    FillPlanner: ClientDemos.FillPlanner,
     // Color scheme snapshot: frame loads content/snapshots/<id>.json, blocks render it
     ColorSchemeSnapshot: SnapshotFrame,
     SnapshotInks,
