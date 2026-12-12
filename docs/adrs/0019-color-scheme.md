@@ -113,8 +113,8 @@ Neues Paket `@samisdat/color-scheme` (`packages/color-scheme`).
   stehen nur `text.default` und `text.emphasis`. Auf `ink` zusätzlich jedes
   `ink.*` und `syntax.*` (≥ 4.5:1). Im Dark Mode tragen `surface.raised`,
   `selection` und `highlight` `ink`, weil dort Inks und Syntaxfarben stehen
-  (Selektion im Editor, Hervorhebung im Text); `ink.ruby` hat mit 4.52:1 die
-  knappste Marge. Surface-spezifische Inks gibt es nicht: AAA auf diesen
+  (Selektion im Editor, Hervorhebung im Text); `ink.steel` hat mit 4.50:1 die
+  knappste Marge, `ink.ruby` steht in der Baseline (siehe unten). Surface-spezifische Inks gibt es nicht: AAA auf diesen
   Flächen ergäbe Pastelltöne, die die Distinct-Lints nicht bestehen. Im Light
   Mode trägt nur `highlight` den Tier `ink` (heller, ΔE ≈ 0,05 zum Grund,
   Gate 0,045); `selection` bleibt `neutral-only` und kräftig (ΔE ≥ 0,10). Der Hintergrund wird automatisch in die
@@ -125,7 +125,8 @@ Neues Paket `@samisdat/color-scheme` (`packages/color-scheme`).
   ausgenommen, weil dort nur Rahmen und Fortschrittsbalken liegen.
 - `contrast-baseline.json` nimmt bekannte Verstöße auf, damit eine
   Korrektur schrittweise erfolgen kann. Die Baseline darf nur schrumpfen;
-  ein Eintrag, der inzwischen besteht, bricht den Lint. Sie ist leer.
+  ein Eintrag, der inzwischen besteht, bricht den Lint. Sie enthält nur Dark
+  `ink.ruby` und seine Aliase `syntax.keyword` und `syntax.diff-minus`.
 - Der Code-Hintergrund `syntax.background` ist im Dark Mode dunkler als
   die Seite (`surface.emphasis`), im Light Mode heller (`surface.raised`).
   Weil Codefarben auch im Fließtext stehen, wird jede Syntaxfarbe auf
@@ -133,10 +134,18 @@ Neues Paket `@samisdat/color-scheme` (`packages/color-scheme`).
 - Geprüft werden die Endpunkte des Theme-Morphings, nicht Zwischenframes.
 - **APCA** war kurz ein zweites Gate (|Lc| ≥ 60 auf Code-Hintergrund und Seite,
   Ausnahmen per `apcaMin`). Stand 2026-10 entfernt: für einen privaten Blog
-  übertrieben, WCAG 2 bleibt das einzige Maß. Dark `ink.ruby` ist
-  `oklch(0.738 0.16 32)`, damit alle Inks auf `surface.default` AAA (7:1)
-  erreichen; das Rot ist heller und wärmer, aber weiter kräftig (Chroma 0,16
-  am sRGB-Rand).
+  übertrieben, WCAG 2 bleibt das einzige Gate. Zwei Gates aus zwei Modellen
+  derselben Frage drängen jede Farbe in die strengere Schnittmenge.
+- Seit 2026-12 zeigt das Storybook-Contrast-Grid APCA |Lc| (0.0.98G,
+  `apcaLc` in `src/contrast.ts`) neben jedem WCAG-Verhältnis, nur zur
+  Information. Besteht ein Paar WCAG, liegt aber unter Lc 45 (`APCA_FLAG`),
+  markiert das Grid es als „APCA low“: ein Anlass zum Hinsehen, kein Fehler.
+  Kein Lint liest den Wert.
+- Dark `ink.ruby` ist `oklch(0.68 0.22 5.3)`, gesättigt statt aufgehellt: Es
+  erreicht 5,44:1 auf `surface.default` und damit AA, nicht AAA. Auf den
+  `ink`-Flächen (`surface.raised`, `selection`, `highlight`) und den
+  nvim-Fills bleibt es unter 4,5:1; diese Paare stehen bewusst in der
+  Baseline. Die übrigen Dark-Inks liegen auf `surface.default` über 7:1.
 
 ### Konsumenten
 

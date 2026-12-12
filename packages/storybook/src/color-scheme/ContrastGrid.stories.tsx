@@ -1,5 +1,12 @@
 import { styled } from '@linaria/react';
-import { contrastMatrixAll, syntaxBackgrounds, syntaxForegrounds, tokensOf } from '@samisdat/color-scheme/contrast';
+import {
+    APCA_FLAG,
+    apcaLc,
+    contrastMatrixAll,
+    syntaxBackgrounds,
+    syntaxForegrounds,
+    tokensOf,
+} from '@samisdat/color-scheme/contrast';
 import { contrastBaseline } from '@samisdat/color-scheme/contrast-baseline';
 import { modes, type Mode } from '@samisdat/color-scheme/semantic';
 
@@ -145,6 +152,7 @@ const Grid = ({ mode, kind }: { mode: Mode; kind: GridKind }) => {
                                     const exemptReason = bg.exempt ?? fg.exempt;
                                     const value = ratio(valueOf(mode, fg.id), valueOf(mode, bg.id));
                                     const pass = value >= MIN;
+                                    const lc = apcaLc(valueOf(mode, fg.id), valueOf(mode, bg.id));
                                     return (
                                         <Cell
                                             key={bg.id}
@@ -159,8 +167,10 @@ const Grid = ({ mode, kind }: { mode: Mode; kind: GridKind }) => {
                                         >
                                             <Sample aria-hidden="true">Aa</Sample>
                                             <Ratio>{value.toFixed(2)}</Ratio>
+                                            <Ratio>Lc {lc.toFixed(0)}</Ratio>
                                             <Badge>{exemptReason ? 'Exempt' : pass ? 'Pass' : 'Fail'}</Badge>
                                             {baseline ? <Badge>Baseline</Badge> : null}
+                                            {pass && lc < APCA_FLAG ? <Badge>APCA low</Badge> : null}
                                         </Cell>
                                     );
                                 })}
@@ -181,6 +191,10 @@ const ContrastGrid = () => (
             <li>Dimmed cell: not required</li>
             <li>Dashed cell: exempt (ausgenommen), reason as tooltip</li>
             <li>Baseline: known, justified violation (currently none)</li>
+            <li>
+                Lc: APCA contrast, for information only. APCA low: passes WCAG, but below Lc {APCA_FLAG}; worth a look,
+                never a failure
+            </li>
         </Legend>
         {modes.map(mode => (
             <Grid

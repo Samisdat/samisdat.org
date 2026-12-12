@@ -10,6 +10,8 @@
  * Consumers: the contrast lint (scripts/lint-contrast.ts,
  * terrazzo.contrast.config.ts) and the Storybook contrast grid.
  */
+import { converter } from 'culori';
+
 import darkTokens from '../tokens/dark.tokens.json';
 import lightTokens from '../tokens/light.tokens.json';
 
@@ -168,3 +170,24 @@ export const syntaxPairs = (mode: Mode): ContrastPair[] =>
     syntaxForegrounds(mode).flatMap(fg => syntaxBackgrounds(mode).map(bg => pair(mode, fg.id, bg)));
 
 export const contrastMatrixAll = (): ContrastPair[] => modes.flatMap(mode => contrastMatrix(mode));
+
+/** Informational only, never a gate (ADR 0019): below this |Lc| the grid flags a pair for a manual look. */
+export const APCA_FLAG = 45;
+
+const toRgb = converter('rgb');
+
+/** APCA screen luminance: plain 2.4 exponent, soft clamp near black. */
+const apcaY = (color: string): number => {
+    const rgb = toRgb(color);
+    if (!rgb) throw new Error(`Cannot parse color: ${color}`);
+    const y = 0.2126729 * rgb.r ** 2.4 + 0.7151522 * rgb.g ** 2.4 + 0.072175 * rgb.b ** 2.4;
+    return y > 0.022 ? y : y + (0.022 - y) ** 1.414;
+};
+
+/** APCA 0.0.98G |Lc| of text on a background, polarity ignored. */
+export const apcaLc = (foreground: string, background: string): number => {
+    const [txt, bg] = [apcaY(foreground), apcaY(background)];
+    if (Math.abs(bg - txt) < 0.0005) return 0;
+    const s = bg > txt ? (bg ** 0.56 - txt ** 0.57) * 1.14 : (txt ** 0.62 - bg ** 0.65) * 1.14;
+    return s < 0.1 ? 0 : (s - 0.027) * 100;
+};

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    apcaLc,
     borderPairs,
     contrastMatrix,
     contrastMatrixAll,
@@ -130,5 +131,18 @@ describe.each(modes)('contrast matrix (%s)', mode => {
 describe('contrastMatrixAll', () => {
     it('concatenates the matrices of all modes in order', () => {
         expect(contrastMatrixAll()).toEqual(modes.flatMap(mode => contrastMatrix(mode)));
+    });
+});
+
+describe('apcaLc', () => {
+    it('matches the APCA 0.0.98G reference values', () => {
+        expect(apcaLc('#888888', '#ffffff')).toBeCloseTo(63.056, 2);
+        expect(apcaLc('#ffffff', '#888888')).toBeCloseTo(68.541, 2);
+        expect(apcaLc('#000000', '#aaaaaa')).toBeCloseTo(58.146, 2);
+        expect(apcaLc('#aaaaaa', '#000000')).toBeCloseTo(56.24, 2);
+    });
+
+    it('is 0 for identical colors', () => {
+        expect(apcaLc('#123456', '#123456')).toBe(0);
     });
 });
