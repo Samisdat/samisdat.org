@@ -72,3 +72,6 @@ storybook-static
 # macOS vergleicht Ignore-Muster case-insensitiv; Docs in docs/ sind dauerhaft
 !docs/*.md
 !docs/research/*.md
+
+# color scheme lab: regenerated on every request
+packages/website/content/snapshots/lab.json
