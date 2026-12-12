@@ -9,7 +9,7 @@ const Root = styled.div`
     position: relative;
     block-size: 13rem;
     margin-block: 0.5rem 2.25rem;
-    margin-inline-start: ${AXIS_GUTTER};
+    margin-inline-start: var(--axis-gutter, ${AXIS_GUTTER});
     font-size: 0.8125rem;
 
     /* secondary, not subtle: subtle misses 4.5:1 on surface.raised */
@@ -44,12 +44,20 @@ const Root = styled.div`
         translate: -50% 0;
     }
 
-    .x.first {
+    /* at the edges the outer labels stay inside; in the middle of cells they have room to center */
+    &:not([data-cells]) .x.first {
         translate: 0 0;
     }
 
-    .x.last {
+    &:not([data-cells]) .x.last {
         translate: -100% 0;
+    }
+
+    /* phones: one label per cell is too tight, every other one stays */
+    @media (width <= 600px) {
+        &[data-cells] .x.odd {
+            display: none;
+        }
     }
 `;
 
@@ -59,26 +67,35 @@ type Props = {
     series: Series[];
     /** y step between grid lines; the top rounds up to a whole step */
     step: number;
-    /** labels under the x axis, spread evenly from start to end */
+    /** top of the y axis; charts that are compared side by side share it */
+    top?: number;
+    /** labels under the x axis, spread evenly from the first value to the last */
     xLabels: string[];
+    /** each value in the middle of its own cell, like the swatches of a ramp above; default: first and last on the edges */
+    cells?: boolean;
     label: string;
 };
 
 const yOf = (v: number, max: number) => 100 - (v / max) * 100;
 
+/** x of value `i` of `n` in a 0..100 box */
+const xOf = (i: number, n: number, cells: boolean) => (cells ? ((i + 0.5) / n) * 100 : (i / (n - 1)) * 100);
+
 /** Points of a curve in a 0..100 box, y up from the bottom. */
-const points = (values: number[], max: number) =>
-    values.map((v, i) => `${((i / (values.length - 1)) * 100).toFixed(2)},${yOf(v, max).toFixed(2)}`).join(' ');
+const points = (values: number[], max: number, cells: boolean) =>
+    values.map((v, i) => `${xOf(i, values.length, cells).toFixed(2)},${yOf(v, max).toFixed(2)}`).join(' ');
 
 /** Lines over a shared x range; lines scale with the box, labels stay text. */
-export const LineChart = ({ series, step, xLabels, label }: Props) => {
-    const max = Math.max(step, Math.ceil(Math.max(...series.flatMap(s => s.values)) / step - 1e-9) * step);
+export const LineChart = ({ series, step, top, xLabels, cells = false, label }: Props) => {
+    const n = series[0]?.values.length ?? 2;
+    const max = top ?? Math.max(step, Math.ceil(Math.max(...series.flatMap(s => s.values)) / step - 1e-9) * step);
     const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, i) => i * step);
 
     return (
         <Root
             role="img"
             aria-label={label}
+            data-cells={cells || undefined}
         >
             <svg
                 viewBox="0 0 100 100"
@@ -99,7 +116,7 @@ export const LineChart = ({ series, step, xLabels, label }: Props) => {
                 {series.map(s => (
                     <polyline
                         key={s.key}
-                        points={points(s.values, max)}
+                        points={points(s.values, max, cells)}
                         fill="none"
                         stroke={s.color}
                         strokeWidth={2}
@@ -122,8 +139,8 @@ export const LineChart = ({ series, step, xLabels, label }: Props) => {
                 <span
                     // oxlint-disable-next-line react/no-array-index-key -- fixed positions, and start and end may share a name
                     key={i}
-                    className={`x${i === 0 ? ' first' : ''}${i === xLabels.length - 1 ? ' last' : ''}`}
-                    style={{ insetInlineStart: `${(i / (xLabels.length - 1)) * 100}%` }}
+                    className={`x${i === 0 ? ' first' : ''}${i === xLabels.length - 1 ? ' last' : ''}${i % 2 ? ' odd' : ''}`}
+                    style={{ insetInlineStart: `${xOf((i * (n - 1)) / (xLabels.length - 1), n, cells)}%` }}
                 >
                     {text}
                 </span>

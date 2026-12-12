@@ -122,6 +122,7 @@ const baseComponents = {
     GradientPaths: ClientDemos.GradientPaths,
     GradientExplorer: ClientDemos.GradientExplorer,
     RampCompare: ClientDemos.RampCompare,
+    RampPairs: ClientDemos.RampPairs,
     HueLightness: ClientDemos.HueLightness,
     // Color scheme snapshot: frame loads content/snapshots/<id>.json, blocks render it
     ColorSchemeSnapshot: SnapshotFrame,

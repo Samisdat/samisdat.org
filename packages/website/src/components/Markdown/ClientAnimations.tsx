@@ -163,4 +163,5 @@ export const GradientCompare = dynamic(() => import('@samisdat/ui-components/Col
 export const GradientPaths = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientPaths'));
 export const GradientExplorer = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientExplorer'));
 export const RampCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampCompare'));
+export const RampPairs = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampPairs'));
 export const HueLightness = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueLightness'));

@@ -113,6 +113,25 @@ const stepOf: Record<RampSpace, (base: Rgb, step: Step) => Rgb> = {
 /** The 50–950 ramp of `base`, built the way `space` is typically used. */
 export const rampOf = (space: RampSpace, base: Rgb) => STEPS.map(step => stepOf[space](base, step));
 
+/** Moves `x` (0..1) by `share` of the way to 1, or for a negative share towards 0 */
+const toward = (x: number, share: number) => (share >= 0 ? x + (1 - x) * share : x * (1 + share));
+
+/** Base on 500 in both: the same MIX shares, applied to HSL lightness or to OKLCH L */
+const anchoredStepOf: Record<'srgb' | 'oklch', (base: Rgb, step: Step) => Rgb> = {
+    srgb: (base, step) => {
+        const [h, s, l] = rgbToHsl(base);
+        return hslToRgb([h, s, toward(l, MIX[step])]);
+    },
+    oklch: (base, step) => {
+        const [L0, C, h] = toOklch(base);
+        const L = toward(L0, MIX[step]);
+        return lchToSrgb(L, Math.min(C * TAPER[step], maxChroma(L, h)), h);
+    },
+};
+
+/** The 50–950 ramp of `base` with `base` itself on 500, towards white and black in `space`. */
+export const anchoredRampOf = (space: 'srgb' | 'oklch', base: Rgb) =>
+    STEPS.map(step => anchoredStepOf[space](base, step));
 
 const luminance = (c: Rgb) => {
     const [r, g, b] = c.map(srgbToLinear);

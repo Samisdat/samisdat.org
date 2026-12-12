@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseHex, srgbToOklab, toOklch } from '../oklab';
-import { contrast, hslToRgb, rampOf, rgbToHsl, STEPS } from '../ramps';
+import { anchoredRampOf, contrast, hslToRgb, rampOf, rgbToHsl, STEPS } from '../ramps';
 
 const ruby = parseHex('#ff4885')!;
 const gold = parseHex('#e5c94f')!;
@@ -36,6 +36,19 @@ describe('ramps', () => {
 
     it('OKLCH keeps the hue of the base', () => {
         expect(toOklch(rampOf('oklch', ruby)[3])[2]).toBeCloseTo(toOklch(ruby)[2], 2);
+    });
+
+    it('anchored ramps keep the base on 500, OKLCH also its hue and at most its chroma', () => {
+        for (const base of [ruby, gold, sapphire]) {
+            for (const space of ['srgb', 'oklch'] as const) {
+                anchoredRampOf(space, base)[5].forEach((x, i) => expect(x).toBeCloseTo(base[i], 6));
+            }
+            const [, C, h] = toOklch(base);
+            for (const c of anchoredRampOf('oklch', base)) {
+                expect(toOklch(c)[1]).toBeLessThanOrEqual(C + 1e-6);
+                if (toOklch(c)[1] > 0.02) expect(toOklch(c)[2]).toBeCloseTo(h, 2);
+            }
+        }
     });
 
     it('contrast of black on white is 21', () => {
