@@ -71,3 +71,4 @@ storybook-static
 !docs/deployment.md
 # macOS vergleicht Ignore-Muster case-insensitiv; Docs in docs/ sind dauerhaft
 !docs/*.md
+!docs/research/*.md
