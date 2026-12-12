@@ -23,21 +23,34 @@ const toRgb = (css: string): Rgb => {
 };
 
 /**
- * Resolves the tokens at `host` (theme, --theme-progress mix included). Returns a key that only
+ * Resolves CSS colors at `host` (theme, --theme-progress mix included). Returns a key that only
  * changes with the computed colors, so callers can skip work when nothing moved.
  */
-export const readTokenColors = (host: HTMLElement) => {
+export const resolveColors = (host: HTMLElement, colors: string[]) => {
     const probe = document.createElement('span');
     probe.style.display = 'none';
     host.append(probe);
-    const css = Object.values(TOKENS).map(v => {
-        probe.style.color = `var(${v})`;
+    const css = colors.map(c => {
+        probe.style.color = c;
         return getComputedStyle(probe).color;
     });
     probe.remove();
-    const key = css.join('|');
-    const [axis, edge, marker] = css;
-    return { key, read: (): TokenColors => ({ axis: toRgb(axis), edge: toRgb(edge), marker: toRgb(marker) }) };
+    return { key: css.join('|'), read: () => css.map(toRgb) };
+};
+
+/** The line tokens of the viewers, resolved at `host`. */
+export const readTokenColors = (host: HTMLElement) => {
+    const { key, read } = resolveColors(
+        host,
+        Object.values(TOKENS).map(v => `var(${v})`)
+    );
+    return {
+        key,
+        read: (): TokenColors => {
+            const [axis, edge, marker] = read();
+            return { axis, edge, marker };
+        },
+    };
 };
 
 /** Calls `onChange` when theme or scroll-driven theme mix may have changed the tokens. */
