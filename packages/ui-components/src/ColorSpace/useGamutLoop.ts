@@ -26,6 +26,27 @@ const hasWebGl = () => {
 };
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Hands a new cut color to the scene, once per change. */
+const cutSync = (scene: GamutScene) => {
+    let color = '';
+    return (next: string) => {
+        if (next === color) return;
+        color = next;
+        scene.setCutColor(parseHex(color) ?? [0.5, 0.5, 0.5]);
+    };
+};
+
+type Anim = { from: number; to: number; t0: number; now: number; tip: number };
+
+/** One frame of the cut transition (eased) and of the tip (eased towards its target); mutates `a`. */
+const advance = (a: Anim, tipCube: boolean, now: number, dt: number, reduced: boolean) => {
+    const t = reduced ? 1 : Math.min(1, (now - a.t0) / CUT_MS);
+    a.now = a.from + (a.to - a.from) * ease(t);
+    const tipTo = +tipCube;
+    a.tip = reduced || Math.abs(tipTo - a.tip) < 1e-3 ? tipTo : a.tip + (tipTo - a.tip) * Math.min(1, dt * 0.005);
+    return { t, tipTo };
+};
+
 /**
  * Drives one scene: renders on demand, keeps a rAF loop only while something moves and the
  * canvas is on screen. Returns false when WebGL is unavailable.
@@ -40,7 +61,7 @@ export const useGamutLoop = (
     useEffect(() => {
         live.current = props;
     });
-    const anim = useRef({ from: +props.cut, to: +props.cut, t0: 0, now: +props.cut, tip: +props.tipCube });
+    const anim = useRef<Anim>({ from: +props.cut, to: +props.cut, t0: 0, now: +props.cut, tip: +props.tipCube });
     const invalidate = useRef(() => {});
 
     // one scene per model; everything else is read per frame from `live`
@@ -55,12 +76,12 @@ export const useGamutLoop = (
             setOk(false);
             return;
         }
+        const syncCut = cutSync(scene);
         const reduced = reducedMotion();
         let raf = 0;
         let last = 0;
         let visible = false;
         let themeKey = '';
-        let color = '';
 
         // reads computed styles, so only on theme signals while visible, never per frame
         const syncLines = () => {
@@ -69,11 +90,6 @@ export const useGamutLoop = (
             themeKey = tokens.key;
             scene.setLineColors(tokens.read());
             return true;
-        };
-        const syncCutColor = () => {
-            if (live.current.cutColor === color) return;
-            color = live.current.cutColor;
-            scene.setCutColor(parseHex(color) ?? [0.5, 0.5, 0.5]);
         };
 
         const frame = (now: number) => {
@@ -84,12 +100,8 @@ export const useGamutLoop = (
             last = now;
             // reduced motion only sets the default (GamutComparison); an explicit autoRotate is honoured
             if (p.autoRotate) p.rotation.spin(now, dt);
-            const t = reduced ? 1 : Math.min(1, (now - a.t0) / CUT_MS);
-            a.now = a.from + (a.to - a.from) * ease(t);
-            const tipTo = +p.tipCube;
-            a.tip =
-                reduced || Math.abs(tipTo - a.tip) < 1e-3 ? tipTo : a.tip + (tipTo - a.tip) * Math.min(1, dt * 0.005);
-            syncCutColor();
+            const { t, tipTo } = advance(a, p.tipCube, now, dt, reduced);
+            syncCut(p.cutColor);
             scene.render({ ry: p.rotation.ry, rx: p.rotation.rx, tip: a.tip, cut: a.now });
             const busy = p.autoRotate || t < 1 || a.tip !== tipTo || p.rotation.dragging;
             if (busy && visible) raf = requestAnimationFrame(frame);
@@ -125,7 +137,7 @@ export const useGamutLoop = (
         // eslint-disable-next-line react-hooks/exhaustive-deps -- the other props are read live from `live`
     }, [props.model]);
 
-    // a new shared rotation (sync on/off) must wake this viewer too
+    // a new rotation instance must wake this viewer too
     useEffect(() => {
         invalidate.current();
         return props.rotation.subscribe(() => invalidate.current());
