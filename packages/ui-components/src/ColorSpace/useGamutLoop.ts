@@ -14,6 +14,8 @@ export type LoopProps = {
     rotation: Rotation;
     autoRotate: boolean;
     tipCube: boolean;
+    /** below 1 the body turns see-through */
+    opacity?: number;
 };
 
 const CUT_MS = 1800;
@@ -76,6 +78,7 @@ export const useGamutLoop = (
             setOk(false);
             return;
         }
+        scene.setBodyOpacity(props.opacity ?? 1);
         const syncCut = cutSync(scene);
         const reduced = reducedMotion();
         let raf = 0;

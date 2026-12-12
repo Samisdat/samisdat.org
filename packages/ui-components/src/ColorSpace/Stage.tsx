@@ -1,5 +1,8 @@
 import { styled } from '@linaria/react';
 
+/** Opacity of the see-through bodies; the stills are rendered with it */
+export const GLASS = 0.45;
+
 /** The 3D stage box; separate from GamutViewer so placeholders do not pull in three. */
 export const Stage = styled.div`
     position: relative;

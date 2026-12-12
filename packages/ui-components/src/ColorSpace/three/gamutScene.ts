@@ -109,6 +109,15 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
     inner.add(axis);
     if (edge) inner.add(edge);
 
+    /** A see-through body, so a path inside stays visible; it no longer hides what lies behind it. */
+    const setBodyOpacity = (opacity: number) => {
+        const m = keep.mats[0];
+        m.transparent = opacity < 1;
+        m.opacity = opacity;
+        m.depthWrite = opacity === 1;
+        m.needsUpdate = true;
+    };
+
     let normal: Vector3 | null = null;
 
     const setCutColor = (color: Rgb) => {
@@ -172,7 +181,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         renderer.dispose();
     };
 
-    return { setCutColor, setLineColors, resize, render, dispose };
+    return { setCutColor, setLineColors, setBodyOpacity, resize, render, dispose };
 };
 
 export type GamutScene = ReturnType<typeof createGamutScene>;
