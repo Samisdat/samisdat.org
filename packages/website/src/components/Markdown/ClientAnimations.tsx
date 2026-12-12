@@ -159,3 +159,4 @@ export const DemoParallaxScroll = demos.DemoParallaxScroll;
 // inside it once the demo is near the viewport (ADR 0030)
 export const GamutComparison = dynamic(() => import('@samisdat/ui-components/ColorSpace/GamutComparison'));
 export const HueSlice = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueSlice'));
+export const GradientCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientCompare'));
