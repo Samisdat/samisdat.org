@@ -27,6 +27,15 @@ export const Stage = styled.div`
         cursor: grabbing;
     }
 
+    /* phones: a square stage, the body framed tighter. The scene reads --stage-zoom as camera zoom;
+       1.25 keeps the OKLCH body (bounding radius 2.24) inside the frame at any rotation. */
+    @media (width <= 600px) {
+        --stage-zoom: 1.25;
+
+        aspect-ratio: 1;
+        block-size: auto;
+    }
+
     /* inside: the live layer sits in the clipped placeholder box */
     &:focus-visible {
         outline: 2px solid var(--color-border-focus);
@@ -47,6 +56,7 @@ export const Stage = styled.div`
     .poster {
         object-fit: contain;
         pointer-events: none;
+        scale: var(--stage-zoom, 1);
     }
 
     & > [data-live] {

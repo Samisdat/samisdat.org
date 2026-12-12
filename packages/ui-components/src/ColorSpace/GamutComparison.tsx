@@ -37,6 +37,11 @@ const Root = styled.figure`
         .captions {
             grid-template-columns: 1fr;
         }
+
+        .pair {
+            gap: 0.5rem;
+            padding: 0.5rem;
+        }
     }
 
     figcaption {

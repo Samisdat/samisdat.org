@@ -163,6 +163,8 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
             camera.aspect >= 1 ? FOV : (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / camera.aspect) * 180) / Math.PI;
         camera.position.set(0, DISTANCE * 0.18, DISTANCE);
         camera.lookAt(0, 0, 0);
+        // phones frame tighter, set by the stage's CSS so the poster scales along (Stage.tsx)
+        camera.zoom = Number(getComputedStyle(renderer.domElement).getPropertyValue('--stage-zoom')) || 1;
         camera.updateProjectionMatrix();
     };
 
