@@ -160,4 +160,5 @@ export const DemoParallaxScroll = demos.DemoParallaxScroll;
 export const GamutComparison = dynamic(() => import('@samisdat/ui-components/ColorSpace/GamutComparison'));
 export const HueSlice = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueSlice'));
 export const GradientCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientCompare'));
+export const GradientPaths = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientPaths'));
 export const HueLightness = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueLightness'));

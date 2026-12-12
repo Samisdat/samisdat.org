@@ -2,8 +2,9 @@ import { type RefObject, useEffect, useRef, useState } from 'react';
 
 import { parseHex } from './color/oklab';
 import { createGamutScene, type GamutScene } from './three/gamutScene';
-import { readTokenColors, watchTheme } from './tokenColors';
+import { readTokenColors, resolveColors, watchTheme } from './tokenColors';
 
+import type { GradientSpace } from './color/gradient';
 import type { Rotation } from './rotation';
 import type { GamutModel } from './three/gamutGeometry';
 
@@ -18,6 +19,8 @@ export type LoopProps = {
     lines?: boolean;
     /** below 1 the body turns see-through */
     opacity?: number;
+    /** a gradient drawn as a tube through the body; `from` and `to` are any CSS colors, tokens included */
+    path?: { space: GradientSpace; from: string; to: string };
 };
 
 const CUT_MS = 1800;
@@ -37,6 +40,21 @@ const cutSync = (scene: GamutScene) => {
         if (next === color) return;
         color = next;
         scene.setCutColor(parseHex(color) ?? [0.5, 0.5, 0.5]);
+    };
+};
+
+/** Keeps the scene's path in step with the props and the theme; resolving reads styles, so only on change. */
+const pathSync = (scene: GamutScene, host: HTMLElement) => {
+    let key = '';
+    return (path: LoopProps['path'], themeChanged = false) => {
+        if (!path) return;
+        const spec = `${path.space}|${path.from}|${path.to}`;
+        if (!themeChanged && key.startsWith(`${spec}#`)) return;
+        const colors = resolveColors(host, [path.from, path.to]);
+        if (key === `${spec}#${colors.key}`) return;
+        key = `${spec}#${colors.key}`;
+        const [a, b] = colors.read();
+        scene.setPath(path.space, a, b);
     };
 };
 
@@ -83,6 +101,7 @@ export const useGamutLoop = (
         }
         scene.setLinesVisible(props.lines ?? true);
         scene.setBodyOpacity(props.opacity ?? 1);
+        const syncPath = pathSync(scene, hostEl);
         const syncCut = cutSync(scene);
         const reduced = reducedMotion();
         let raf = 0;
@@ -96,6 +115,7 @@ export const useGamutLoop = (
             if (tokens.key === themeKey) return false;
             themeKey = tokens.key;
             scene.setLineColors(tokens.read());
+            syncPath(live.current.path, true);
             return true;
         };
 
@@ -109,6 +129,7 @@ export const useGamutLoop = (
             if (p.autoRotate) p.rotation.spin(now, dt);
             const { t, tipTo } = advance(a, p.tipCube, now, dt, reduced);
             syncCut(p.cutColor);
+            syncPath(p.path);
             scene.render({ ry: p.rotation.ry, rx: p.rotation.rx, tip: a.tip, cut: a.now });
             setReady(true); // React bails out after the first frame
             const busy = p.autoRotate || t < 1 || a.tip !== tipTo || p.rotation.dragging;
@@ -161,6 +182,8 @@ export const useGamutLoop = (
     }, [props.cut]);
 
     useEffect(() => invalidate.current(), [props.autoRotate, props.tipCube, props.cutColor]);
+    const { space, from, to } = props.path ?? {};
+    useEffect(() => invalidate.current(), [space, from, to]);
 
     return { ok, ready };
 };

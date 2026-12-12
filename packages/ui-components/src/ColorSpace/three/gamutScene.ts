@@ -22,6 +22,9 @@ import {
 
 import { isChromatic, type Rgb } from '../color/oklab';
 import { CUBE, cubeSurfaceFor, cutCapFor, cutNormal, OK_H, positionOf, type GamutModel } from './gamutGeometry';
+import { createGradientPath } from './gradientPath';
+
+import type { GradientSpace } from '../color/gradient';
 
 export type LineColors = { axis: Rgb; edge: Rgb; marker: Rgb };
 /** Everything a frame needs; easing and timing live in the caller. */
@@ -109,6 +112,14 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
     inner.add(axis);
     if (edge) inner.add(edge);
 
+    const path = createGradientPath(model);
+    path.group.visible = false;
+    inner.add(path.group);
+    const setPath = (space: GradientSpace, a: Rgb, b: Rgb) => {
+        path.set(space, a, b);
+        path.group.visible = true;
+    };
+
     /** A see-through body, so a path inside stays visible; it no longer hides what lies behind it. */
     const setBodyOpacity = (opacity: number) => {
         const m = keep.mats[0];
@@ -187,7 +198,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         renderer.dispose();
     };
 
-    return { setCutColor, setLineColors, setLinesVisible, setBodyOpacity, resize, render, dispose };
+    return { setCutColor, setLineColors, setLinesVisible, setPath, setBodyOpacity, resize, render, dispose };
 };
 
 export type GamutScene = ReturnType<typeof createGamutScene>;

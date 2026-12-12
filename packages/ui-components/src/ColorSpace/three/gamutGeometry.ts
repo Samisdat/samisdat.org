@@ -21,10 +21,8 @@ export const OK_H = 3.3;
 /** Cube edge: on its black tip the diagonal black to white is as tall as the OKLCH body (L 0 to 1). */
 export const CUBE = OK_H / Math.sqrt(3);
 
-export const okPos: Mapper = c => {
-    const [L, a, b] = srgbToOklab(c);
-    return [a * OK_S, (L - 0.5) * OK_H, -b * OK_S];
-};
+export const labPos = ([L, a, b]: Vec3): Vec3 => [a * OK_S, (L - 0.5) * OK_H, -b * OK_S];
+export const okPos: Mapper = c => labPos(srgbToOklab(c));
 export const cubePos: Mapper = c => c.map(x => (x - 0.5) * CUBE) as Vec3;
 const okLchPos = (L: number, C: number, h: number): Vec3 => [
     C * Math.cos(h) * OK_S,
