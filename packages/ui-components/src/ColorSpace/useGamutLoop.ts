@@ -1,10 +1,10 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
-import { parseHex } from './color/oklab';
+import { labAt, type GradientSpace } from './color/gradient';
+import { parseHex, srgbToOklab } from './color/oklab';
 import { createGamutScene, type GamutScene } from './three/gamutScene';
 import { readTokenColors, resolveColors, watchTheme } from './tokenColors';
 
-import type { GradientSpace } from './color/gradient';
 import type { Rotation } from './rotation';
 import type { GamutModel } from './three/gamutGeometry';
 
@@ -19,8 +19,11 @@ export type LoopProps = {
     lines?: boolean;
     /** below 1 the body turns see-through */
     opacity?: number;
-    /** a gradient drawn as a tube through the body; `from` and `to` are any CSS colors, tokens included */
-    path?: { space: GradientSpace; from: string; to: string };
+    /**
+     * a gradient drawn as a tube through the body; `from` and `to` are any CSS colors, tokens included,
+     * `at` (0..1) puts a dot on the way
+     */
+    path?: { space: GradientSpace; from: string; to: string; at?: number };
 };
 
 const CUT_MS = 1800;
@@ -50,11 +53,15 @@ const pathSync = (scene: GamutScene, host: HTMLElement) => {
         if (!path) return;
         const spec = `${path.space}|${path.from}|${path.to}`;
         if (!themeChanged && key.startsWith(`${spec}#`)) return;
-        const colors = resolveColors(host, [path.from, path.to]);
+        // the browser's own midpoint tells which arc it takes when the hues are 180° apart
+        const colors = resolveColors(host, [path.from, path.to, `color-mix(in oklch, ${path.from}, ${path.to})`]);
         if (key === `${spec}#${colors.key}`) return;
         key = `${spec}#${colors.key}`;
-        const [a, b] = colors.read();
-        scene.setPath(path.space, a, b);
+        const [a, b, mid] = colors.read();
+        const [, A, B] = srgbToOklab(mid);
+        const [, sa, sb] = labAt('oklch', a, b, 0.5);
+        const longer = path.space === 'oklch' && Math.hypot(A - sa, B - sb) > Math.hypot(A + sa, B + sb);
+        scene.setPath(path.space, a, b, longer);
     };
 };
 
@@ -130,6 +137,7 @@ export const useGamutLoop = (
             const { t, tipTo } = advance(a, p.tipCube, now, dt, reduced);
             syncCut(p.cutColor);
             syncPath(p.path);
+            scene.setPathAt(p.path?.at);
             scene.render({ ry: p.rotation.ry, rx: p.rotation.rx, tip: a.tip, cut: a.now });
             setReady(true); // React bails out after the first frame
             const busy = p.autoRotate || t < 1 || a.tip !== tipTo || p.rotation.dragging;
@@ -182,8 +190,8 @@ export const useGamutLoop = (
     }, [props.cut]);
 
     useEffect(() => invalidate.current(), [props.autoRotate, props.tipCube, props.cutColor]);
-    const { space, from, to } = props.path ?? {};
-    useEffect(() => invalidate.current(), [space, from, to]);
+    const { space, from, to, at } = props.path ?? {};
+    useEffect(() => invalidate.current(), [space, from, to, at]);
 
     return { ok, ready };
 };

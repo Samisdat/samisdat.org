@@ -10,6 +10,7 @@ import { Rotation } from './rotation';
 import { cssVar, nameOf, SchemePickers, type SchemeKey } from './SchemePickers';
 import { GLASS, StagePlaceholder } from './Stage';
 import { useNearViewport } from './useNearViewport';
+import { useSweep } from './useSweep';
 
 import type { GradientSpace } from './color/gradient';
 import type { GamutModel } from './three/gamutGeometry';
@@ -71,7 +72,7 @@ export type GradientPathsProps = {
     from?: SchemeKey;
     /** scheme token at the end */
     to?: SchemeKey;
-    /** the gradient as strips above the bodies, mixed in each space */
+    /** the gradient as strips above the bodies, with a shared slider that moves a dot along each way */
     bars?: boolean;
     /** replaces the caption below */
     caption?: ReactNode;
@@ -94,6 +95,8 @@ export const GradientPaths = ({
     const [spin, setSpin] = useState(false);
     const [speed, setSpeed] = useState(1);
     const [ref, near] = useNearViewport();
+    // pause stops the sweep along with the rotation
+    const [at, setAt] = useSweep(bars && near && spin);
 
     const onSpeedChange = (value: number) => {
         rotation.setSpeed(value);
@@ -104,6 +107,7 @@ export const GradientPaths = ({
         setSpeed(1);
         setSpin(false);
     };
+    const way = { from: cssVar(from), to: cssVar(to), at: bars ? at : undefined };
 
     return (
         <Root ref={ref}>
@@ -130,6 +134,8 @@ export const GradientPaths = ({
                         <GradientBars
                             from={from}
                             to={to}
+                            at={at}
+                            onAt={setAt}
                         />
                     )}
                     <div className="trio">
@@ -153,7 +159,7 @@ export const GradientPaths = ({
                                                 cut={false}
                                                 cutColor="#808080"
                                                 opacity={GLASS}
-                                                path={{ space, from: cssVar(from), to: cssVar(to) }}
+                                                path={{ space, ...way }}
                                                 label={label}
                                             />
                                         </Suspense>

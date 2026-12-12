@@ -67,6 +67,7 @@ fi
 # - packages/ui-components/src/ColorSpace/color/** (color math: formats and tests oklch() values as data)
 # - MiniPano, DemoAnimationsMorphHills, codesandboxes/templates (as above)
 # - ColorSpace/HueLightness (draws the HSL and OKLCH hue rings themselves, not theme colours)
+# - relative colours (`oklch(from <token> …)`): derived from a token, not a literal
 # - black drop shadows (`box-shadow`/`text-shadow`, in JSX `boxShadow`/`textShadow`,
 #   with rgba(0, 0, 0, a)): an
 #   alpha black shadow is not a theme colour
@@ -89,6 +90,7 @@ LITERAL_RESULTS=$(grep -rnE \
   packages/website/src packages/ui-components/src packages/storybook/src 2>/dev/null \
   | grep -vE "^packages/(ui-components/src/tokens|ui-components/src/ColorSpace/color|storybook/src/color-scheme)/" \
   | grep -vE "(box|text)(-s|S)hadow:[^;]*rgba\(0, 0, 0, [0-9.]+\)" \
+  | grep -vE "\boklch\(from " \
   || true)
 
 if [ -n "$LITERAL_RESULTS" ]; then

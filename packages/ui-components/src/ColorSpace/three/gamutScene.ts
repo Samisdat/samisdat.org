@@ -115,10 +115,11 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
     const path = createGradientPath(model);
     path.group.visible = false;
     inner.add(path.group);
-    const setPath = (space: GradientSpace, a: Rgb, b: Rgb) => {
-        path.set(space, a, b);
+    const setPath = (space: GradientSpace, a: Rgb, b: Rgb, longer = false) => {
+        path.set(space, a, b, longer);
         path.group.visible = true;
     };
+    const setPathAt = path.setAt;
 
     /** A see-through body, so a path inside stays visible; it no longer hides what lies behind it. */
     const setBodyOpacity = (opacity: number) => {
@@ -145,6 +146,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         (axis.material as LineBasicMaterial).color.setRGB(...a, SRGBColorSpace);
         (edge?.material as LineBasicMaterial | undefined)?.color.setRGB(...e, SRGBColorSpace);
         (marker.material as MeshBasicMaterial).color.setRGB(...m, SRGBColorSpace);
+        path.setRingColor(m);
     };
 
     /** Without axis and edges: for the poster image, whose lines would not follow the theme. */
@@ -198,7 +200,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         renderer.dispose();
     };
 
-    return { setCutColor, setLineColors, setLinesVisible, setPath, setBodyOpacity, resize, render, dispose };
+    return { setCutColor, setLineColors, setLinesVisible, setPath, setPathAt, setBodyOpacity, resize, render, dispose };
 };
 
 export type GamutScene = ReturnType<typeof createGamutScene>;

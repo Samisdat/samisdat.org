@@ -1,5 +1,5 @@
 import { GradientExplorer } from '@samisdat/ui-components/ColorSpace/GradientExplorer';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, within } from 'storybook/test';
 
 import { viewportModes } from '../../../.storybook/chromaticModes';
 
@@ -15,11 +15,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Gold to sapphire: three strips, three ways. */
+/** Jade to rose, complementary: sRGB and OKLab fall to grey in the middle, OKLCH stays colorful. */
 export const Default: Story = {
     play: async ({ canvas }) => {
-        await expect(canvas.getAllByRole('img', { name: /^Verlauf von Gold nach Sapphire/ })).toHaveLength(3);
-        await expect(canvas.getAllByAltText(/Weg von Gold nach Sapphire/)).toHaveLength(3);
+        await expect(canvas.getAllByRole('img', { name: /^Verlauf von Jade nach Rose/ })).toHaveLength(3);
+        await expect(canvas.getAllByAltText(/Weg von Jade nach Rose/)).toHaveLength(3);
     },
 };
 
@@ -28,7 +28,19 @@ export const PickStart: Story = {
     play: async ({ canvas }) => {
         const from = canvas.getByRole('group', { name: 'Von' });
         await userEvent.click(within(from).getByRole('radio', { name: 'Ruby' }));
-        await expect(canvas.getAllByRole('img', { name: /^Verlauf von Ruby nach Sapphire/ })).toHaveLength(3);
-        await expect(canvas.getAllByAltText(/Weg von Ruby nach Sapphire/)).toHaveLength(3);
+        await expect(canvas.getAllByRole('img', { name: /^Verlauf von Ruby nach Rose/ })).toHaveLength(3);
+        await expect(canvas.getAllByAltText(/Weg von Ruby nach Rose/)).toHaveLength(3);
+    },
+};
+
+/** One slider moves all three: the sRGB slider at 1 puts every strip at the end color. */
+export const Slider: Story = {
+    play: async ({ canvas }) => {
+        const sliders = canvas.getAllByRole('slider', { name: /^Anteil des Wegs nach Rose/ });
+        await expect(sliders).toHaveLength(3);
+        // user-event does not implement range inputs
+        await fireEvent.change(sliders[0], { target: { value: '1' } });
+        for (const s of sliders) await expect(s).toHaveValue('1');
+        for (const s of sliders) await expect(s).toHaveAttribute('aria-valuetext', '1.00');
     },
 };

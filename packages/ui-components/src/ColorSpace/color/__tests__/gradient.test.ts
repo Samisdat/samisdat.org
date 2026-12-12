@@ -41,4 +41,10 @@ describe('gradient', () => {
         const [, A, B] = labAt('oklch', grey, yellow, 0.5);
         expect(toDegrees(Math.atan2(B, A))).toBeCloseTo(toDegrees(toOklch(yellow)[2]), 0);
     });
+
+    it('the longer arc runs the other way round', () => {
+        // blue to yellow the long way: through red (≈ 7°) instead of green
+        const [, A, B] = labAt('oklch', blue, yellow, 0.5, true);
+        expect((toDegrees(Math.atan2(B, A)) + 360) % 360).toBeCloseTo(6.9, 0);
+    });
 });
