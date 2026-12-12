@@ -74,6 +74,12 @@ const baseComponents = {
     a: (props: any) => <Link {...props} />,
     Quote: (props: any) => <Quote {...props} />,
     pre: (props: any) => <Code {...props} />,
+    // wide tables scroll on their own instead of widening the page
+    table: (props: any) => (
+        <div style={{ overflowX: 'auto' }}>
+            <table {...props} />
+        </div>
+    ),
     DemoContext: (props: any) => <DemoContext {...props} />,
     DemoBox: (props: any) => {
         return <DemoBox {...props} />;
