@@ -2,6 +2,7 @@
 import { styled } from '@linaria/react';
 
 import { SPACE_NAMES, SPACES } from './GradientChart';
+import { AXIS_GUTTER } from './layout';
 import { cssVar, nameOf, type SchemeKey } from './SchemePickers';
 
 import type { CSSProperties } from 'react';
@@ -16,11 +17,10 @@ const Root = styled.div`
         margin-block-end: 1rem;
     }
 
+    /* label on its own line, strips across the full width like the chart below */
     .bar {
         display: grid;
-        grid-template-columns: 4rem 1fr;
-        align-items: center;
-        gap: 0.75rem;
+        gap: 0.25rem;
         font-family: var(--font-code);
     }
 
@@ -37,10 +37,12 @@ const Root = styled.div`
         color: var(--color-ink-gold);
     }
 
+    /* indented like the chart's plot below */
     .strip {
         position: relative;
         display: grid;
         gap: 0.25rem;
+        margin-inline-start: ${AXIS_GUTTER};
     }
 
     .strip > div {

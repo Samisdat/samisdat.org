@@ -3,6 +3,7 @@ import { styled } from '@linaria/react';
 
 import { hslLightness, hues } from './color/hue';
 import { maxChroma } from './color/oklab';
+import { AXIS_GUTTER } from './layout';
 import { LineChart } from './LineChart';
 
 const Root = styled.figure`
@@ -11,9 +12,7 @@ const Root = styled.figure`
     /* raised panel like the other color space demos */
     .panel {
         display: grid;
-        grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
-        align-items: center;
-        gap: 0.375rem 1rem;
+        gap: 0.375rem;
         padding: 1rem;
         border: 1px solid var(--color-border-default);
         border-radius: 0.5rem;
@@ -32,7 +31,9 @@ const Root = styled.figure`
         color: var(--color-text-default);
     }
 
+    /* indented like the chart's plot below */
     .strip {
+        margin-inline-start: ${AXIS_GUTTER};
         block-size: 3rem;
         border: 1px solid var(--color-border-muted);
         border-radius: 0.5rem;
@@ -45,6 +46,12 @@ const Root = styled.figure`
 
     .chart {
         grid-column: 1 / -1;
+    }
+
+    @media (width <= 600px) {
+        .panel {
+            padding: 0.5rem;
+        }
     }
 
     figcaption {
@@ -70,18 +77,21 @@ const gradient = (space: string, stops: string[]) => `linear-gradient(in ${space
 
 const Row = ({
     name,
+    color,
     detail,
     background,
     label,
 }: {
     name: string;
+    /** the series color in the chart: the name doubles as its legend */
+    color: string;
     detail: string;
     background: string;
     label: string;
 }) => (
     <>
         <span className="name">
-            <b>{name}</b>
+            <b style={{ color }}>{name}</b>
             {detail}
         </span>
         <div
@@ -111,6 +121,7 @@ export const HueLightness = () => (
         <div className="panel">
             <Row
                 name="rgb / hsl"
+                color="var(--color-ink-rose)"
                 detail="100 %, 50 %"
                 background={gradient('srgb', HSL_STOPS)}
                 label="Farbkreis in HSL mit voller Sättigung, von Rot über Gelb, Grün, Cyan, Blau und Magenta zurück zu Rot"
@@ -121,6 +132,7 @@ export const HueLightness = () => (
             />
             <Row
                 name="oklch"
+                color="var(--color-ink-gold)"
                 detail={`L ${L}, C maximal`}
                 background={gradient('oklch', OKLCH_STOPS)}
                 label={`Farbkreis in OKLCH mit L ${L}, jeder Farbton mit der höchsten Chroma, die sRGB bei dieser Helligkeit zeigen kann`}
@@ -132,8 +144,8 @@ export const HueLightness = () => (
             <div className="chart">
                 <LineChart
                     series={[
-                        { key: 'hsl', values: CURVE.hsl, color: 'var(--color-ink-rose)', label: 'rgb' },
-                        { key: 'oklch', values: CURVE.oklch, color: 'var(--color-ink-gold)', label: 'oklch' },
+                        { key: 'hsl', values: CURVE.hsl, color: 'var(--color-ink-rose)' },
+                        { key: 'oklch', values: CURVE.oklch, color: 'var(--color-ink-gold)' },
                     ]}
                     step={0.25}
                     xLabels={['0°', '90°', '180°', '270°', '360°']}

@@ -1,19 +1,19 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- the chart is SVG plus text labels, role=img gives the whole a text alternative */
 import { styled } from '@linaria/react';
 
+import { AXIS_GUTTER } from './layout';
+
+/* The y values stand left of the plot in AXIS_GUTTER; strips above indent by the same, so the plot
+   lines up with them. The consumer names its series (colored row names). */
 const Root = styled.div`
     position: relative;
     block-size: 13rem;
-    margin-inline: 2.75rem 0.5rem;
     margin-block: 0.5rem 2.25rem;
+    margin-inline-start: ${AXIS_GUTTER};
     font-size: 0.8125rem;
 
     /* secondary, not subtle: subtle misses 4.5:1 on surface.raised */
     color: var(--color-text-secondary);
-
-    &[data-end-labels] {
-        margin-inline-end: 4rem;
-    }
 
     svg {
         position: absolute;
@@ -28,8 +28,7 @@ const Root = styled.div`
     }
 
     .y,
-    .x,
-    .tail {
+    .x {
         position: absolute;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
@@ -52,15 +51,9 @@ const Root = styled.div`
     .x.last {
         translate: -100% 0;
     }
-
-    .tail {
-        inset-inline-start: calc(100% + 0.5rem);
-        translate: 0 -50%;
-        font-family: var(--font-code);
-    }
 `;
 
-export type Series = { key: string; values: number[]; color: string; label?: string; dashed?: boolean };
+export type Series = { key: string; values: number[]; color: string; dashed?: boolean };
 
 type Props = {
     series: Series[];
@@ -72,19 +65,6 @@ type Props = {
 };
 
 const yOf = (v: number, max: number) => 100 - (v / max) * 100;
-
-/** End labels, pushed apart where lines end close together. */
-const tails = (series: Series[], max: number) => {
-    const gap = 9; // % of the box, about one line of label text
-    const sorted = series
-        .filter(s => s.label)
-        .map(s => ({ ...s, y: yOf(s.values.at(-1) ?? 0, max) }))
-        .sort((p, q) => p.y - q.y);
-    sorted.forEach((s, i) => {
-        if (i > 0) s.y = Math.max(s.y, sorted[i - 1].y + gap);
-    });
-    return sorted;
-};
 
 /** Points of a curve in a 0..100 box, y up from the bottom. */
 const points = (values: number[], max: number) =>
@@ -99,7 +79,6 @@ export const LineChart = ({ series, step, xLabels, label }: Props) => {
         <Root
             role="img"
             aria-label={label}
-            data-end-labels={series.some(s => s.label) || undefined}
         >
             <svg
                 viewBox="0 0 100 100"
@@ -147,15 +126,6 @@ export const LineChart = ({ series, step, xLabels, label }: Props) => {
                     style={{ insetInlineStart: `${(i / (xLabels.length - 1)) * 100}%` }}
                 >
                     {text}
-                </span>
-            ))}
-            {tails(series, max).map(s => (
-                <span
-                    key={s.key}
-                    className="tail"
-                    style={{ insetBlockStart: `${s.y}%`, color: s.color }}
-                >
-                    {s.label}
                 </span>
             ))}
         </Root>
