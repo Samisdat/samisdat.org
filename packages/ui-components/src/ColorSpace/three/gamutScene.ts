@@ -5,6 +5,7 @@ import {
     EdgesGeometry,
     Float32BufferAttribute,
     Group,
+    Line,
     LineBasicMaterial,
     LineSegments,
     Mesh,
@@ -20,7 +21,7 @@ import {
 } from 'three';
 
 import { isChromatic, type Rgb } from '../color/oklab';
-import { CUBE, cubeSurfaceFor, cutCapFor, cutNormal, OK_H, OK_S, positionOf, type GamutModel } from './gamutGeometry';
+import { CUBE, cubeSurfaceFor, cutCapFor, cutNormal, OK_H, positionOf, type GamutModel } from './gamutGeometry';
 
 export type LineColors = { axis: Rgb; edge: Rgb; marker: Rgb };
 /** Everything a frame needs; easing and timing live in the caller. */
@@ -28,22 +29,15 @@ export type FrameInput = { ry: number; rx: number; tip: number; cut: number };
 
 const TIP = new Quaternion().setFromUnitVectors(new Vector3(1, 1, 1).normalize(), new Vector3(0, 1, 0));
 const UPRIGHT = new Quaternion();
-const DISTANCE: Record<GamutModel, number> = { oklch: 9, rgb: 7.4 };
+/** Same for both models, so equal heights look equal side by side */
+const DISTANCE = 9;
+/** Vertical field of view of a square stage, in degrees */
+const FOV = 36;
 
 const lines = (points: number[], opacity: number) => {
     const g = new BufferGeometry();
     g.setAttribute('position', new Float32BufferAttribute(points, 3));
     return new LineSegments(g, new LineBasicMaterial({ transparent: true, opacity }));
-};
-
-const ring = (r: number, y: number) => {
-    const p: number[] = [];
-    for (let k = 0; k < 96; k++) {
-        const a = (k / 96) * Math.PI * 2;
-        const b = ((k + 1) / 96) * Math.PI * 2;
-        p.push(Math.cos(a) * r, y, Math.sin(a) * r, Math.cos(b) * r, y, Math.sin(b) * r);
-    }
-    return p;
 };
 
 /** One half of a cut body: the shared surface clipped by its own plane, plus an unclipped cap. */
@@ -71,6 +65,22 @@ const setOpacity = (h: Half, opacity: number) => {
     }
 };
 
+/** Grey axis for both, edges for the cube. */
+const guides = (model: GamutModel) => {
+    const axis =
+        model === 'oklch'
+            ? lines([0, -OK_H / 2, 0, 0, OK_H / 2, 0], 0.9)
+            : lines([-CUBE / 2, -CUBE / 2, -CUBE / 2, CUBE / 2, CUBE / 2, CUBE / 2], 0.9);
+    const edge =
+        model === 'rgb'
+            ? new LineSegments(
+                  new EdgesGeometry(new BoxGeometry(CUBE, CUBE, CUBE)),
+                  new LineBasicMaterial({ transparent: true, opacity: 0.6 })
+              )
+            : null;
+    return { axis, edge };
+};
+
 /** Builds a scene for one model on `canvas`. Throws when WebGL is unavailable. */
 export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) => {
     const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -80,7 +90,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(36, 1, 0.1, 100);
+    const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
     const outer = new Group();
     const inner = new Group();
     outer.add(inner);
@@ -95,18 +105,9 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
     keep.body.geometry = surface;
     fly.body.geometry = surface;
 
-    const axis =
-        model === 'oklch'
-            ? lines([0, -OK_H / 2, 0, 0, OK_H / 2, 0], 0.9)
-            : lines([-CUBE / 2, -CUBE / 2, -CUBE / 2, CUBE / 2, CUBE / 2, CUBE / 2], 0.9);
-    const edge =
-        model === 'oklch'
-            ? lines(ring(0.32 * OK_S, -OK_H / 2), 0.45)
-            : new LineSegments(
-                  new EdgesGeometry(new BoxGeometry(CUBE, CUBE, CUBE)),
-                  new LineBasicMaterial({ transparent: true, opacity: 0.6 })
-              );
-    inner.add(axis, edge);
+    const { axis, edge } = guides(model);
+    inner.add(axis);
+    if (edge) inner.add(edge);
 
     let normal: Vector3 | null = null;
 
@@ -122,15 +123,17 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
 
     const setLineColors = ({ axis: a, edge: e, marker: m }: LineColors) => {
         (axis.material as LineBasicMaterial).color.setRGB(...a, SRGBColorSpace);
-        (edge.material as LineBasicMaterial).color.setRGB(...e, SRGBColorSpace);
+        (edge?.material as LineBasicMaterial | undefined)?.color.setRGB(...e, SRGBColorSpace);
         (marker.material as MeshBasicMaterial).color.setRGB(...m, SRGBColorSpace);
     };
 
     const resize = (width: number, height: number) => {
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
-        const d = DISTANCE[model] * (width < 420 ? 1.2 : 1);
-        camera.position.set(0, d * 0.18, d);
+        // "contain" a square view like the poster image: on a tall stage the vertical fov grows
+        camera.fov =
+            camera.aspect >= 1 ? FOV : (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / camera.aspect) * 180) / Math.PI;
+        camera.position.set(0, DISTANCE * 0.18, DISTANCE);
         camera.lookAt(0, 0, 0);
         camera.updateProjectionMatrix();
     };
@@ -161,7 +164,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
 
     const dispose = () => {
         scene.traverse(o => {
-            if (o instanceof Mesh || o instanceof LineSegments) {
+            if (o instanceof Mesh || o instanceof Line) {
                 o.geometry?.dispose();
                 for (const m of [o.material].flat()) m.dispose();
             }

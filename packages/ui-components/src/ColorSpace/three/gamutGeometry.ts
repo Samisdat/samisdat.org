@@ -18,7 +18,8 @@ type Mapper = (c: Rgb) => Vec3;
 /** OKLab body: a·S sideways, L·H up */
 export const OK_S = 6.4;
 export const OK_H = 3.3;
-export const CUBE = 2.2;
+/** Cube edge: on its black tip the diagonal black to white is as tall as the OKLCH body (L 0 to 1). */
+export const CUBE = OK_H / Math.sqrt(3);
 
 export const okPos: Mapper = c => {
     const [L, a, b] = srgbToOklab(c);
