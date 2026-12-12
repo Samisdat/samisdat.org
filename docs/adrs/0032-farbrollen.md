@@ -122,14 +122,17 @@ Sechs Farbtöne gibt das Terminal vor, dazu eine 7. Ink und die Kommentarfarbe.
 
 | Was                                    | Ziel                        |
 | -------------------------------------- | --------------------------- |
-| jede Ink auf allen fünf Flächen        | ≥ 4.5, ohne Ausnahme        |
+| jede Ink auf allen fünf Flächen        | ≥ 4.5, Rot ausgenommen      |
 | jede Ink auf `surface.default`         | Ziel ≥ 7, Rot darf darunter |
 | `border.focus` auf allen fünf Flächen  | ≥ 3 (WCAG 1.4.11)           |
 | `border.strong` auf default und raised | ≥ 3                         |
 | Text                                   | siehe Tabelle oben          |
 
-Damit Rot auf den Füllungen 4,5 schafft, liegen sie eher bei L 0,30 als bei
-L 0,37. Ein kräftiges Rot hat Vorrang vor stärker sichtbaren Füllungen.
+Rot ist die einzige Ausnahme: `oklch(0.68 0.22 5.3)` erreicht 5,48 auf
+default und 3,30 auf raised. Ein Rot, das auf raised 4,5 schafft, braucht
+L ≈ 0,76; es wird rosa und fällt bei Tritanopie mit dem Orange zusammen
+(ΔE OK 0,023). Ein kräftiges Rot hat Vorrang. Die Rot-Paare auf den Füllungen
+stehen in der Baseline; Keywords gleichen den Kontrast mit Gewicht 650 aus.
 
 ### Bewusste Ausnahmen von „Rollen zeigen nicht auf Primitive“
 
@@ -149,7 +152,7 @@ L 0,37. Ein kräftiges Rot hat Vorrang vor stärker sichtbaren Füllungen.
 | `syntax.background`                                      | Code liegt auf der Seite (ADR 0029), in Neovim auf `Normal`.                                                                                                                    |
 | `diff.change`                                            | `DiffChange` ist raised, `DiffText` ist `diff.add`, wie Neovims `DiffTextAdd` und die Diff-Ansichten von VS Code und GitHub.                                                    |
 | `nvim.cursorline`, `nvim.visual`                         | Ersetzt durch `highlight` (= raised) und `selection`.                                                                                                                           |
-| Copper als eigene Ink                                    | Kein Platz im Raster der sieben Farbtöne; warning wird Gelb.                                                                                                                    |
+| Copper als Warnfarbe                                     | Copper bleibt als 7. Farbton (property, tag-attribute); warning wird Gelb. Steel und Amethyst entfallen.                                                                        |
 | eigene Trefferfläche (`match` als Füllung)               | Jede weitere Fläche verschärft das Ink-Gate.                                                                                                                                    |
 | Statusflächen, Diff auf Wortebene, Scrim, inverse Fläche | Kein Bedarf; kommen bei Bedarf nach dem Muster der Diff-Füllungen.                                                                                                              |
 
