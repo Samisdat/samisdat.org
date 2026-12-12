@@ -136,6 +136,12 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         (marker.material as MeshBasicMaterial).color.setRGB(...m, SRGBColorSpace);
     };
 
+    /** Without axis and edges: for the poster image, whose lines would not follow the theme. */
+    const setLinesVisible = (visible: boolean) => {
+        axis.visible = visible;
+        if (edge) edge.visible = visible;
+    };
+
     const resize = (width: number, height: number) => {
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
@@ -181,7 +187,7 @@ export const createGamutScene = (canvas: HTMLCanvasElement, model: GamutModel) =
         renderer.dispose();
     };
 
-    return { setCutColor, setLineColors, setBodyOpacity, resize, render, dispose };
+    return { setCutColor, setLineColors, setLinesVisible, setBodyOpacity, resize, render, dispose };
 };
 
 export type GamutScene = ReturnType<typeof createGamutScene>;

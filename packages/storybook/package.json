@@ -6,6 +6,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "gamut-posters": "node scripts/gamut-posters.mjs",
     "test": "vitest",
     "test:ci": "vitest run --coverage"
   },

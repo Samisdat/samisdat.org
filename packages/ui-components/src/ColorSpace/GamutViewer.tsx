@@ -28,7 +28,7 @@ export const GamutViewer = ({ label, tag, ...props }: GamutViewerProps) => {
     const host = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const drag = useRef<[number, number, number, number] | null>(null);
-    const ok = useGamutLoop(host, canvas, props);
+    const { ok, ready } = useGamutLoop(host, canvas, props);
     const { rotation } = props;
 
     const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -65,6 +65,8 @@ export const GamutViewer = ({ label, tag, ...props }: GamutViewerProps) => {
             onPointerUp={onPointerEnd}
             onPointerCancel={onPointerEnd}
             onKeyDown={onKeyDown}
+            data-ready={ok && ready}
+            data-live
         >
             {ok ? (
                 <canvas
@@ -73,10 +75,7 @@ export const GamutViewer = ({ label, tag, ...props }: GamutViewerProps) => {
                     aria-label={label}
                 />
             ) : (
-                <p className="fallback">
-                    Dieser Browser kann kein WebGL darstellen. Die Beschreibung darunter erklärt, was hier zu sehen
-                    wäre.
-                </p>
+                <p className="fallback">Dieser Browser kann kein WebGL darstellen, darum steht der Körper still.</p>
             )}
             {tag && <span className="tag">{tag}</span>}
         </Stage>

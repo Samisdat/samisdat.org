@@ -14,6 +14,8 @@ export type LoopProps = {
     rotation: Rotation;
     autoRotate: boolean;
     tipCube: boolean;
+    /** grey axis and cube edges; off for the poster image */
+    lines?: boolean;
     /** below 1 the body turns see-through */
     opacity?: number;
 };
@@ -51,7 +53,7 @@ const advance = (a: Anim, tipCube: boolean, now: number, dt: number, reduced: bo
 
 /**
  * Drives one scene: renders on demand, keeps a rAF loop only while something moves and the
- * canvas is on screen. Returns false when WebGL is unavailable.
+ * canvas is on screen. `ok` is false without WebGL, `ready` turns true after the first frame.
  */
 export const useGamutLoop = (
     host: RefObject<HTMLElement | null>,
@@ -59,6 +61,7 @@ export const useGamutLoop = (
     props: LoopProps
 ) => {
     const [ok, setOk] = useState(hasWebGl);
+    const [ready, setReady] = useState(false);
     const live = useRef(props);
     useEffect(() => {
         live.current = props;
@@ -78,6 +81,7 @@ export const useGamutLoop = (
             setOk(false);
             return;
         }
+        scene.setLinesVisible(props.lines ?? true);
         scene.setBodyOpacity(props.opacity ?? 1);
         const syncCut = cutSync(scene);
         const reduced = reducedMotion();
@@ -106,6 +110,7 @@ export const useGamutLoop = (
             const { t, tipTo } = advance(a, p.tipCube, now, dt, reduced);
             syncCut(p.cutColor);
             scene.render({ ry: p.rotation.ry, rx: p.rotation.rx, tip: a.tip, cut: a.now });
+            setReady(true); // React bails out after the first frame
             const busy = p.autoRotate || t < 1 || a.tip !== tipTo || p.rotation.dragging;
             if (busy && visible) raf = requestAnimationFrame(frame);
             else last = 0;
@@ -157,5 +162,5 @@ export const useGamutLoop = (
 
     useEffect(() => invalidate.current(), [props.autoRotate, props.tipCube, props.cutColor]);
 
-    return ok;
+    return { ok, ready };
 };
