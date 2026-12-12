@@ -1,3 +1,5 @@
+import { useScopedId } from '@/lib/ScopeContext';
+
 import { SUN_X } from '../Clouds/cloudLight';
 
 interface DuskGlowProps {
@@ -22,6 +24,9 @@ export const DuskGlow = ({ morning, amount }: DuskGlowProps) => {
 
     const { x, y } = morning ? CENTER.sunrise : CENTER.sunset;
 
+    const halo = useScopedId('duskHaloBlur');
+    const core = useScopedId('duskCoreBlur');
+
     return (
         // The amount follows the clock, which differs by milliseconds between the server and the browser.
         <g
@@ -32,7 +37,7 @@ export const DuskGlow = ({ morning, amount }: DuskGlowProps) => {
             <defs>
                 {/* The region reaches three blur radii beyond the ellipse, as a share of its box. */}
                 <filter
-                    id="duskHaloBlur"
+                    id={halo}
                     x="-0.4"
                     y="-0.85"
                     width="1.8"
@@ -41,7 +46,7 @@ export const DuskGlow = ({ morning, amount }: DuskGlowProps) => {
                     <feGaussianBlur stdDeviation={50} />
                 </filter>
                 <filter
-                    id="duskCoreBlur"
+                    id={core}
                     x="-0.62"
                     y="-1.35"
                     width="2.24"
@@ -56,7 +61,7 @@ export const DuskGlow = ({ morning, amount }: DuskGlowProps) => {
                 cy={y}
                 rx={196}
                 ry={90.5}
-                filter="url(#duskHaloBlur)"
+                filter={`url(#${halo})`}
             />
             <ellipse
                 className="dusk-core"
@@ -64,7 +69,7 @@ export const DuskGlow = ({ morning, amount }: DuskGlowProps) => {
                 cy={y}
                 rx={98}
                 ry={45}
-                filter="url(#duskCoreBlur)"
+                filter={`url(#${core})`}
             />
         </g>
     );

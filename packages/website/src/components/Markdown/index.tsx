@@ -88,6 +88,7 @@ const baseComponents = {
     DemoAnimationsJsAttributes: ClientDemos.DemoAnimationsJsAttributes,
     DemoAnimationsMorphThumb: ClientDemos.DemoAnimationsMorphThumb,
     DemoAnimationsMorphCoffee: ClientDemos.DemoAnimationsMorphCoffee,
+    DemoAnimationPanorama: ClientDemos.DemoAnimationPanorama,
     DemoSmilMorphMistakes: ClientDemos.DemoSmilMorphMistakes,
     DemoSmilSchwebebahn: ClientDemos.DemoSmilSchwebebahn,
     DemoSmilMorphIcons: ClientDemos.DemoSmilMorphIcons,

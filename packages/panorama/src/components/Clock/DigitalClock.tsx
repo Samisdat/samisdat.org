@@ -1,9 +1,9 @@
 import { ReactElement } from 'react';
 
-import { useTal } from '@/lib/TalContext';
+import { useScene } from '@/lib/SceneContext';
 
 export const DigitalClock = (): ReactElement | null => {
-    const { time } = useTal();
+    const { time } = useScene();
 
     if (!time) {
         return null;

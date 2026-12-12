@@ -1,0 +1,134 @@
+---
+title: Making of panorama
+date: 2026-11-29T00:00:00.000Z
+published: false
+description: Wie das Panorama im Header entstanden ist.
+---
+
+## Sonnenaufgang
+
+<DemoContext
+  date="2026-03-20"
+  at="sunrise-120m"
+  timeTo="sunrise+120m"
+  duration="60s"
+  speed="5x"
+  view="170,0,560,500"
+>
+  <Stack
+    container
+    directionSmall="column"
+    directionMedium="row"
+    sticky
+  >
+    <Stack>
+
+<DemoAnimationPanorama />
+
+    </Stack>
+    <Stack>
+
+```jsx
+<DemoAnimationPanorama
+// !placeholder at "sunrise-120m"
+  at="sunrise-120m"
+// !placeholder timeTo "sunrise+120m"
+  timeTo="sunrise+120m"
+// !placeholder duration "60s"
+  duration="60s"
+// !placeholder speed "5x"
+  speed="5x"
+// !placeholder view "170,0,560,500"
+  view="170,0,560,500"
+/>
+```
+
+    </Stack>
+  </Stack>
+</DemoContext>
+
+## Sonnenuntergang
+
+<DemoContext
+  date="2026-03-20"
+  at="sunset-60m"
+  timeTo="sunset+120m"
+  duration="60s"
+  speed="5x"
+  view="1000,0,560,500"
+>
+  <Stack
+    container
+    directionSmall="column"
+    directionMedium="row"
+    sticky
+  >
+    <Stack>
+
+<DemoAnimationPanorama />
+
+    </Stack>
+    <Stack>
+
+```jsx
+<DemoAnimationPanorama
+// !placeholder at "sunset-60m"
+  at="sunset-60m"
+// !placeholder timeTo "sunset+120m"
+  timeTo="sunset+120m"
+// !placeholder duration "60s"
+  duration="60s"
+// !placeholder speed "5x"
+  speed="5x"
+// !placeholder view "1000,0,560,500"
+  view="1000,0,560,500"
+/>
+```
+
+    </Stack>
+  </Stack>
+</DemoContext>
+
+## Halbmond
+
+<DemoContext
+  date="2026-03-20"
+  at="midnight"
+  moon="0.25"
+  view="643,0,350,350"
+>
+  <Stack
+    container
+    directionSmall="column"
+    directionMedium="row"
+    sticky
+  >
+    <Stack>
+
+<DemoAnimationPanorama />
+
+    </Stack>
+    <Stack>
+
+```jsx
+<DemoAnimationPanorama
+// !placeholder at "midnight"
+  at="midnight"
+// !placeholder moon "0.25"
+  moon="0.25"
+// !placeholder view "643,0,350,350"
+  view="643,0,350,350"
+/>
+```
+
+    </Stack>
+  </Stack>
+</DemoContext>
+
+## Die Uni im Regen
+
+<DemoAnimationPanorama
+    at="sunset-1h"
+    weather="overcast-steady"
+    view="556,108,468,234"
+/>

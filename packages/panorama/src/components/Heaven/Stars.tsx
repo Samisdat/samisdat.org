@@ -4,7 +4,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { LAT, LNG } from '@/lib/location';
 import { canEnterWindow, starPositions, type Star } from '@/lib/stars';
-import { useTal } from '@/lib/TalContext';
+import { useScene } from '@/lib/SceneContext';
 
 import { VIEW_WIDTH } from '../viewBox';
 import { FLASH_MAGNITUDE, flashStyle, RADIUS, starOpacity, starRadius, starShows, starTint } from './starStyle';
@@ -97,7 +97,7 @@ const placeStars = (
 };
 
 export const Stars = ({ stars, amount, reveal }: StarsProps) => {
-    const { time } = useTal();
+    const { time } = useScene();
     const groupRef = useRef<SVGGElement>(null);
     const [boost, setBoost] = useState(1);
 

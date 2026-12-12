@@ -1,5 +1,6 @@
 import '@samisdat/ui-components/style/globalStyle';
 import '@samisdat/wtal-panorama/colors.css';
+import '@samisdat/wtal-panorama/style.css';
 import './preview.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/inter-tight';
