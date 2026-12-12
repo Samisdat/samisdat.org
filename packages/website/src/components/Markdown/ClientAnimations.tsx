@@ -155,8 +155,7 @@ export const DemoParallaxHillsHybrid = demos.DemoParallaxHillsHybrid;
 export const DemoParallaxHillsScroll = demos.DemoParallaxHillsScroll;
 export const DemoParallaxScroll = demos.DemoParallaxScroll;
 
-// Color space demos: three.js is client-only, so the 3D comparison never renders on the server
-export const GamutComparison = dynamic(() => import('@samisdat/ui-components/ColorSpace/GamutComparison'), {
-    ssr: false,
-});
+// Color space demos: the comparison renders its box and stills on the server, three.js loads lazily
+// inside it once the demo is near the viewport (ADR 0030)
+export const GamutComparison = dynamic(() => import('@samisdat/ui-components/ColorSpace/GamutComparison'));
 export const HueSlice = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueSlice'));

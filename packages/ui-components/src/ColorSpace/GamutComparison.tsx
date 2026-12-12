@@ -1,215 +1,143 @@
 'use client';
 
 import { styled } from '@linaria/react';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 
-import { isChromatic, parseHex } from './color/oklab';
+import { DemoAnimation } from '../DemoAnimation';
+import { SPEED_MULTIPLIER_PROPS } from '../PlaybackControl/useSpeedDuration';
 import { Rotation } from './rotation';
-import { Stage } from './Stage';
+import { GLASS, StagePlaceholder } from './Stage';
+import { useNearViewport } from './useNearViewport';
 
 // three is loaded only once the demo comes near the viewport
 const GamutViewer = lazy(() => import('./GamutViewer'));
 
-const Root = styled.div`
+const Root = styled.figure`
+    margin: 0;
+
+    /* raised stage like the parallax demos; it follows the theme, so do the line colors */
     .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.125rem;
+        padding: 1rem;
+        border: 1px solid var(--color-border-default);
+        border-radius: 0.5rem;
+        background-color: var(--color-surface-raised);
+    }
+
+    .captions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1.125rem;
     }
 
     @media (width <= 600px) {
-        .pair {
+        .pair,
+        .captions {
             grid-template-columns: 1fr;
         }
     }
 
-    figure {
-        margin: 0;
-    }
-
-    figcaption,
-    .hint {
+    figcaption {
         margin-block-start: 0.625rem;
         font-size: 0.9375rem;
         color: var(--color-text-secondary);
     }
 
-    .hint {
-        color: var(--color-text-subtle);
+    figcaption p {
+        margin: 0;
     }
 
-    .controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.625rem;
-        margin-block-start: 1.125rem;
-    }
-
-    button {
-        font: inherit;
-        font-size: 0.9375rem;
-        min-block-size: 44px;
-        min-inline-size: 44px;
-        padding: 0 1rem;
-        border-radius: 10px;
-        border: 1px solid var(--color-border-muted);
-        background: var(--color-surface-emphasis);
-        color: var(--color-text-default);
-        cursor: pointer;
-    }
-
-    button[aria-pressed='true'] {
-        border-color: var(--color-ink-turquoise);
-        color: var(--color-ink-turquoise);
-        background: var(--color-surface-raised);
-    }
-
-    button:disabled {
-        cursor: not-allowed;
-        opacity: 0.6;
-    }
-
-    button:focus-visible {
-        outline: 2px solid var(--color-border-focus);
-        outline-offset: 2px;
+    figcaption > p {
+        margin-block-start: 0.625rem;
     }
 `;
 
-export type GamutComparisonProps = {
-    /** hex color whose hue plane cuts both bodies */
-    cutColor?: string;
-    /** name of the cut color in the button and captions; defaults to the hex value */
-    cutLabel?: string;
-    /** start with the bodies cut open */
-    defaultCut?: boolean;
-};
-
-const Toggle = ({
-    pressed,
-    onClick,
-    children,
-    disabled,
-}: {
-    pressed: boolean;
-    onClick: () => void;
-    children: string;
-    disabled?: boolean;
-}) => (
-    <button
-        type="button"
-        aria-pressed={pressed}
-        onClick={onClick}
-        disabled={disabled}
-    >
-        {children}
-    </button>
+/** Text alternative below the canvas, in the same column order as the viewers. */
+const Captions = () => (
+    <figcaption>
+        <div className="captions">
+            <p>
+                Alle Farben, die ein sRGB-Bildschirm zeigen kann, als RGB-Würfel: R, G und B sind gleich lange Achsen.
+                Der Würfel steht auf der Schwarz-Spitze, die Grauachse von Schwarz zu Weiß zeigt nach oben. Abstände im
+                Würfel sagen wenig darüber, wie verschieden Farben aussehen.
+            </p>
+            <p>
+                Dieselben Farben an ihrem Ort im OKLCH-Raum. L zeigt nach oben, Chroma ist der Abstand von der
+                Grauachse, der Farbton der Winkel. Gelb ragt hoch hinaus, Blau liegt tief und reicht am weitesten nach
+                außen.
+            </p>
+        </div>
+        <p>
+            Beide Körper sind durchsichtig, die Grauachse in ihrer Mitte bleibt sichtbar. Seitlich ziehen dreht,
+            senkrecht ziehen kippt, im fokussierten Modell tun das die Pfeiltasten.
+        </p>
+    </figcaption>
 );
 
-const useNearViewport = () => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [near, setNear] = useState(false);
-    useEffect(() => {
-        if (!ref.current) return;
-        const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '200px' });
-        io.observe(ref.current);
-        return () => io.disconnect();
-    }, []);
-    return [ref, near] as const;
-};
-
-/** OKLCH body and RGB cube side by side, with shared controls. */
-export const GamutComparison = ({ cutColor = '#ff4885', cutLabel, defaultCut = false }: GamutComparisonProps) => {
-    const name = cutLabel ?? cutColor;
-    const rgb = parseHex(cutColor);
-    const cuttable = rgb !== null && isChromatic(rgb);
-    const [rotations] = useState(() => [new Rotation(), new Rotation()]);
-    // no auto rotation for reduced motion; the component is client-only (ssr: false)
-    const [spin, setSpin] = useState(
-        () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
-    const [sync, setSync] = useState(true);
-    const [tip, setTip] = useState(false);
-    const [cut, setCut] = useState(defaultCut);
+/**
+ * RGB cube (on its black tip) and OKLCH body side by side on the demo canvas. Play turns them,
+ * autoplay in the viewport and reduced motion come from DemoAnimation.
+ */
+export const GamutComparison = () => {
+    // one orientation for both: they always turn together
+    const [rotation] = useState(() => new Rotation());
+    const [spin, setSpin] = useState(false);
+    const [speed, setSpeed] = useState(1);
     const [ref, near] = useNearViewport();
 
-    const toggleSync = () => {
-        const [a, b] = rotations;
-        // the second viewer continues from where the pair stood
-        if (sync) b.set(a.ry, a.rx);
-        setSync(!sync);
+    const onSpeedChange = (value: number) => {
+        rotation.setSpeed(value);
+        setSpeed(value);
+    };
+    const onReset = () => {
+        rotation.reset();
+        setSpeed(1);
+        setSpin(false);
     };
 
-    const shared = { cut: cut && cuttable, cutColor, autoRotate: spin, tipCube: tip };
-    const viewer = (model: 'oklch' | 'rgb', i: number, label: string, tag: string) =>
-        near ? (
-            <Suspense fallback={<Stage />}>
-                <GamutViewer
-                    {...shared}
-                    model={model}
-                    rotation={rotations[sync ? 0 : i]}
-                    label={label}
-                    tag={tag}
-                />
-            </Suspense>
-        ) : (
-            <Stage />
-        );
+    const shared = { cut: false, cutColor: '#808080', autoRotate: spin, tipCube: true, opacity: GLASS };
+    // the server renders the box with a still (ADR 0030); three.js comes in on top once near
+    const viewer = (model: 'oklch' | 'rgb', label: string, tag: string) => (
+        <StagePlaceholder
+            model={model}
+            tag={tag}
+            alt={label}
+        >
+            {near && (
+                <Suspense fallback={null}>
+                    <GamutViewer
+                        {...shared}
+                        model={model}
+                        rotation={rotation}
+                        label={label}
+                    />
+                </Suspense>
+            )}
+        </StagePlaceholder>
+    );
 
     return (
         <Root ref={ref}>
-            <div className="pair">
-                <figure>
-                    {viewer('oklch', 0, 'Der sRGB-Farbumfang als farbiger Körper im OKLCH-Raum', 'oklch · sRGB-Gamut')}
-                    <figcaption>
-                        Alle Farben, die ein sRGB-Bildschirm zeigen kann, an ihrem Ort im OKLCH-Raum. L zeigt nach oben,
-                        Chroma ist der Abstand von der Grauachse, der Farbton der Winkel. Der Ring markiert C = 0.32.
-                        Gelb ragt hoch hinaus, Blau liegt tief und reicht am weitesten nach außen.
-                    </figcaption>
-                </figure>
-                <figure>
-                    {viewer('rgb', 1, 'Dieselben Farben als RGB-Würfel', 'rgb · Würfel')}
-                    <figcaption>
-                        Dieselben Farben im RGB-Würfel: R, G und B als gleich lange Achsen, die Grauachse ist die
-                        Diagonale von Schwarz zu Weiß. Abstände im Würfel sagen wenig darüber, wie verschieden Farben
-                        aussehen.
-                    </figcaption>
-                </figure>
-            </div>
-            <div className="controls">
-                <Toggle
-                    pressed={spin}
-                    onClick={() => setSpin(!spin)}
-                >
-                    Rotation
-                </Toggle>
-                <Toggle
-                    pressed={sync}
-                    onClick={toggleSync}
-                >
-                    Gemeinsam drehen
-                </Toggle>
-                <Toggle
-                    pressed={tip}
-                    onClick={() => setTip(!tip)}
-                >
-                    Würfel auf die Schwarz-Spitze stellen
-                </Toggle>
-                <Toggle
-                    pressed={cut && cuttable}
-                    onClick={() => setCut(!cut)}
-                    disabled={!cuttable}
-                >
-                    {`Bei ${name} aufschneiden`}
-                </Toggle>
-            </div>
-            <p
-                className="hint"
-                aria-live="polite"
+            <DemoAnimation
+                canvas={false}
+                playbackControl={{
+                    isPlaying: spin,
+                    ...SPEED_MULTIPLIER_PROPS,
+                    speed,
+                    onSpeedChange,
+                    onPlay: () => setSpin(true),
+                    onPause: () => setSpin(false),
+                    onReset,
+                }}
             >
-                {cuttable
-                    ? `Aufschneiden teilt beide Körper entlang der Ebene durch die Grauachse und ${name}. Die eine Hälfte fliegt nach oben weg, die Schnittfläche zeigt auf der einen Seite den Farbton von ${name}, auf der anderen den Gegenton. Seitlich ziehen dreht, senkrecht ziehen kippt, im fokussierten Modell tun das die Pfeiltasten.`
-                    : `${name} ist unbunt und hat keinen Farbton, darum gibt es keine Schnittebene.`}
-            </p>
+                <div className="pair">
+                    {viewer('rgb', 'Die sRGB-Farben als RGB-Würfel auf der Schwarz-Spitze', 'rgb · Würfel')}
+                    {viewer('oklch', 'Dieselben Farben als Körper im OKLCH-Raum', 'oklch · sRGB-Gamut')}
+                </div>
+            </DemoAnimation>
+            <Captions />
         </Root>
     );
 };
