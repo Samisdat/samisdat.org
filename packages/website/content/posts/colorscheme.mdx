@@ -215,3 +215,53 @@ Derselbe React-Component mit dem Cache-Witz, gleiche Zeilen, gleiche Rollen, nur
 </HistoryCode>
 
 </ColorHistory>
+
+## Glossar
+
+### Farbräume
+
+- **Farbraum:** ein Koordinatensystem für Farben. Jede Farbe ist ein Punkt mit drei Zahlen. Welche drei, entscheidet, was sich einfach einstellen und mischen lässt.
+- **RGB:** drei Kanäle Rot, Grün und Blau, so wie der Bildschirm Licht erzeugt. Beschreibt Signale, nicht was das Auge sieht.
+- **sRGB:** der Standard-RGB-Raum des Webs, mit festgelegten Grundfarben und Weißpunkt. Die Werte sind gamma-codiert.
+- **Gamma-codiert:** Die Kanalwerte sind nicht proportional zur Lichtmenge, sondern gekrümmt, damit dunkle Töne feiner aufgelöst sind. Wer in sRGB mischt, mischt diese gekrümmten Werte.
+- **HSL:** RGB umgerechnet in Farbton, Sättigung und Helligkeit. Bequem zu bedienen, aber die Helligkeit ist keine wahrgenommene: Gelb und Blau mit 50 % sehen sehr verschieden hell aus.
+- **OKLab:** ein wahrnehmungsnaher Raum von Björn Ottosson (2020). L ist die Helligkeit, a geht von Grün nach Rot, b von Blau nach Gelb. Gleiche Abstände sehen ungefähr gleich groß aus.
+- **OKLCH:** derselbe Raum wie OKLab, in Polarkoordinaten: Helligkeit L, Chroma C und Farbton h statt a und b.
+- **Gamut:** die Menge der Farben, die ein Gerät oder ein Raum darstellen kann. Im RGB-Würfel ist der sRGB-Gamut der ganze Würfel, in OKLCH ein unregelmäßiger Körper.
+- **Grauachse:** alle Farben ohne Buntheit, von Schwarz bis Weiß. In OKLab und OKLCH ist das die Achse mit C = 0.
+- **Komplementärfarben:** Farbtöne, die sich auf dem Farbkreis gegenüberliegen, etwa Jade und Rose. Eine gerade Mischung zwischen ihnen führt durch die Grauachse.
+- **Relative Color Syntax:** CSS, das eine Farbe aus einer anderen ableitet, etwa `oklch(from var(--x) calc(l + 0.08) c h)`.
+
+### Eigenschaften einer Farbe
+
+- **Helligkeit (L):** wie hell eine Farbe wirkt, in OKLCH von 0 (Schwarz) bis 1 (Weiß).
+- **Chroma (C):** die Buntheit, der Abstand einer Farbe zur Grauachse. 0 ist Grau, reines sRGB-Rot hat etwa 0,26. Wie viel Chroma möglich ist, hängt von Helligkeit und Farbton ab.
+- **Sättigung:** die Buntheit im Verhältnis zum jeweils Möglichen. Ein fast schwarzes Rot kann in HSL 100 % gesättigt sein und trotzdem kaum bunt wirken. Chroma misst die Buntheit absolut.
+- **Farbton (h, Hue):** der Winkel auf dem Farbkreis, 0° bis 360°: Rot, Orange, Gelb, Grün, Cyan, Blau, Violett.
+
+### Messen
+
+- **Kontrastverhältnis (WCAG 2):** Helligkeitsverhältnis von Text und Hintergrund, von 1:1 bis 21:1.
+- **AA und AAA:** die Stufen der WCAG. AA verlangt 4,5:1 für Text und 3:1 für große Schrift und Bedienelemente, AAA verlangt 7:1.
+- **APCA (Lc):** ein neueres Kontrastmodell, das Polarität und Schriftgröße berücksichtigt. Der Betrag von Lc reicht von 0 bis etwa 108. Hier nur zur Information, nicht als Regel.
+- **ΔE OK (Farbabstand):** der Abstand zweier Farben in OKLab. Je größer, desto leichter lassen sie sich auseinanderhalten. Das Schema verlangt zwischen zwei Inks mindestens 0,08.
+- **Farbfehlsichtigkeit:** Ein Zapfentyp im Auge fehlt oder arbeitet anders. Protan betrifft Rot, Deutan Grün, Tritan Blau. Rot-Grün-Schwächen sind am häufigsten.
+- **Simulation nach Machado (2009):** ein Verfahren, das zeigt, wie Farben bei einer Fehlsichtigkeit aussehen. Der Lint misst die Abstände danach erneut.
+- **Namensabstand (c3):** ob Menschen zwei Farben unterschiedlich benennen würden, nach Heer & Stone (2012). 0 heißt gleicher Name, 1 völlig verschiedene Namen.
+- **Variationskoeffizient:** Streuung geteilt durch Mittelwert. Klein heißt: Die Schritte einer Rampe sind ähnlich groß.
+
+### Bausteine des Schemas
+
+- **Token:** ein benannter Wert wie `ink.ruby` oder `surface.default`, den Code statt einer festen Farbe benutzt.
+- **Primitive:** die Rohwerte der Ebene 1, die Stufen der Rampen. Komponenten sollen sie nicht direkt benutzen.
+- **Semantisches Token:** ein Token für eine Rolle, das auf eine Stufe zeigt. Es sagt, wofür eine Farbe da ist, nicht wie sie aussieht.
+- **Rampe (Skala):** ein Farbton in elf Stufen von hell (50) bis dunkel (950).
+- **Stufe:** eine Position in der Rampe. In OKLCH-Rampen hat dieselbe Stufe bei allen Farbtönen dieselbe Helligkeit.
+- **Grundton (Anker):** die Farbe, aus der eine Rampe gebaut wird und die selbst auf einer Stufe sitzt.
+- **Ink:** eine Akzentfarbe für Text, Links und Syntax, benannt nach Materialien (Ruby, Copper, Gold …).
+- **Surface (Fläche):** ein Hintergrund, auf dem Text und Inks stehen, etwa die Seite, die Navigationsleiste oder der Codeblock.
+- **Modus (Theme):** die dunkle oder helle Fassung des Schemas, mit denselben Rollen und anderen Werten.
+- **DTCG:** das Austauschformat für Design-Tokens der W3C Design Tokens Community Group.
+- **Terrazzo:** das Werkzeug, das aus den DTCG-Dateien CSS und die anderen Ausgaben baut.
+- **Lint (Gate):** eine automatische Prüfung bei jedem Build. Ein Gate bricht den Build, wenn eine Regel verletzt ist.
+- **Baseline:** die Liste bekannter, bewusst akzeptierter Verstöße. Sie darf nur schrumpfen.
