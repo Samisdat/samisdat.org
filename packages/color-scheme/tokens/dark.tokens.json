@@ -3,20 +3,10 @@
   "surface": {
     "$type": "color",
     "default": {
-      "$value": "{color.plum.950}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
+      "$value": "{color.plum.950}"
     },
     "raised": {
-      "$value": "{color.plum.800}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
+      "$value": "{color.plum.800}"
     }
   },
   "text": {
@@ -38,12 +28,7 @@
     },
     "on-ink": {
       "$value": "{surface.default}",
-      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032).",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "exempt": "sits on inks, not on surfaces; its ink pairs join the matrix with the ADR 0032 contrast rework"
-        }
-      }
+      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032)."
     }
   },
   "ink": {
@@ -111,45 +96,25 @@
     "$value": {
       "colorSpace": "oklch",
       "components": [0.35, 0.12, 260]
-    },
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
     }
   },
   "highlight": {
     "$type": "color",
-    "$value": "{surface.raised}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
-    }
+    "$value": "{surface.raised}"
   },
   "diff": {
     "$type": "color",
-    "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
+    "$description": "Deckende Diff-Zeilen (Web, nvim DiffAdd/DiffDelete/DiffText); Fläche für alle Inks (ADR 0032).",
     "add": {
       "$value": {
         "colorSpace": "oklch",
         "components": [0.33, 0.05, 140]
-      },
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
       }
     },
     "delete": {
       "$value": {
         "colorSpace": "oklch",
         "components": [0.33, 0.093, 9]
-      },
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
       }
     }
   },

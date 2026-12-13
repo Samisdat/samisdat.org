@@ -3,6 +3,7 @@ import {
     APCA_FLAG,
     apcaLc,
     contrastMatrixAll,
+    surfacesOf,
     syntaxBackgrounds,
     syntaxForegrounds,
     tokensOf,
@@ -103,7 +104,7 @@ const Tier = styled.span`
     opacity: 0.8;
 `;
 
-const required = new Set(contrastMatrixAll().map(p => p.id));
+const required = new Map(contrastMatrixAll().map(p => [p.id, p.min]));
 const MIN = 4.5;
 
 const isForeground = (id: string) => id.startsWith('text.') || id.startsWith('ink.');
@@ -113,10 +114,8 @@ type GridKind = 'surface' | 'syntax';
 const Grid = ({ mode, kind }: { mode: Mode; kind: GridKind }) => {
     const tokens = tokensOf(mode);
     const foregrounds = kind === 'syntax' ? syntaxForegrounds(mode) : tokens.filter(t => isForeground(t.id));
-    const surfaces =
-        kind === 'syntax'
-            ? syntaxBackgrounds(mode).map(id => tokens.find(t => t.id === id)!)
-            : tokens.filter(t => t.id.startsWith('surface.'));
+    const surfaceIds = kind === 'syntax' ? syntaxBackgrounds(mode) : surfacesOf(mode);
+    const surfaces = surfaceIds.map(id => tokens.find(t => t.id === id)!);
     const headingId = `contrast-${kind}-${mode}`;
 
     return (
@@ -136,7 +135,7 @@ const Grid = ({ mode, kind }: { mode: Mode; kind: GridKind }) => {
                                     title={surface.exempt ? `exempt: ${surface.exempt}` : undefined}
                                 >
                                     {surface.id}
-                                    <Tier>{surface.exempt ? 'exempt' : surface.textTier}</Tier>
+                                    {surface.exempt && <Tier>exempt</Tier>}
                                 </th>
                             ))}
                         </tr>
@@ -151,7 +150,7 @@ const Grid = ({ mode, kind }: { mode: Mode; kind: GridKind }) => {
                                     const baseline = id in contrastBaseline;
                                     const exemptReason = bg.exempt ?? fg.exempt;
                                     const value = ratio(valueOf(mode, fg.id), valueOf(mode, bg.id));
-                                    const pass = value >= MIN;
+                                    const pass = value >= (required.get(id) ?? MIN);
                                     const lc = apcaLc(valueOf(mode, fg.id), valueOf(mode, bg.id));
                                     return (
                                         <Cell
@@ -187,7 +186,7 @@ const ContrastGrid = () => (
     <Page>
         <h1>Contrast Grid</h1>
         <Legend aria-label="Legend">
-            <li>Outlined cell: required pair (min. {MIN}:1)</li>
+            <li>Outlined cell: required pair (min. 7, 4.5 or 3:1 by role, ADR 0032)</li>
             <li>Dimmed cell: not required</li>
             <li>Dashed cell: exempt (ausgenommen), reason as tooltip</li>
             <li>Baseline: known, justified violation (currently none)</li>

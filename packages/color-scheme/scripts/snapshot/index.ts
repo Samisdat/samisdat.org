@@ -78,7 +78,7 @@ function buildMode(mode: Mode): ModeSnapshot {
     const tokens: SnapshotToken[] = Object.keys(values).map(tokenId => {
         colors[tokenId] = hex(values[tokenId]);
         const t = flat.get(tokenId) as FlatToken | undefined;
-        return { id: tokenId, hex: colors[tokenId], raw: t?.value, exempt: t?.exempt, textTier: t?.textTier };
+        return { id: tokenId, hex: colors[tokenId], raw: t?.value, exempt: t?.exempt };
     });
 
     const contrast: ModeSnapshot['contrast'] = {};

@@ -26,9 +26,12 @@ export default defineConfig({
                 'error',
                 {
                     level: 'AA',
-                    pairs: enforcedPairs(mode).map(({ foreground, background }) => ({
+                    // Terrazzo knows AA 4.5 and, for large text, 3; the 3:1 pairs (text.muted, borders) use the latter.
+                    // The 7:1 text targets are enforced exactly by scripts/lint-contrast.ts.
+                    pairs: enforcedPairs(mode).map(({ foreground, background, min }) => ({
                         foreground,
                         background,
+                        largeText: min < 4.5,
                     })),
                 },
             ],

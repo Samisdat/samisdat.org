@@ -1,11 +1,8 @@
 /**
  * Contrast matrix: the required foreground/background pairs, derived from the
- * token files per mode. Nothing is maintained by hand; the pairs follow from
- * roles (see ADR 0019, "Barrierefreiheit").
- *
- * Token metadata lives in `$extensions["org.samisdat.a11y"]`:
- * - `textTier` on surfaces: "full" | "ink" | "neutral-only"
- * - `exempt` (string, the reason) on any token: skipped in every pair
+ * token files per mode. Nothing is maintained by hand; the pairs follow from the
+ * roles of ADR 0032. Token metadata lives in `$extensions["org.samisdat.a11y"]`:
+ * `exempt` (string, the reason) on any token skips it in every pair.
  *
  * Consumers: the contrast lint (scripts/lint-contrast.ts,
  * terrazzo.contrast.config.ts) and the Storybook contrast grid.
@@ -19,13 +16,6 @@ export const modes = ['dark', 'light'] as const;
 export type Mode = (typeof modes)[number];
 
 export const A11Y_EXTENSION = 'org.samisdat.a11y';
-
-/**
- * - `full`: every `text.*` and `ink.*` (and `syntax.*` where it is a backdrop)
- * - `ink`: `text.default`, `text.emphasis`, every `ink.*` and `syntax.*`
- * - `neutral-only`: `text.default`, `text.emphasis`
- */
-export type TextTier = 'full' | 'ink' | 'neutral-only';
 
 export type ContrastPair = {
     /** e.g. `dark:text.muted/surface.default` */
@@ -44,7 +34,6 @@ type TokenNode = {
     $extensions?: Record<
         string,
         {
-            textTier?: TextTier;
             exempt?: string;
         }
     >;
@@ -60,7 +49,6 @@ export type FlatToken = {
     id: string;
     /** Raw `$value`, e.g. `{color.aubergine.900}` */
     value: string;
-    textTier?: TextTier;
     exempt?: string;
 };
 
@@ -74,7 +62,6 @@ const collect = (group: unknown, path: string[] = []): FlatToken[] => {
             {
                 id: path.join('.'),
                 value: String(node.$value),
-                textTier: ext?.textTier,
                 exempt: ext?.exempt,
             },
         ];
@@ -89,82 +76,87 @@ export const tokensOf = (mode: Mode): FlatToken[] => collect(tokenFiles[mode]);
 
 const startsWith = (token: FlatToken, prefix: string) => token.id.startsWith(`${prefix}.`);
 
+/** The five surfaces of ADR 0032; text and every ink sit on all of them. `highlight` is `surface.raised`. */
+export const SURFACES = ['surface.default', 'surface.raised', 'selection', 'diff.add', 'diff.delete'] as const;
+
 export const MIN_TEXT = 4.5;
-
-// `status.*` are aliases of `ink.*`; they are deliberately not part of the
-// matrix, since every status pair would duplicate an ink pair.
-//
-// `syntax.*` (level 3) is checked separately: every foreground on
-// `surface.default` (code sits on the page, ADR 0029) and on every `ink`-tier
-// surface (CursorLine, selection, diff lines).
-//
-// `border.strong` and `border.focus` are checked against `surface.default` with
-// min 3 (WCAG 1.4.11 non-text contrast). Checking against all surfaces is not
-// practical: border.strong cannot achieve 3:1 on the lighter dark surfaces.
-//
-// Tokens with a `textTier` (selection, highlight, surface.*) are picked up
-// automatically as backgrounds. `neutral-only` checks text.default and
-// text.emphasis, `ink` additionally every ink.* and syntax.* (min 4.5:1).
 export const MIN_BORDER = 3;
-const BORDER_STRONG_IDS = ['border.strong', 'border.focus'] as const;
 
-const FOREGROUND_GROUPS = ['text', 'ink'] as const;
-const NEUTRAL_TEXT = ['text.default', 'text.emphasis'];
+/**
+ * Text targets per role (ADR 0032). `text.muted` is only for what WCAG 1.4.3
+ * exempts (disabled controls, decoration), so it gets the non-text 3:1.
+ */
+export const TEXT_MIN: Record<string, number> = {
+    'text.emphasis': 7,
+    'text.default': 7,
+    'text.secondary': MIN_TEXT,
+    'text.subtle': MIN_TEXT,
+    'text.muted': MIN_BORDER,
+};
 
-const allowsForeground = (bg: FlatToken, fg: FlatToken) =>
-    bg.textTier === 'full' || NEUTRAL_TEXT.includes(fg.id) || (bg.textTier === 'ink' && startsWith(fg, 'ink'));
+// `status.*`, `link`, `brand.*`, `demo.*`, `cursor` and `match*` alias inks and
+// are not checked twice. `border.focus` must show on every surface,
+// `border.strong` (control outlines) on the page and on raised (WCAG 1.4.11).
+const BORDER_SURFACES: Record<string, readonly string[]> = {
+    'border.focus': SURFACES,
+    'border.strong': ['surface.default', 'surface.raised'],
+};
 
-export function borderPairs(mode: Mode): ContrastPair[] {
-    const tokens = tokensOf(mode);
-    const borders = tokens.filter(
-        t => BORDER_STRONG_IDS.includes(t.id as (typeof BORDER_STRONG_IDS)[number]) && !t.exempt
-    );
-    return borders.map(b => ({
-        id: `${mode}:${b.id}/surface.default`,
-        mode,
-        foreground: b.id,
-        background: 'surface.default',
-        min: MIN_BORDER,
-    }));
-}
-
-export function contrastMatrix(mode: Mode): ContrastPair[] {
-    const tokens = tokensOf(mode);
-    // surfaces: surface.* group + any token with textTier (selection, highlight)
-    const surfaces = tokens.filter(t => (startsWith(t, 'surface') || t.textTier !== undefined) && !t.exempt);
-    const foregrounds = tokens.filter(t => FOREGROUND_GROUPS.some(g => startsWith(t, g)) && !t.exempt);
-
-    // Foreground first (grid rows), then surface (columns).
-    const surfacePairs = foregrounds.flatMap(fg =>
-        surfaces.filter(bg => allowsForeground(bg, fg)).map(bg => pair(mode, fg.id, bg.id))
-    );
-
-    return [...surfacePairs, ...syntaxPairs(mode), ...borderPairs(mode)];
-}
-
-const pair = (mode: Mode, foreground: string, background: string): ContrastPair => ({
+const pair = (mode: Mode, foreground: string, background: string, min = MIN_TEXT): ContrastPair => ({
     id: `${mode}:${foreground}/${background}`,
     mode,
     foreground,
     background,
-    min: MIN_TEXT,
+    min,
 });
 
-const SYNTAX_BASE_BACKGROUNDS = ['surface.default'];
+const usable = (mode: Mode) => {
+    const ids = new Set(
+        tokensOf(mode)
+            .filter(t => !t.exempt)
+            .map(t => t.id)
+    );
+    return (id: string) => ids.has(id);
+};
 
-/** Syntax backdrops of a mode: the page and every `ink`-tier surface. */
-export const syntaxBackgrounds = (mode: Mode): string[] => [
-    ...SYNTAX_BASE_BACKGROUNDS,
-    ...tokensOf(mode)
-        .filter(t => t.textTier === 'ink' && !t.exempt)
-        .map(t => t.id),
-];
+/** The surfaces of a mode that are present and not exempt. */
+export const surfacesOf = (mode: Mode): string[] => SURFACES.filter(usable(mode));
+
+export function borderPairs(mode: Mode): ContrastPair[] {
+    const has = usable(mode);
+    return Object.entries(BORDER_SURFACES)
+        .filter(([border]) => has(border))
+        .flatMap(([border, surfaces]) => surfaces.filter(has).map(bg => pair(mode, border, bg, MIN_BORDER)));
+}
+
+/** `text.on-ink` on every ink: badges, inverted search, the cursor cell (WCAG contrast is symmetric). */
+export function onInkPairs(mode: Mode): ContrastPair[] {
+    if (!usable(mode)('text.on-ink')) return [];
+    const inks = tokensOf(mode).filter(t => startsWith(t, 'ink') && !t.exempt);
+    return inks.map(ink => pair(mode, 'text.on-ink', ink.id));
+}
+
+export function contrastMatrix(mode: Mode): ContrastPair[] {
+    const has = usable(mode);
+    const surfaces = surfacesOf(mode);
+    const texts = Object.entries(TEXT_MIN).filter(([id]) => has(id));
+    const inks = tokensOf(mode).filter(t => startsWith(t, 'ink') && !t.exempt);
+
+    // Foreground first (grid rows), then surface (columns).
+    const textPairs = texts.flatMap(([fg, min]) => surfaces.map(bg => pair(mode, fg, bg, min)));
+    const inkPairs = inks.flatMap(fg => surfaces.map(bg => pair(mode, fg.id, bg)));
+
+    return [...textPairs, ...inkPairs, ...syntaxPairs(mode), ...onInkPairs(mode), ...borderPairs(mode)];
+}
+
+/** Syntax backdrops of a mode: the five surfaces (code sits on the page, ADR 0029). */
+export const syntaxBackgrounds = (mode: Mode): string[] => surfacesOf(mode);
 
 /** `syntax.*` foregrounds of a mode. */
 export const syntaxForegrounds = (mode: Mode): FlatToken[] =>
     tokensOf(mode).filter(t => startsWith(t, 'syntax') && !t.exempt);
 
-/** Every syntax foreground on the code background and on the page. */
+/** Every syntax foreground on every surface. */
 export const syntaxPairs = (mode: Mode): ContrastPair[] =>
     syntaxForegrounds(mode).flatMap(fg => syntaxBackgrounds(mode).map(bg => pair(mode, fg.id, bg)));
 

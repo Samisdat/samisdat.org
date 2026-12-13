@@ -3,20 +3,10 @@
   "surface": {
     "$type": "color",
     "default": {
-      "$value": "{color.linen.200}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
+      "$value": "{color.linen.200}"
     },
     "raised": {
-      "$value": "{color.linen.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.linen.100}"
     }
   },
   "text": {
@@ -38,12 +28,7 @@
     },
     "on-ink": {
       "$value": "{surface.default}",
-      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032).",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "exempt": "sits on inks, not on surfaces; its ink pairs join the matrix with the ADR 0032 contrast rework"
-        }
-      }
+      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032)."
     }
   },
   "ink": {
@@ -108,40 +93,20 @@
   },
   "selection": {
     "$type": "color",
-    "$value": "{color.purple.400}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "neutral-only"
-      }
-    }
+    "$value": "{color.purple.400}"
   },
   "highlight": {
     "$type": "color",
-    "$value": "{color.periwinkle.100}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
-    }
+    "$value": "{color.periwinkle.100}"
   },
   "diff": {
     "$type": "color",
-    "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
+    "$description": "Deckende Diff-Zeilen (Web, nvim DiffAdd/DiffDelete/DiffText); Fläche für alle Inks (ADR 0032).",
     "add": {
-      "$value": "{color.green.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.green.100}"
     },
     "delete": {
-      "$value": "{color.red.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.red.100}"
     }
   },
   "syntax": {
