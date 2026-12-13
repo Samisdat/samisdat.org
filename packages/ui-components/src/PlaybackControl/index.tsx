@@ -20,19 +20,8 @@ const Styling = styled.div`
     padding: 0.5rem 0.75rem;
     font-family: var(--font-code);
     font-weight: bold;
-    background-color: var(--color-ink-gold);
-
-    [data-theme='light'] & {
-        background-color: var(--color-ink-rose);
-    }
-
-    @media (prefers-color-scheme: light) {
-        :root:not([data-theme]) & {
-            background-color: var(--color-ink-rose);
-        }
-    }
-
-    color: var(--color-surface-default);
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-on-ink);
 
     /* Wraps the speed group below the buttons once it no longer fits */
     display: flex;

@@ -1,7 +1,7 @@
 import { styled } from '@linaria/react';
 
 const Segment = styled.line`
-    stroke: var(--ghost-color, var(--color-ink-sapphire));
+    stroke: var(--ghost-color, var(--color-link));
     stroke-width: 2.4;
     stroke-linecap: round;
     pointer-events: none;

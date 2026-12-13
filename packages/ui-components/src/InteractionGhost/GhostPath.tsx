@@ -2,7 +2,7 @@ import { styled } from '@linaria/react';
 
 const Group = styled.g`
     fill: none;
-    stroke: var(--ghost-color, var(--color-ink-sapphire));
+    stroke: var(--ghost-color, var(--color-link));
     stroke-width: 0.9;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -14,7 +14,7 @@ const Group = styled.g`
     }
 
     & .start {
-        fill: var(--ghost-color, var(--color-ink-sapphire));
+        fill: var(--ghost-color, var(--color-link));
         stroke: none;
         opacity: 0.6;
     }

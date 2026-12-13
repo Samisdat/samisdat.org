@@ -2,7 +2,7 @@ import { styled } from '@linaria/react';
 
 const Ring = styled.circle`
     fill: none;
-    stroke: var(--ghost-color, var(--color-ink-sapphire));
+    stroke: var(--ghost-color, var(--color-link));
     stroke-width: 0.9;
     pointer-events: none;
 `;
