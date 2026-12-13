@@ -4,7 +4,7 @@
 # `[theme]` name, then run `herdr server reload-config`.
 
 [theme.custom.dark]
-accent = "#25dab1"
+accent = "#01d6d7"
 panel_bg = "#0f051d"
 sidebar_bg = "#0f051d"
 active_row_bg = "#0f3778"
@@ -21,5 +21,5 @@ green = "#4ecc2d"
 yellow = "#ebc603"
 red = "#ff4985"
 blue = "#54beff"
-teal = "#25dab1"
+teal = "#01d6d7"
 peach = "#ff985b"

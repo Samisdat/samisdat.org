@@ -1300,68 +1300,68 @@
       "50": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.975, 0.0148, 172]
+          "components": [0.975, 0.0148, 195]
         }
       },
       "100": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.945, 0.037, 172]
+          "components": [0.945, 0.037, 195]
         }
       },
       "200": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.895, 0.074, 172]
+          "components": [0.895, 0.074, 195]
         }
       },
       "300": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.794, 0.148, 172]
+          "components": [0.794, 0.1354, 195]
         },
         "$description": "Anker: ink.turquoise (ADR 0032), exakt statt auf der L-Kurve."
       },
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.75, 0.1361, 172]
+          "components": [0.75, 0.1279, 195]
         }
       },
       "500": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.67, 0.1298, 172]
+          "components": [0.67, 0.1143, 195]
         }
       },
       "600": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.58, 0.1124, 172]
+          "components": [0.58, 0.0989, 195]
         }
       },
       "700": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.49, 0.0949, 172]
+          "components": [0.49, 0.0836, 195]
         }
       },
       "800": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.4, 0.0775, 172]
+          "components": [0.4, 0.0682, 195]
         }
       },
       "900": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.31, 0.06, 172]
+          "components": [0.31, 0.0528, 195]
         }
       },
       "950": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.23, 0.0445, 172]
+          "components": [0.23, 0.0392, 195]
         }
       }
     },

@@ -85,7 +85,7 @@ export const FAMILIES: Family[] = [
     ink('copper', 0.776, 0.145, 50.3),
     ink('gold', 0.834, 0.171, 95.3),
     ink('jade', 0.746, 0.221, 140.2),
-    ink('turquoise', 0.794, 0.148, 172),
+    ink('turquoise', 0.794, 0.148, 195),
     ink('sapphire', 0.767, 0.135, 238.7),
     ink('rose', 0.807, 0.171, 325.1),
     ink('lapis', 0.838, 0.081, 276.8),

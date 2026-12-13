@@ -20,7 +20,7 @@ Values (dark / light):
 --color-ink-copper: #ff985b / #6e5a3d
 --color-ink-gold: #ebc603 / #8b5f01
 --color-ink-jade: #4ecc2d / #047233
---color-ink-turquoise: #25dab1 / #087473
+--color-ink-turquoise: #01d6d7 / #087473
 --color-ink-steel: #2bbac2 / #475e5f
 --color-ink-sapphire: #54beff / #236792
 --color-ink-amethyst: #a2b1ff / #754db2
