@@ -13,7 +13,7 @@
     "warning": "#ebc603",
     "promptBorder": "#9f827d",
     "planMode": "#01d6d7",
-    "autoAccept": "#a2b1ff",
+    "autoAccept": "#f696fc",
     "diffAdded": "#273c23",
     "diffRemoved": "#5b1c2b",
     "userMessageBackground": "#443a56",
@@ -22,10 +22,10 @@
     "blue_FOR_SUBAGENTS_ONLY": "#54beff",
     "green_FOR_SUBAGENTS_ONLY": "#4ecc2d",
     "yellow_FOR_SUBAGENTS_ONLY": "#ebc603",
-    "purple_FOR_SUBAGENTS_ONLY": "#a2b1ff",
+    "purple_FOR_SUBAGENTS_ONLY": "#bcc6ff",
     "orange_FOR_SUBAGENTS_ONLY": "#ff985b",
     "pink_FOR_SUBAGENTS_ONLY": "#f696fc",
-    "cyan_FOR_SUBAGENTS_ONLY": "#2bbac2",
+    "cyan_FOR_SUBAGENTS_ONLY": "#01d6d7",
     "diffAddedWord": "#34642b",
     "diffRemovedWord": "#892943"
   }

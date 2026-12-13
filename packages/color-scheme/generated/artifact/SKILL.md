@@ -7,9 +7,9 @@ description: Style Claude artifacts (HTML, React, SVG) with the samisdat color s
 
 Generated – do not edit. Paste the CSS below into the artifact's `<style>` and use only these variables. Dark is the default; set `data-theme="light"` on `<html>` only when the user asks for light (or for print).
 
-- Page background `--color-surface-default`, text `--color-text-default`, code blocks `--color-syntax-background`.
-- Cards and panels use `--color-surface-raised` with `--color-text-default`, `-emphasis` or `-secondary` only. Accent (`ink-*`) text goes only on `--color-surface-default` or `--color-syntax-background`.
-- Accents come only from `--color-ink-*`; status uses `--color-status-*`.
+- Page and code blocks on `--color-surface-default` (code has no box of its own), text `--color-text-default`.
+- Cards and panels use `--color-surface-raised`; every `ink-*` holds 4.5:1 there except `ink-ruby`, which stays on `--color-surface-default`.
+- Links use `--color-link`, charts and demos `--color-demo-1` to `-7`, status `--color-status-*`, focus `--color-border-focus`.
 - `text-*` and `ink-*` are for text, `surface-*` for backgrounds, `border-*` for borders.
 
 ```css

@@ -8,7 +8,7 @@ import type { Plugin } from '@terrazzo/parser';
 // Claude Code override -> semantic token. Shimmer tokens are left out on
 // purpose: they inherit from the base preset.
 const OVERRIDES: Record<string, string> = {
-    claude: 'border.focus',
+    claude: 'brand.primary',
     text: 'text.default',
     inactive: 'text.subtle',
     subtle: 'border.default',
@@ -19,7 +19,7 @@ const OVERRIDES: Record<string, string> = {
     warning: 'status.warning',
     promptBorder: 'border.strong',
     planMode: 'ink.turquoise',
-    autoAccept: 'ink.amethyst',
+    autoAccept: 'ink.rose',
     diffAdded: 'diff.add',
     diffRemoved: 'diff.delete',
     userMessageBackground: 'surface.raised',
@@ -28,10 +28,10 @@ const OVERRIDES: Record<string, string> = {
     blue_FOR_SUBAGENTS_ONLY: 'ink.sapphire',
     green_FOR_SUBAGENTS_ONLY: 'ink.jade',
     yellow_FOR_SUBAGENTS_ONLY: 'ink.gold',
-    purple_FOR_SUBAGENTS_ONLY: 'ink.amethyst',
+    purple_FOR_SUBAGENTS_ONLY: 'ink.lapis',
     orange_FOR_SUBAGENTS_ONLY: 'ink.copper',
     pink_FOR_SUBAGENTS_ONLY: 'ink.rose',
-    cyan_FOR_SUBAGENTS_ONLY: 'ink.steel',
+    cyan_FOR_SUBAGENTS_ONLY: 'ink.turquoise',
 };
 
 // Word-level diff highlight: the line background moved toward its ink.
