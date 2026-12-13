@@ -47,12 +47,12 @@ const Bar = styled.div`
 `;
 
 const Teal = styled.span`
-    color: var(--color-ink-turquoise);
-    text-decoration-color: var(--color-ink-turquoise);
+    color: var(--color-brand-primary);
+    text-decoration-color: var(--color-brand-primary);
 `;
 const Red = styled.span`
-    color: var(--color-ink-ruby);
-    text-decoration-color: var(--color-ink-ruby);
+    color: var(--color-brand-secondary);
+    text-decoration-color: var(--color-brand-secondary);
 `;
 
 const StyledLink = styled(Link)`
@@ -92,7 +92,7 @@ const IconNav = styled.nav`
 
     & a:hover,
     & a:focus-visible {
-        color: var(--color-ink-copper);
+        color: var(--color-text-emphasis);
     }
 
     & svg {

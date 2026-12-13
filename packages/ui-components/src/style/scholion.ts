@@ -50,7 +50,7 @@ export const scholionStyles = `
     font-size: 1em;
     border-radius: 2px;
     padding: 0.05em 0.2em;
-    color: var(--color-ink-turquoise);
+    color: var(--color-link);
     box-shadow: inset 0 -1.5px 0 color-mix(in srgb, currentColor 55%, transparent);
     text-decoration: none;
     transition: background-color 0.12s ease;
@@ -157,7 +157,7 @@ export const scholionStyles = `
 
   /* Code peek: same palette as the code block, follows the theme */
   .scholion-peek--code {
-    background: var(--color-syntax-background);
+    background: var(--color-surface-raised);
     color: var(--color-syntax-foreground);
   }
 
@@ -165,7 +165,7 @@ export const scholionStyles = `
   .scholion-peek--text {
     background: var(--color-surface-raised);
     color: var(--color-text-default);
-    border-color: var(--color-ink-turquoise);
+    border-color: var(--color-link);
   }
 
   .scholion-peek__meta {

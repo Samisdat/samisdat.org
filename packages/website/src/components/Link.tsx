@@ -2,7 +2,7 @@ import { styled } from '@linaria/react';
 import { AnchorHTMLAttributes, FC } from 'react';
 
 const LinkStyling = styled.a`
-    color: var(--color-ink-turquoise);
+    color: var(--color-link);
     font-weight: 550;
     text-decoration: underline;
     text-underline-offset: 3px;
