@@ -3,7 +3,7 @@
 import { usePrefersReducedMotion } from '@samisdat/tools';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 
-import { useTal } from '@/lib/TalContext';
+import { useClock } from '@/lib/TalContext';
 import { factorAt, formatEquivalence, SPEED_STEPS, stepOf } from '@/lib/timeFactor';
 
 import { Clock } from './Clock';
@@ -40,7 +40,7 @@ const PlayIcon = () => (
 );
 
 const PlaybackRow = () => {
-    const { timeFactor, paused, setPaused, reset, atRealTime } = useTal();
+    const { timeFactor, paused, setPaused, reset, atRealTime } = useClock();
     const canReset = 0 !== stepOf(timeFactor) || paused || !atRealTime;
 
     return (
@@ -74,7 +74,7 @@ const PlaybackRow = () => {
 };
 
 const SpeedRow = () => {
-    const { timeFactor, setTimeFactor } = useTal();
+    const { timeFactor, setTimeFactor } = useClock();
     const step = stepOf(timeFactor);
 
     return (
@@ -130,7 +130,7 @@ interface TimeControlProps {
 
 /** The clock in the top left corner; a click opens the overlay with pause, reset and the speed slider. */
 export const TimeControl = ({ footer }: TimeControlProps) => {
-    const { timeFactor, paused } = useTal();
+    const { timeFactor, paused } = useClock();
     const reduceMotion = usePrefersReducedMotion();
     const [open, setOpen] = useState(false);
     const clockButton = useRef<HTMLButtonElement>(null);

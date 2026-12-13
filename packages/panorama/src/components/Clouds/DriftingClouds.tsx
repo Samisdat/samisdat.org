@@ -1,5 +1,6 @@
 import { CSSProperties, memo, useEffect, useMemo, useRef } from 'react';
 
+import { usePlaying } from '@/lib/PlayingContext';
 import { testParam } from '@/lib/testParams';
 
 import { spawner } from './bumpLayer';
@@ -124,6 +125,11 @@ const useDrift = (
     elements: React.RefObject<Elements>,
     sunX: React.RefObject<number>
 ) => {
+    const playing = usePlaying();
+    const playingRef = useRef(playing);
+    // What the running drift of the current layer offers: start and stop its frame loop, keeping its state.
+    const loop = useRef<{ run: () => void; halt: () => void } | null>(null);
+
     useEffect(() => {
         if (!layer.drift || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return undefined;
@@ -136,7 +142,7 @@ const useDrift = (
         const written = new Map<number, number>();
         let last = performance.now();
         let t = 0;
-        let frame = 0;
+        let frame: number | null = null;
 
         const tick = (now: number) => {
             const seconds = Math.min(MAX_STEP, (now - last) / 1000);
@@ -154,10 +160,41 @@ const useDrift = (
             frame = requestAnimationFrame(tick);
         };
 
-        frame = requestAnimationFrame(tick);
+        // A scene that is not playing keeps the clouds where they are, and starts no frame at all.
+        const run = () => {
+            if (frame === null) {
+                last = performance.now();
+                frame = requestAnimationFrame(tick);
+            }
+        };
+        const halt = () => {
+            if (frame !== null) {
+                cancelAnimationFrame(frame);
+                frame = null;
+            }
+        };
 
-        return () => cancelAnimationFrame(frame);
+        loop.current = { run, halt };
+
+        if (playingRef.current) {
+            run();
+        }
+
+        return () => {
+            halt();
+            loop.current = null;
+        };
     }, [layer, clouds, elements, sunX]);
+
+    useEffect(() => {
+        playingRef.current = playing;
+        // `halt` and `run` do nothing twice, so the first run after mount is harmless.
+        if (playing) {
+            loop.current?.run();
+        } else {
+            loop.current?.halt();
+        }
+    }, [playing]);
 };
 
 /**

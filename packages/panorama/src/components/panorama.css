@@ -48,6 +48,8 @@
 }
 
 .panorama {
+    /* Parallax strength: one pixel per step in the header, set per scene when it scales with its width. */
+    --parallax-unit: 1px;
     position: relative;
     width: 100%;
     aspect-ratio: 1280/500;
@@ -70,18 +72,30 @@
     stroke-miterlimit: 2;
 }
 
+/* A scene that fills its parent: the crop sets the aspect ratio (inline), the svg fills the box. */
+.panorama[data-fit='view'] {
+    container-type: inline-size;
+}
+
+.panorama[data-fit='view'] > svg {
+    position: static;
+    width: 100%;
+    height: 100%;
+    transform: none;
+}
+
 .panorama svg g.parallax-scroll {
     transition: transform 10ms ease;
-    transform: translateX(calc(4px * var(--parallax-x) * var(--depth)))
-        translateY(calc(4px * var(--parallax-y) * var(--depth) + calc(15px * var(--scroll, 0) * var(--scrollspeed, 0))));
+    transform: translateX(calc(4 * var(--parallax-unit) * var(--parallax-x) * var(--depth)))
+        translateY(calc(4 * var(--parallax-unit) * var(--parallax-y) * var(--depth) + calc(15 * var(--parallax-unit) * var(--scroll, 0) * var(--scrollspeed, 0))));
 }
 
 .panorama svg g.parallax-scroll.cap {
-    transform: translateX(calc(4px * var(--parallax-x) * var(--depth)))
+    transform: translateX(calc(4 * var(--parallax-unit) * var(--parallax-x) * var(--depth)))
         translateY(
             min(
-                calc(4px * var(--parallax-y) * var(--depth) + calc(15px * var(--scroll, 0) * var(--scrollspeed, 0))),
-                16px
+                calc(4 * var(--parallax-unit) * var(--parallax-y) * var(--depth) + calc(15 * var(--parallax-unit) * var(--scroll, 0) * var(--scrollspeed, 0))),
+                calc(16 * var(--parallax-unit))
             )
         );
 }
@@ -299,6 +313,32 @@
 
 .sun {
     fill: color-mix(in oklab, var(--panorama-neon-yellow), black calc(var(--dark, 0) * 100%));
+}
+
+/*
+ * Sun and moon move along --arc, the path of the day, by the share --sun-progress or --moon-progress of its length,
+ * and glide to the next share in --glide, so even a big jump follows the path.
+ */
+.sun,
+.moon-hole,
+.moon-body {
+    offset-path: var(--arc);
+    offset-rotate: 0deg;
+    transition: offset-distance var(--glide, 1s) linear;
+}
+
+.sun {
+    offset-distance: calc(var(--sun-progress) * 100%);
+}
+
+.moon-hole,
+.moon-body {
+    offset-distance: calc(var(--moon-progress) * 100%);
+}
+
+/* The moon is drawn in a 50 by 50 box, so its centre is 25 in. */
+.moon-body {
+    translate: -25px -25px;
 }
 
 .hardt {
@@ -536,6 +576,12 @@
     96% {
         opacity: 0.6;
     }
+}
+
+/* A scene that is not playing stands still: every CSS animation inside it keeps its place. */
+.panorama.paused,
+.panorama.paused * {
+    animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -846,6 +892,9 @@
     }
 }
 @media (prefers-reduced-motion: reduce) {
+    .panorama .sun,
+    .panorama .moon-hole,
+    .panorama .moon-body,
     .panorama .timeControlPanel,
     .panorama .timeControlDisc,
     .panorama .timeControlClock,
