@@ -55,7 +55,7 @@ export default function pluginShiki(): Plugin {
 
             const build = (colorOf: (id: string) => string, fontStyleOf: (id: string) => string | undefined): Theme => {
                 const fg = colorOf('syntax.foreground');
-                const bg = colorOf('syntax.background');
+                const bg = colorOf('surface.default');
                 return {
                     name: THEME_NAME,
                     fg,

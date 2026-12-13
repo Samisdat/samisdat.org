@@ -1,10 +1,10 @@
 {
   "name": "samisdat",
   "fg": "#1e142e",
-  "bg": "#f9f2ee",
+  "bg": "#f4e4dc",
   "colors": {
     "editor.foreground": "#1e142e",
-    "editor.background": "#f9f2ee"
+    "editor.background": "#f4e4dc"
   },
   "tokenColors": [
     {
