@@ -3,45 +3,10 @@
   "surface": {
     "$type": "color",
     "default": {
-      "$value": "{color.aubergine.900}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
-    },
-    "emphasis": {
-      "$value": "{color.aubergine.950}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.plum.950}"
     },
     "raised": {
-      "$value": "{color.aubergine.800}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    },
-    "subtle": {
-      "$value": "{color.aubergine.700}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "muted": {
-      "$value": "{color.aubergine.600}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only",
-          "exempt": "no text on this surface; border.* tokens now own all border and scroll-progress uses"
-        }
-      }
+      "$value": "{color.plum.800}"
     }
   },
   "text": {
@@ -56,43 +21,41 @@
       "$value": "{color.ivory.300}"
     },
     "subtle": {
-      "$value": "{color.ivory.500}"
+      "$value": "{color.ivory.400}"
     },
     "muted": {
-      "$value": "{color.ivory.600}"
+      "$value": "{color.ivory.500}"
+    },
+    "on-ink": {
+      "$value": "{surface.default}",
+      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032)."
     }
   },
   "ink": {
     "$type": "color",
     "ruby": {
-      "$value": "{color.red.400}"
+      "$value": "{color.ruby.500}"
     },
     "copper": {
-      "$value": "{color.orange.400}"
+      "$value": "{color.copper.400}"
     },
     "gold": {
-      "$value": "{color.yellow.300}"
+      "$value": "{color.gold.300}"
     },
     "jade": {
-      "$value": "{color.green.400}"
+      "$value": "{color.jade.400}"
     },
     "turquoise": {
-      "$value": "{color.teal.400}"
-    },
-    "steel": {
-      "$value": "{color.cyan.400}"
+      "$value": "{color.turquoise.300}"
     },
     "sapphire": {
-      "$value": "{color.blue.400}"
-    },
-    "amethyst": {
-      "$value": "{color.purple.400}"
+      "$value": "{color.sapphire.400}"
     },
     "rose": {
-      "$value": "{color.pink.300}"
+      "$value": "{color.rose.300}"
     },
     "lapis": {
-      "$value": "{color.periwinkle.300}"
+      "$value": "{color.lapis.300}"
     }
   },
   "status": {
@@ -101,25 +64,28 @@
       "$value": "{ink.ruby}"
     },
     "warning": {
-      "$value": "{ink.copper}"
+      "$value": "{ink.gold}"
     },
     "success": {
       "$value": "{ink.jade}"
     },
     "info": {
       "$value": "{ink.sapphire}"
+    },
+    "hint": {
+      "$value": "{ink.lapis}"
     }
   },
   "border": {
     "$type": "color",
     "muted": {
-      "$value": "{surface.muted}"
+      "$value": "{color.plum.700}"
     },
     "default": {
-      "$value": "{color.aubergine.500}"
+      "$value": "{color.plum.600}"
     },
     "strong": {
-      "$value": "{color.ivory.600}"
+      "$value": "{color.ivory.500}"
     },
     "focus": {
       "$value": "{ink.turquoise}"
@@ -127,67 +93,28 @@
   },
   "selection": {
     "$type": "color",
-    "$value": "{color.aubergine.800}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [0.35, 0.12, 260]
     }
   },
   "highlight": {
     "$type": "color",
-    "$value": "{color.aubergine.800}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
-    }
-  },
-  "nvim": {
-    "$type": "color",
-    "$description": "Eigene nvim-Füllungen (CursorLine, Visual). Getrennt von highlight/selection, weil nvim drei unterscheidbare Stufen braucht: Cursorzeile, Visual und invertierte Wort-Referenzen/Suche (text.default auf syntax.background). Beide Füllungen müssen auch auf surface.default (Sidebars, Floats, Picker) sichtbar bleiben, siehe scripts/lint-fill.ts.",
-    "cursorline": {
-      "$value": "{color.blue.900}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    },
-    "visual": {
-      "$value": "{color.purple.900}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    }
+    "$value": "{surface.raised}"
   },
   "diff": {
     "$type": "color",
-    "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
+    "$description": "Deckende Diff-Zeilen (Web, nvim DiffAdd/DiffDelete/DiffText); Fläche für alle Inks (ADR 0032).",
     "add": {
-      "$value": "{color.green.800}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.05, 140]
       }
     },
     "delete": {
-      "$value": "{color.red.800}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "change": {
-      "$value": "{color.blue.800}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.093, 9]
       }
     }
   },
@@ -195,14 +122,6 @@
     "$type": "color",
     "foreground": {
       "$value": "{text.default}"
-    },
-    "background": {
-      "$value": "{surface.emphasis}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
     },
     "comment": {
       "$value": "{ink.lapis}",
@@ -219,7 +138,7 @@
       "$value": "{ink.jade}"
     },
     "string-special": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "number": {
       "$value": "{ink.jade}"
@@ -231,7 +150,7 @@
       "$value": "{ink.sapphire}"
     },
     "type": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "variable": {
       "$value": "{text.default}"
@@ -240,13 +159,13 @@
       "$value": "{ink.gold}"
     },
     "property": {
-      "$value": "{ink.turquoise}"
+      "$value": "{ink.copper}"
     },
     "tag": {
       "$value": "{ink.rose}"
     },
     "tag-attribute": {
-      "$value": "{ink.amethyst}"
+      "$value": "{ink.copper}"
     },
     "operator": {
       "$value": "{text.secondary}"
@@ -265,7 +184,7 @@
     "$type": "color",
     "$description": "ANSI-Palette (0-7 normal, 8-15 bright), geteilt für zsh/herdr/nvim (ADR 0019). Aliase auf bestehende Ebene-2-Werte, keine neuen Primitiven. black/white folgen dem jeweils dunkelsten/hellsten Neutralton des Modes (surface im Dark Mode, text im Light Mode); bright-Varianten der Bunttöne nutzen, wo verfügbar, einen zweiten Ink-Ton derselben Farbfamilie, sonst denselben Ton wie normal.",
     "ansi0": {
-      "$value": "{surface.emphasis}",
+      "$value": "{surface.raised}",
       "$description": "black"
     },
     "ansi1": {
@@ -285,11 +204,11 @@
       "$description": "blue"
     },
     "ansi5": {
-      "$value": "{ink.amethyst}",
+      "$value": "{ink.rose}",
       "$description": "magenta"
     },
     "ansi6": {
-      "$value": "{ink.steel}",
+      "$value": "{ink.turquoise}",
       "$description": "cyan"
     },
     "ansi7": {
@@ -297,36 +216,123 @@
       "$description": "white"
     },
     "ansi8": {
-      "$value": "{surface.muted}",
+      "$value": "{text.subtle}",
       "$description": "bright black (muted/dim foreground used by many TUI tools, e.g. shell completion descriptions; needs real contrast against background, not a near-identical surface tone)"
     },
     "ansi9": {
-      "$value": "{ink.copper}",
-      "$description": "bright red"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.75, 0.1589, 5.3]
+      },
+      "$description": "Bright red: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi10": {
-      "$value": "{ink.jade}",
-      "$description": "bright green (keine zweite Grün-Ink verfügbar, identisch mit ansi2)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.83, 0.221, 140.2]
+      },
+      "$description": "Bright green: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi11": {
-      "$value": "{ink.gold}",
-      "$description": "bright yellow (keine zweite Gelb-Ink verfügbar, identisch mit ansi3)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.1687, 95.3]
+      },
+      "$description": "Bright yellow: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi12": {
-      "$value": "{ink.sapphire}",
-      "$description": "bright blue (keine zweite Blau-Ink verfügbar, identisch mit ansi4)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.83, 0.0959, 238.7]
+      },
+      "$description": "Bright blue: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi13": {
-      "$value": "{ink.rose}",
-      "$description": "bright magenta"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.094, 325.1]
+      },
+      "$description": "Bright magenta: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi14": {
-      "$value": "{ink.turquoise}",
-      "$description": "bright cyan"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.148, 172]
+      },
+      "$description": "Bright cyan: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi15": {
       "$value": "{text.emphasis}",
       "$description": "bright white"
     }
+  },
+  "cursor": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.turquoise}"
+    },
+    "text": {
+      "$value": "{text.on-ink}"
+    }
+  },
+  "match": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.gold}"
+    },
+    "current": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "link": {
+    "$type": "color",
+    "$value": "{ink.turquoise}"
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{ink.turquoise}"
+    },
+    "secondary": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "demo": {
+    "$type": "color",
+    "$description": "Fixed order across the seven inks, neighbours far apart in hue (ADR 0032).",
+    "1": {
+      "$value": "{ink.ruby}"
+    },
+    "2": {
+      "$value": "{ink.jade}"
+    },
+    "3": {
+      "$value": "{ink.sapphire}"
+    },
+    "4": {
+      "$value": "{ink.copper}"
+    },
+    "5": {
+      "$value": "{ink.turquoise}"
+    },
+    "6": {
+      "$value": "{ink.rose}"
+    },
+    "7": {
+      "$value": "{ink.gold}"
+    }
+  },
+  "shadow": {
+    "$type": "color",
+    "$description": "Opaque; transparency is added where it is used (color-mix).",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [0.1, 0.03, 300]
+    }
+  },
+  "control": {
+    "$type": "color",
+    "$value": "{ink.gold}",
+    "$description": "Bedienelemente der Demos (PlaybackControl), mit text.on-ink."
   }
 }

@@ -50,7 +50,7 @@ const ShieldStyling = styled.div`
         line-height: 1;
         text-align: center;
         color: var(--color-text-emphasis);
-        text-shadow: 0 0.3cqw 0.6cqw color-mix(in oklab, var(--color-surface-emphasis) 80%, transparent);
+        text-shadow: 0 0.3cqw 0.6cqw color-mix(in oklab, var(--card-metal-1) 80%, transparent);
     }
 
     small {

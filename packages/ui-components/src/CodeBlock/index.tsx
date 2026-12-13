@@ -4,7 +4,7 @@ import { useShikiHighlighter } from 'react-shiki';
 import { shikiTheme, styledGrammarLangs } from '../utils/shikiTheme';
 
 const Figure = styled.figure`
-    border: var(--border-width-default) solid var(--color-surface-muted);
+    border: var(--border-width-default) solid var(--color-border-muted);
     border-radius: var(--border-radius-none);
 
     & pre {

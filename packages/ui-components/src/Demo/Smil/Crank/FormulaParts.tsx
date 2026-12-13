@@ -32,19 +32,19 @@ export const Block = styled.div`
     }
 
     .v-t {
-        color: var(--color-ink-turquoise);
+        color: var(--color-demo-5);
     }
 
     .v-dur {
-        color: var(--color-ink-gold);
+        color: var(--color-demo-7);
     }
 
     .v-frac {
-        color: var(--color-ink-sapphire);
+        color: var(--color-demo-3);
     }
 
     .v-theta {
-        color: var(--color-ink-rose);
+        color: var(--color-demo-6);
     }
 
     /* Reserves the six lines until the highlighter has run. */

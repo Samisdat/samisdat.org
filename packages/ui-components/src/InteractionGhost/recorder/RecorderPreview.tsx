@@ -26,18 +26,18 @@ const Svg = styled.svg`
     }
 
     & .smooth {
-        stroke: var(--color-ink-sapphire);
+        stroke: var(--color-link);
         stroke-width: 0.9;
     }
 
     & .waypoint {
         fill: var(--color-surface-default);
-        stroke: var(--color-ink-sapphire);
+        stroke: var(--color-link);
         stroke-width: 0.6;
     }
 
     & .target {
-        stroke: var(--color-ink-sapphire);
+        stroke: var(--color-link);
         stroke-width: 0.7;
         stroke-dasharray: 1.6 2;
     }

@@ -41,7 +41,7 @@ export const Smil = ({ isPlaying, resetTrigger }: DemoAnimationsCompareProps) =>
                 cx={config.startX}
                 cy={config.circleY}
                 r={config.circleRadius}
-                fill="var(--color-ink-ruby)"
+                fill="var(--color-demo-1)"
             >
                 <animate
                     attributeName="cx"

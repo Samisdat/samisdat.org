@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    apcaLc,
     borderPairs,
     contrastMatrix,
     contrastMatrixAll,
     MIN_BORDER,
     MIN_TEXT,
     modes,
-    SYNTAX_BACKGROUND,
+    onInkPairs,
+    SURFACES,
     syntaxBackgrounds,
     syntaxForegrounds,
     syntaxPairs,
+    TEXT_MIN,
     tokensOf,
 } from '../contrast';
 
@@ -30,10 +33,12 @@ describe.each(modes)('contrast matrix (%s)', mode => {
         }
     });
 
-    it('uses the text minimum for text pairs and the non-text minimum for borders only', () => {
+    it('uses the role target for text, 4.5 for inks and syntax, 3 for borders', () => {
         for (const pair of contrastMatrix(mode)) {
-            const isBorder = pair.foreground.startsWith('border.');
-            expect(pair.min).toBe(isBorder ? MIN_BORDER : MIN_TEXT);
+            const expected = pair.foreground.startsWith('border.')
+                ? MIN_BORDER
+                : (TEXT_MIN[pair.foreground] ?? MIN_TEXT);
+            expect(pair.min).toBe(expected);
         }
     });
 
@@ -52,65 +57,50 @@ describe.each(modes)('contrast matrix (%s)', mode => {
         }
     });
 
-    it('checks the neutral text on every surface that declares a text tier', () => {
-        const pairs = contrastMatrix(mode);
-        const tiered = tokens.filter(t => t.textTier && !t.exempt);
+    it('checks every text role and every ink on all five surfaces', () => {
+        const ids = new Set(contrastMatrix(mode).map(p => p.id));
+        const inks = tokens.filter(t => t.id.startsWith('ink.') && !t.exempt).map(t => t.id);
 
-        expect(tiered.length).toBeGreaterThan(0);
-        for (const surface of tiered) {
-            for (const fg of ['text.default', 'text.emphasis']) {
-                expect(pairs.some(p => p.foreground === fg && p.background === surface.id)).toBe(true);
-            }
+        expect(inks).toHaveLength(8);
+        for (const fg of [...Object.keys(TEXT_MIN), ...inks]) {
+            for (const bg of SURFACES) expect(ids.has(`${mode}:${fg}/${bg}`)).toBe(true);
         }
     });
 
-    it('limits neutral-only surfaces to the neutral text', () => {
-        const pairs = contrastMatrix(mode);
+    it('puts text.on-ink on every ink', () => {
+        const backgrounds = onInkPairs(mode).map(p => p.background);
 
-        for (const surface of tokens.filter(t => t.textTier === 'neutral-only' && !t.exempt)) {
-            const fgs = pairs.filter(p => p.background === surface.id && p.min === MIN_TEXT).map(p => p.foreground);
-
-            expect(fgs.sort()).toEqual(['text.default', 'text.emphasis']);
-        }
-    });
-
-    it('checks ink foregrounds only on full and ink tier surfaces', () => {
-        const pairs = contrastMatrix(mode).filter(p => p.foreground.startsWith('ink.'));
-
-        for (const pair of pairs) {
-            expect(['full', 'ink']).toContain(byId.get(pair.background)?.textTier);
-        }
+        expect(backgrounds.sort()).toEqual(
+            tokens
+                .filter(t => t.id.startsWith('ink.'))
+                .map(t => t.id)
+                .sort()
+        );
     });
 
     describe('borderPairs', () => {
-        it('checks the strong borders against the page surface at 3:1', () => {
-            const pairs = borderPairs(mode);
+        it('checks the focus ring on all five surfaces and control borders on default and raised, at 3:1', () => {
+            const on = (border: string) =>
+                borderPairs(mode)
+                    .filter(p => p.foreground === border)
+                    .map(p => p.background);
 
-            expect(pairs.length).toBeGreaterThan(0);
-            for (const pair of pairs) {
-                expect(['border.strong', 'border.focus']).toContain(pair.foreground);
-                expect(pair.background).toBe('surface.default');
-                expect(pair.min).toBe(3);
-            }
+            expect(on('border.focus')).toEqual([...SURFACES]);
+            expect(on('border.strong')).toEqual(['surface.default', 'surface.raised']);
+            expect(borderPairs(mode).every(p => p.min === 3)).toBe(true);
         });
     });
 
     describe('syntax pairs', () => {
-        it('uses every syntax token except the background as foreground', () => {
+        it('uses every syntax token as foreground', () => {
             const fgs = syntaxForegrounds(mode).map(t => t.id);
 
             expect(fgs.length).toBeGreaterThan(0);
-            expect(fgs).not.toContain(SYNTAX_BACKGROUND);
             expect(fgs.every(id => id.startsWith('syntax.'))).toBe(true);
         });
 
-        it('checks against the code block, the page and the ink-tier surfaces', () => {
-            const backgrounds = syntaxBackgrounds(mode);
-
-            expect(backgrounds.slice(0, 2)).toEqual([SYNTAX_BACKGROUND, 'surface.default']);
-            for (const id of backgrounds.slice(2)) {
-                expect(byId.get(id)?.textTier).toBe('ink');
-            }
+        it('checks against the five surfaces', () => {
+            expect(syntaxBackgrounds(mode)).toEqual([...SURFACES]);
         });
 
         it('pairs every foreground with every background', () => {
@@ -130,5 +120,18 @@ describe.each(modes)('contrast matrix (%s)', mode => {
 describe('contrastMatrixAll', () => {
     it('concatenates the matrices of all modes in order', () => {
         expect(contrastMatrixAll()).toEqual(modes.flatMap(mode => contrastMatrix(mode)));
+    });
+});
+
+describe('apcaLc', () => {
+    it('matches the APCA 0.0.98G reference values', () => {
+        expect(apcaLc('#888888', '#ffffff')).toBeCloseTo(63.056, 2);
+        expect(apcaLc('#ffffff', '#888888')).toBeCloseTo(68.541, 2);
+        expect(apcaLc('#000000', '#aaaaaa')).toBeCloseTo(58.146, 2);
+        expect(apcaLc('#aaaaaa', '#000000')).toBeCloseTo(56.24, 2);
+    });
+
+    it('is 0 for identical colors', () => {
+        expect(apcaLc('#123456', '#123456')).toBe(0);
     });
 });

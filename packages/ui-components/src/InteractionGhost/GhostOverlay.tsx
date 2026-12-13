@@ -16,7 +16,7 @@ const Svg = styled.svg`
     pointer-events: none;
 
     & .label {
-        fill: var(--ghost-color, var(--color-ink-sapphire));
+        fill: var(--ghost-color, var(--color-link));
         font-family: monospace;
         font-size: 5px;
         pointer-events: none;

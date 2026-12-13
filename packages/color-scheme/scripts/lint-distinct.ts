@@ -45,7 +45,7 @@ for (const mode of modes) {
     const values = semantic[mode] as Record<string, string>;
     const comment = 'syntax.comment';
     const others = Object.keys(values).filter(
-        id => id.startsWith('syntax.') && id !== comment && id !== 'syntax.background'
+        id => id.startsWith('syntax.') && id !== comment
     );
     for (const other of others) {
         const distance = deltaE(values[comment], values[other]);

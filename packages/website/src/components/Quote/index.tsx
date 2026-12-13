@@ -76,7 +76,7 @@ const Mark = styled.span`
     font-weight: 800;
     font-size: 1.4em;
     line-height: 1;
-    color: var(--color-ink-amethyst);
+    color: var(--color-brand-secondary);
 
     @media (forced-colors: active) {
         color: CanvasText;
@@ -108,7 +108,7 @@ const Cite = styled.cite`
 `;
 
 const Link = styled.a`
-    color: var(--color-ink-turquoise);
+    color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;

@@ -117,7 +117,7 @@ export const SnapshotEditor: FC<BlockProps> = props => {
                         </div>
                     ))}
                 </Tree>
-                <Pane style={{ background: code.bg, color: code.fg }}>
+                <Pane style={{ background: cs('surface.default'), color: code.fg }}>
                     <Code>
                         {lines.map((line, i) => (
                             <Row
@@ -165,7 +165,7 @@ export const SnapshotEditor: FC<BlockProps> = props => {
                     </Code>
                     <Status
                         style={{
-                            background: cs('surface.emphasis'),
+                            background: cs('surface.raised'),
                             color: cs('text.secondary'),
                             borderTop: `1px solid ${cs('border.default')}`,
                         }}

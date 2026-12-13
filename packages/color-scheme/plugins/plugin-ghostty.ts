@@ -11,9 +11,10 @@ const ANSI_IDS = Array.from({ length: 16 }, (_, i) => `terminal.ansi${i}`);
 
 // Ghostty key -> semantic token
 const KEYS: Record<string, string> = {
-    background: 'syntax.background',
-    foreground: 'syntax.foreground',
-    'cursor-color': 'border.focus',
+    background: 'surface.default',
+    foreground: 'text.default',
+    'cursor-color': 'cursor',
+    'cursor-text': 'cursor.text',
     'selection-background': 'selection',
     'selection-foreground': 'text.default',
 };

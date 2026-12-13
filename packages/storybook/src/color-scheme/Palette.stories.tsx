@@ -58,7 +58,7 @@ const Table = styled.table`
     td {
         padding: 0.25rem 0.75rem;
         text-align: left;
-        border-bottom: 1px solid var(--color-surface-subtle);
+        border-bottom: 1px solid var(--color-border-muted);
     }
 
     code {

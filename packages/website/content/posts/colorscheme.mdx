@@ -1,0 +1,267 @@
+---
+title: Das Farbschema, gemessen
+date: 2026-10-13T00:00:00.000Z
+published: false
+description: Entwurf aller Bausteine für einen Post über das Farbschema, aus einem eingefrorenen Stand.
+---
+
+[Interview mit Björn](https://www.smashingmagazine.com/2024/10/interview-bjorn-ottosson-creator-oklab-color-space/)
+
+[Blogpost von Björn](https://bottosson.github.io/posts/colorpicker/)
+
+{/* Entwurf der neuen Version. Fakten aus der Commit-Historie; TODO markiert, was nur du erzählen kannst. */}
+
+## 1. Ein dunkles Theme
+
+Am Anfang stand kein System, sondern ein dunkles Theme für diesen Blog. Drei Entscheidungen haben gereicht: ein Hintergrund, eine Schrift und ein paar Farben für die Akzente.
+
+- Hintergrund: Aubergine, `oklch(22% 0.05 …)`.
+- Schrift: ein warmes Elfenbein, `oklch(84.97% 0.037 …)`.
+- Akzente: neun Farben von Rot bis Cyan, jede als ein einzelner OKLCH-Wert. Hellere und dunklere Varianten entstanden per Relative Color Syntax direkt im CSS, etwa `oklch(from var(--color-aubergine) calc(l + 0.08) …)`.
+
+<GamutComparison />
+
+Wie zwei Farben ineinander übergehen, hängt davon ab, in welchem Raum gemischt wird. In sRGB läuft der Weg gerade durch den Würfel und oft quer durch die Grauachse, in OKLab gerade durch den wahrgenommenen Raum.
+
+<GradientCompare />
+
+Dieselben Verläufe als Weg durch die Farbkörper: Wo eine Gerade nah an der Grauachse vorbeiführt, wird die Mitte blass, wo OKLCH um die Achse herum biegt, tauchen Farbtöne auf, die in keiner der beiden Farben stecken.
+
+<GradientPaths />
+
+Auch ohne Mischen täuscht RGB: Gleich „voll“ heißt nicht gleich hell. Reines Gelb wirkt fast weiß, reines Blau ist nicht einmal halb so hell. In OKLCH haben alle Farbtöne bei gleichem L dieselbe Helligkeit.
+
+<HueLightness />
+
+### Welcher Farbraum wofür
+
+**Warum RGB für Rampen nicht passt.** RGB beschreibt Signale für den Bildschirm, keine wahrgenommene Helligkeit. Gleich große Schritte in den Kanälen ergeben ungleich große Schritte im Auge. Reines Gelb hat L 0.97, reines Blau nur 0.45, obwohl beide „voll“ sind. Wie bunt eine Farbe ist, lässt sich nicht getrennt einstellen.
+
+**Warum OKLCH für Rampen passt.** L ist die wahrgenommene Helligkeit: Gleiche Abstände in L sehen gleich groß aus. Der Farbton h bleibt in einer Rampe fest. Die Chroma C ist ein eigener Regler und lässt sich zu den Enden hin zurücknehmen, damit die Farbe im sRGB-Gamut bleibt. Gleiches L heißt über alle Farbtöne gleiche Helligkeit, die Stufen der Rampen passen zueinander.
+
+**Warum OKLab für das Mischen passt.** OKLab ist kartesisch: Eine Mischung ist eine Gerade zwischen beiden Farben. Die Gerade läuft im wahrgenommenen Raum, die Helligkeit ändert sich gleichmäßig. Es tauchen keine fremden Farbtöne auf, und graue Enden machen keine Probleme. Der Preis: Bei Komplementärfarben führt die Gerade durch die Grauachse, die Mitte wird grau.
+
+| Eigenschaft                                   | sRGB                       | OKLab                    | OKLCH                                                   |
+| --------------------------------------------- | -------------------------- | ------------------------ | ------------------------------------------------------- |
+| Gleichmäßige Helligkeitsstufen in einer Rampe | ✗ ungleiche Schritte       | ✓                        | ✓ L direkt                                              |
+| Gleiche Helligkeit über Farbtöne hinweg       | ✗ Gelb 0.97, Blau 0.45     | ✓                        | ✓                                                       |
+| Farbton bleibt in einer Rampe stabil          | ~ verschiebt sich          | ~ nur indirekt über a/b  | ✓ h fest                                                |
+| Chroma unabhängig steuern                     | ✗                          | ~ nur als Betrag von a/b | ✓ C direkt                                              |
+| Im Gamut bleiben                              | ✓ der Würfel ist der Gamut | ✗ Grenze nicht ablesbar  | ~ C reduzieren, Grenze hängt von L und h ab             |
+| Gleichmäßige Helligkeit beim Mischen          | ✗ Mitte bis 0.086 dunkler  | ✓                        | ✓                                                       |
+| Keine fremden Farbtöne beim Mischen           | ✓                          | ✓                        | ✗ der Bogen bringt Zwischentöne                         |
+| Kein Grau in der Mitte bei Komplementärfarben | ✗                          | ✗                        | ✓                                                       |
+| Graue Enden mischen problemlos                | ✓                          | ✓                        | ~ Grau hat keinen Farbton, das andere Ende gibt ihn vor |
+
+Rampen also in OKLCH, weil dort jede Eigenschaft ihren eigenen Regler hat. Gemischt wird in OKLab, weil die Gerade gleichmäßig und ohne fremde Farbtöne läuft. Nur zwischen Komplementärfarben lohnt sich OKLCH, wenn die Mitte nicht grau werden soll.
+
+{/* TODO: Warum Aubergine und Elfenbein? Woher kamen die ersten neun Akzente? */}
+
+## 2. Aus den Akzenten werden Rampen
+
+Ein einzelner Wert pro Farbe trägt nicht weit. Spätestens beim hellen Modus, bei Rahmen oder beim Codeblock fehlt die passende Stufe. Deshalb bekam jede Farbe eine Rampe mit elf Stufen von 50 bis 950, in einem eigenen Paket als DTCG-Tokens, gebaut mit Terrazzo.
+
+Die Rampen kommen aus einem Skript: Alle Farbtöne teilen sich eine Kurve für die Helligkeit. Die Sättigung nimmt zu beiden Enden ab, und alles bleibt in sRGB. Die Farben aus Schritt 1 sitzen als Anker exakt auf einer Stufe, die Nachbarn werden zwischen den Ankern interpoliert.
+
+Warum OKLCH und nicht die bekannten Wege? Dieselben Grundtöne, dreimal zu Rampen gebaut, jeweils so, wie man es in dem Raum typischerweise tut:
+
+<RampCompare />
+
+Der direkte Vergleich: dieselbe Ink als Stufe 500, einmal in sRGB, einmal in OKLCH zur Rampe gebaut.
+
+<RampPairs />
+
+### Die drei Schemata, gemessen
+
+Gemessen mit denselben Werkzeugen wie das Farbschema selbst: WCAG-Kontrast, APCA, ΔE OK zwischen den Inks und dieselbe Distanz nach einer Simulation von Farbfehlsichtigkeit (Machado 2009). Alle Inks stehen auf Stufe 300, der Hintergrund ist der dunkle `surface.default`.
+
+| Metrik                                        | Ziel        | sRGB (HSL) | OKLab (Mix) | OKLCH (L-Kurve) |
+| --------------------------------------------- | ----------- | ---------- | ----------- | --------------- |
+| WCAG AA ≥ 4.5                                 | 10/10       | 10/10      | 10/10       | 10/10           |
+| WCAG AAA ≥ 7                                  | 10/10       | 6/10       | 10/10       | 10/10           |
+| Spanne der WCAG-Kontraste                     | eng         | 5.05–13.88 | 8.82–13.09  | 9.91–10.93      |
+| APCA \|Lc\| (nur zur Information)             | –           | 38–90      | 63–86       | 69–75           |
+| kleinster Abstand zwischen zwei Inks (ΔE OK)  | ≥ 0.08      | 0.057      | 0.042       | 0.029           |
+| kleinster Abstand bei Farbfehlsichtigkeit     | ≥ 0.04      | 0.006      | 0.011       | 0.008           |
+| mittlere Chroma                               | hoch = bunt | 0.154      | 0.089       | 0.106           |
+| Helligkeitsunterschied der Farbtöne je Stufe  | 0           | bis 0.405  | bis 0.158   | 0.000           |
+| Farbton-Drift innerhalb einer Rampe           | 0°          | bis 12.3°  | bis 2.5°    | 0.02°           |
+| Gleichmäßigkeit der Stufen (Variationskoeff.) | klein       | 0.40       | 0.43        | 0.22            |
+
+**OKLCH** ist am verlässlichsten. Gleiche Stufe heißt gleicher Kontrast, eine Stufe besteht für alle Inks oder für keine. Die Schritte sind am gleichmäßigsten und gleich hell über alle Farbtöne, weil die Stufen direkt über L gesetzt sind; das ist der Vorteil, den OKLCH möglich macht, nicht einer, den es von selbst liefert. Der Farbton bleibt stehen.
+
+**sRGB** wirkt am buntesten, ist aber unberechenbar. Die Kontraste streuen von 5 bis 14. Amethyst besteht WCAG AA mit 5.05, erreicht in APCA aber nur Lc 38 und ist damit für Fließtext zu schwach: WCAG 2 überschätzt Blau, und HSL nutzt das unbemerkt aus.
+
+**OKLab** liegt dazwischen. Jede Rampe erbt die Helligkeit ihres Grundtons, die hellen Stufen werden blass und rücken nah an die Schriftfarbe.
+
+Keins der drei besteht die Gates für Unterscheidbarkeit, solange alle Inks auf derselben Stufe stehen. OKLCH trifft es am härtesten: Wo alle gleich hell sind, bleibt zur Unterscheidung nur der Farbton. Gleichmäßigkeit und Unterscheidbarkeit ziehen in entgegengesetzte Richtungen. Das Farbschema löst das, indem die Farbtöne 45° auseinanderliegen und jede Ink ihre eigene Stufe bekommt.
+
+{/* Stufen für sRGB (HSL 95 % … 8 %) und OKLab (90 % Weiß … 70 % Schwarz) sind gesetzt, die Werte hängen davon ab. OKLCH folgt dem Generator. */}
+
+Aus den Rampen wird dann gepickt: Ein Ink ist die Stufe, die auf der Fläche das geforderte Kontrastverhältnis erreicht. Ein Lint prüft das bei jedem Build, neue Verstöße brechen ihn.
+
+### Was die LLMs beigetragen haben
+
+{/* TODO: deine Erfahrung. Die Werkzeuge stehen im Repo; dass sie aus Agenten-Sessions stammen, bitte bestätigen. */}
+
+- Werkzeuge statt Werte: Das Rampen-Skript, die Kontrast-, Unterscheidbarkeits- und Farbfehlsichtigkeits-Lints und der Theme-Vergleich sind in Agenten-Sessions entstanden.
+- Vergleich mit anderen Themes (`compare:themes`): Messwerte populärer Themes als Maßstab. Daraus kam die Frage, was „gut genug“ ist.
+- Namensabstand nach dem c3-Modell: ob zwei Farben für Menschen gleich heißen, nicht nur gleich aussehen.
+- Entschieden habe ich nicht über Zahlen. Den Ausschlag gaben Vergleichsseiten, auf denen derselbe Code in den Kandidatenfarben gerendert war.
+
+## 3. Feintuning
+
+{/* TODO: kurz und mit Augenzwinkern; Kandidaten: */}
+
+- Kommentare bekommen eine eigene Farbe statt Grau.
+- Strings wechseln von Orange auf Grün.
+- Die Schrift wird minimal heller, bis sie die selbst gesetzte Marke erreicht.
+- Zahlen, Properties und JSX-Komponenten bekommen eigene Syntaxfarben, statt sich eine mit Strings und Typen zu teilen.
+
+## 4. Nach AAA: Farbfehlsichtigkeit
+
+Als die Inks AAA auf der Fläche erreichten, kam eine zweite Frage dazu: Bleiben die Farben unterscheidbar, wenn man Rot, Grün oder Blau schlechter sieht? Ein Lint simuliert die drei Fehlsichtigkeiten (Machado 2009) und verlangt einen Mindestabstand zwischen allen Inks. Eine Optimierung schob die Inks so lange, bis jedes Paar die Schwellen mit etwas Puffer hielt.
+
+## 5. Teilweise zurück
+
+Der Preis war hoch: Die Inks wurden blasser und heller, Amethyst fast grau, Rubin lachsfarben. Gemessen war alles besser, angesehen nicht. Deshalb habe ich die gesättigten Inks zurückgeholt. Rubin bleibt bewusst beim Original, als dokumentierte Ausnahme. Die Lints für Unterscheidbarkeit und Farbfehlsichtigkeit melden seitdem wieder einzelne Paare.
+
+{/* TODO: Wie gehst du mit den roten Lints um: Ausnahme dokumentieren oder Schwelle senken? */}
+
+## 6. Das helle Theme
+
+Der erste helle Modus entstand durch Tauschen: Grund und Schrift vertauscht, dieselben Regeln. AAA für alle Inks machte aber Gelb und Orange zu Braun. Ein Vergleich mit 16 hellen Themes zeigte, dass keines das schafft. Der helle Modus bekam deshalb einen eigenen Grund (Leinen) und Inks auf der AA-Grenze. Seitdem heißen die Inks nach Materialien (Rubin, Kupfer, Gold …), weil dieselbe Rolle im Dunkeln hell und im Hellen dunkel ist.
+
+## Der Stand, gemessen
+
+Alle Zahlen auf dieser Seite stammen aus einem Skript und stehen in einer Datei, nicht im Browser. Der Rahmen oben zeigt, von wann der Stand ist.
+
+<ColorSchemeSnapshot id="2026-12">
+
+<SnapshotInks title="Tinten">
+
+Kontrast jeder Akzentfarbe gegen die gewählte Fläche. Gestrichelt sind die Schwellen. Gezeigt sind Seite (Default) und Raised (Navigationsleiste). Code, `highlight` und `selection` prüft der Lint ebenfalls, hier aber nicht einzeln; im Dark Mode sind Raised, Highlight und Selection dieselbe Farbe. Der Lint verlangt für alle Inks mindestens 4,5:1.
+
+</SnapshotInks>
+
+<SnapshotMatrix title="Text auf Flächen">
+
+Zeilen sind `text-*`, Spalten die Flächen. Fließtext braucht mindestens AA. Auf den schwächeren Flächen ist nur der neutrale Text vorgesehen, auf muted gar keiner (–).
+
+</SnapshotMatrix>
+
+<SnapshotCode title="Code">
+
+Gerendert mit dem echten Shiki-Theme des Schemas. Darunter jede Syntaxrolle mit ihrem Kontrast auf dem Code-Hintergrund.
+
+</SnapshotCode>
+
+<SnapshotModes title="Dunkel und Hell nebeneinander">
+
+Gleiche Rolle, beide Modi, jeweils auf der normalen Fläche des Modus (surface.default). Die Balken zeigen das WCAG-Verhältnis, also wie kräftig die Tinte lesbar ist. Die Seite folgt dem Schalter oben nicht, hier stehen immer beide.
+
+</SnapshotModes>
+
+<SnapshotCvd title="Farbfehlsichtigkeit">
+
+Die Tinten, wie sie bei Rot-, Grün- oder Blau-Fehlsichtigkeit aussehen (Machado 2009, volle Ausprägung). Darunter die engsten Paare nach ΔE OK.
+
+</SnapshotCvd>
+
+<SnapshotDistinct title="Unterscheidbarkeit">
+
+Die engsten Tintenpaare nach zwei Maßen. Farbabstand: wahrnehmbarer Abstand in OKLab, der Lint verlangt einen Mindestwert (Schwelle in der Liste). Namensabstand nach dem c3-Modell (Heer & Stone 2012, Hellinger): 0 heißt, alle nennen die Farben gleich, 1 heißt, die Namen überlappen gar nicht.
+
+</SnapshotDistinct>
+
+<SnapshotScales title="Die Skalen">
+
+Die Primitive: zwölf Farbtöne in elf Stufen. Jede Stufe, die im gewählten Modus ein Token trägt, ist mit dem Token beschriftet. Aliase wie `status.danger` zeigen auf ein Ink und tauchen hier nicht auf.
+
+</SnapshotScales>
+
+<SnapshotExceptions title="Bewusste Ausnahmen">
+
+Was bewusst unter der Regel liegt, mit der Begründung aus den Token-Dateien. Eine Ausnahme ist ein Grenzwert, den du dir selbst nennst, kein Versehen.
+
+</SnapshotExceptions>
+
+<SnapshotEditor title="Im Editor">
+
+So sitzen die Tokens in Neovim: Cursorzeile (`highlight`), Auswahl (`selection`), Dateibaum, Diff-Markierungen am Rand.
+
+</SnapshotEditor>
+
+</ColorSchemeSnapshot>
+
+## Wie sich die Farben verändert haben
+
+Die acht Inks auf dem OKLCH-Farbkreis: Der Winkel ist der Farbton, der Abstand zur Mitte die Chroma. Die blasse Fläche ist der sRGB-Raum bei 75 % Helligkeit. Mit dem Regler springst du durch die Versionen, die Spur zeigt, woher jede Farbe kommt.
+
+<InkWheel />
+
+<ColorHistory id="2026-12">
+
+<HistorySteps title="Stände und Sprünge">
+
+Die dunklen Inks in fünf Ständen, links der erste. Rechts der Farbabstand ΔE OK zum Vorgänger: Je dunkler die Zelle, desto größer der Sprung. Gestreift heißt, die Farbe gab es noch nicht. Die Namen sind die heutigen, die spätere Umbenennung zählt nicht als Änderung.
+
+</HistorySteps>
+
+<HistoryCode title="Derselbe Code in fünf Ständen">
+
+Derselbe React-Component mit dem Cache-Witz, gleiche Zeilen, gleiche Rollen, nur die Inks wechseln. Die Zuordnung ist die des Schemas: Keyword Ruby, String und Zahl Jade, Funktion Sapphire, Typ Steel, Parameter Gold, Property Turquoise, Tag Rose, Attribut Amethyst, Kommentar Lapis.
+
+</HistoryCode>
+
+</ColorHistory>
+
+## Glossar
+
+### Farbräume
+
+- **Farbraum:** ein Koordinatensystem für Farben. Jede Farbe ist ein Punkt mit drei Zahlen. Welche drei, entscheidet, was sich einfach einstellen und mischen lässt.
+- **RGB:** drei Kanäle Rot, Grün und Blau, so wie der Bildschirm Licht erzeugt. Beschreibt Signale, nicht was das Auge sieht.
+- **sRGB:** der Standard-RGB-Raum des Webs, mit festgelegten Grundfarben und Weißpunkt. Die Werte sind gamma-codiert.
+- **Gamma-codiert:** Die Kanalwerte sind nicht proportional zur Lichtmenge, sondern gekrümmt, damit dunkle Töne feiner aufgelöst sind. Wer in sRGB mischt, mischt diese gekrümmten Werte.
+- **HSL:** RGB umgerechnet in Farbton, Sättigung und Helligkeit. Bequem zu bedienen, aber die Helligkeit ist keine wahrgenommene: Gelb und Blau mit 50 % sehen sehr verschieden hell aus.
+- **OKLab:** ein wahrnehmungsnaher Raum von Björn Ottosson (2020). L ist die Helligkeit, a geht von Grün nach Rot, b von Blau nach Gelb. Gleiche Abstände sehen ungefähr gleich groß aus.
+- **OKLCH:** derselbe Raum wie OKLab, in Polarkoordinaten: Helligkeit L, Chroma C und Farbton h statt a und b.
+- **Gamut:** die Menge der Farben, die ein Gerät oder ein Raum darstellen kann. Im RGB-Würfel ist der sRGB-Gamut der ganze Würfel, in OKLCH ein unregelmäßiger Körper.
+- **Grauachse:** alle Farben ohne Buntheit, von Schwarz bis Weiß. In OKLab und OKLCH ist das die Achse mit C = 0.
+- **Komplementärfarben:** Farbtöne, die sich auf dem Farbkreis gegenüberliegen, etwa Jade und Rose. Eine gerade Mischung zwischen ihnen führt durch die Grauachse.
+- **Relative Color Syntax:** CSS, das eine Farbe aus einer anderen ableitet, etwa `oklch(from var(--x) calc(l + 0.08) c h)`.
+
+### Eigenschaften einer Farbe
+
+- **Helligkeit (L):** wie hell eine Farbe wirkt, in OKLCH von 0 (Schwarz) bis 1 (Weiß).
+- **Chroma (C):** die Buntheit, der Abstand einer Farbe zur Grauachse. 0 ist Grau, reines sRGB-Rot hat etwa 0,26. Wie viel Chroma möglich ist, hängt von Helligkeit und Farbton ab.
+- **Sättigung:** die Buntheit im Verhältnis zum jeweils Möglichen. Ein fast schwarzes Rot kann in HSL 100 % gesättigt sein und trotzdem kaum bunt wirken. Chroma misst die Buntheit absolut.
+- **Farbton (h, Hue):** der Winkel auf dem Farbkreis, 0° bis 360°: Rot, Orange, Gelb, Grün, Cyan, Blau, Violett.
+
+### Messen
+
+- **Kontrastverhältnis (WCAG 2):** Helligkeitsverhältnis von Text und Hintergrund, von 1:1 bis 21:1.
+- **AA und AAA:** die Stufen der WCAG. AA verlangt 4,5:1 für Text und 3:1 für große Schrift und Bedienelemente, AAA verlangt 7:1.
+- **APCA (Lc):** ein neueres Kontrastmodell, das Polarität und Schriftgröße berücksichtigt. Der Betrag von Lc reicht von 0 bis etwa 108. Hier nur zur Information, nicht als Regel.
+- **ΔE OK (Farbabstand):** der Abstand zweier Farben in OKLab. Je größer, desto leichter lassen sie sich auseinanderhalten. Das Schema verlangt zwischen zwei Inks mindestens 0,08.
+- **Farbfehlsichtigkeit:** Ein Zapfentyp im Auge fehlt oder arbeitet anders. Protan betrifft Rot, Deutan Grün, Tritan Blau. Rot-Grün-Schwächen sind am häufigsten.
+- **Simulation nach Machado (2009):** ein Verfahren, das zeigt, wie Farben bei einer Fehlsichtigkeit aussehen. Der Lint misst die Abstände danach erneut.
+- **Namensabstand (c3):** ob Menschen zwei Farben unterschiedlich benennen würden, nach Heer & Stone (2012). 0 heißt gleicher Name, 1 völlig verschiedene Namen.
+- **Variationskoeffizient:** Streuung geteilt durch Mittelwert. Klein heißt: Die Schritte einer Rampe sind ähnlich groß.
+
+### Bausteine des Schemas
+
+- **Token:** ein benannter Wert wie `ink.ruby` oder `surface.default`, den Code statt einer festen Farbe benutzt.
+- **Primitive:** die Rohwerte der Ebene 1, die Stufen der Rampen. Komponenten sollen sie nicht direkt benutzen.
+- **Semantisches Token:** ein Token für eine Rolle, das auf eine Stufe zeigt. Es sagt, wofür eine Farbe da ist, nicht wie sie aussieht.
+- **Rampe (Skala):** ein Farbton in elf Stufen von hell (50) bis dunkel (950).
+- **Stufe:** eine Position in der Rampe. In OKLCH-Rampen hat dieselbe Stufe bei allen Farbtönen dieselbe Helligkeit.
+- **Grundton (Anker):** die Farbe, aus der eine Rampe gebaut wird und die selbst auf einer Stufe sitzt.
+- **Ink:** eine Akzentfarbe für Text, Links und Syntax, benannt nach Materialien (Ruby, Copper, Gold …).
+- **Surface (Fläche):** ein Hintergrund, auf dem Text und Inks stehen, etwa die Seite, die Navigationsleiste oder der Codeblock.
+- **Modus (Theme):** die dunkle oder helle Fassung des Schemas, mit denselben Rollen und anderen Werten.
+- **DTCG:** das Austauschformat für Design-Tokens der W3C Design Tokens Community Group.
+- **Terrazzo:** das Werkzeug, das aus den DTCG-Dateien CSS und die anderen Ausgaben baut.
+- **Lint (Gate):** eine automatische Prüfung bei jedem Build. Ein Gate bricht den Build, wenn eine Regel verletzt ist.
+- **Baseline:** die Liste bekannter, bewusst akzeptierter Verstöße. Sie darf nur schrumpfen.

@@ -1,0 +1,66 @@
+---
+title: Color scheme lab
+date: 2026-12-12T00:00:00.000Z
+---
+
+{/* Dev only. Run `pnpm --filter @samisdat/color-scheme dev` (tz build --watch) next to `pnpm dev`; every reload measures the token files again. */}
+
+## Schritt 1: Neutrale Achse
+
+Farbton und Chroma von Grund und Schrift, die Helligkeit jeder Fläche und Textstufe. Ziele nach ADR 0032. Die heutigen Inks stehen nur als Referenz darunter: Sie zeigen, wie hell raised sein darf, damit Rot 4.5 hält.
+
+<NeutralAxis />
+
+## Schritt 2: Ink-Farbtöne
+
+Die heutigen Inks auf dem OKLCH-Farbkreis: Winkel ist der Farbton, der Abstand zur Mitte die Chroma. Punkte ziehen oder die Regler nutzen; die helle Fläche ist der sRGB-Raum beim L der gewählten Ink. Gemessen wird gegen die Flächen aus Schritt 1.
+
+<InkPlanner />
+
+## Schritt 3: Rampen
+
+Eine L-Kurve und ein Chroma-Verlauf für alle Rampen, 50 bis 950. Jede Rolle aus Schritt 1 und 2 landet auf der nächsten Stufe ihrer Familie: exakt (die Stufe wird durch die Rolle ersetzt) oder auf der Kurve (die Rolle übernimmt die Stufe). Doppelt belegte Stufen und Rampen, deren L nicht fällt, sind markiert.
+
+<RampBuilder />
+
+## Schritt 4: Füllungen
+
+selection, diff.add und diff.delete: getönte Flächen ohne eigene Rampe. Jede Ink und der Code-Text müssen darauf 4.5 halten (Ruby als Ausnahme nach ADR 0032), und jede Füllung muss sich vom Grund (ΔE ≥ 0.10) und von raised und den anderen Füllungen (≥ 0.08) abheben.
+
+<FillPlanner />
+
+## Farbraum
+
+<GamutComparison />
+
+<HueLightness />
+
+<GradientCompare />
+
+## Rampen
+
+<RampPairs />
+
+## Messung, live
+
+<ColorSchemeSnapshot id="lab" live>
+
+<SnapshotInks title="Inks" />
+
+<SnapshotMatrix title="Text auf Flächen" />
+
+<SnapshotCode title="Code" />
+
+<SnapshotModes title="Dunkel und Hell" />
+
+<SnapshotCvd title="Farbfehlsichtigkeit" />
+
+<SnapshotDistinct title="Unterscheidbarkeit" />
+
+<SnapshotScales title="Skalen" />
+
+<SnapshotExceptions title="Ausnahmen" />
+
+<SnapshotEditor title="Im Editor" />
+
+</ColorSchemeSnapshot>

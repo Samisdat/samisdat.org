@@ -50,11 +50,12 @@ export const SnapshotMatrix: FC<BlockProps> = props => {
     const { data, m } = useSnapshot();
 
     const tokenOf = (id: string) => m.tokens.find(t => t.id === id);
-    // Mirrors the contrast matrix: exempt surfaces take no text, `neutral-only` and `ink` only the neutral text.
+    // Mirrors the contrast matrix: exempt surfaces take no text. Snapshots before ADR 0032 carry a textTier, where
+    // `neutral-only` and `ink` surfaces took only the neutral text; since then every surface takes all text.
     const isRequired = (fg: string, s: string) => {
         const t = tokenOf(s);
         if (!t || t.exempt) return false;
-        return t.textTier === 'full' || fg === 'text.default' || fg === 'text.emphasis';
+        return !t.textTier || t.textTier === 'full' || fg === 'text.default' || fg === 'text.emphasis';
     };
     // Surfaces with the same color and tier share one column (dark: raised, highlight, selection); columns without any required text are left out.
     const columns = data.surfaces

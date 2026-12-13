@@ -3,45 +3,10 @@
   "surface": {
     "$type": "color",
     "default": {
-      "$value": "{color.linen.200}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
-    },
-    "emphasis": {
-      "$value": "{color.linen.600}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.linen.200}"
     },
     "raised": {
-      "$value": "{color.linen.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "subtle": {
-      "$value": "{color.linen.400}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "muted": {
-      "$value": "{color.linen.500}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only",
-          "exempt": "no text on this surface; border.* tokens now own all border and scroll-progress uses"
-        }
-      }
+      "$value": "{color.linen.100}"
     }
   },
   "text": {
@@ -60,6 +25,10 @@
     },
     "muted": {
       "$value": "{color.linen.800}"
+    },
+    "on-ink": {
+      "$value": "{surface.default}",
+      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032)."
     }
   },
   "ink": {
@@ -79,14 +48,8 @@
     "turquoise": {
       "$value": "{color.teal.700}"
     },
-    "steel": {
-      "$value": "{color.cyan.700}"
-    },
     "sapphire": {
       "$value": "{color.blue.700}"
-    },
-    "amethyst": {
-      "$value": "{color.purple.700}"
     },
     "rose": {
       "$value": "{color.pink.700}"
@@ -108,12 +71,15 @@
     },
     "info": {
       "$value": "{ink.sapphire}"
+    },
+    "hint": {
+      "$value": "{ink.lapis}"
     }
   },
   "border": {
     "$type": "color",
     "muted": {
-      "$value": "{surface.muted}"
+      "$value": "{color.linen.500}"
     },
     "default": {
       "$value": "{color.linen.800}"
@@ -127,82 +93,26 @@
   },
   "selection": {
     "$type": "color",
-    "$value": "{color.purple.400}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "neutral-only"
-      }
-    }
+    "$value": "{color.purple.400}"
   },
   "highlight": {
     "$type": "color",
-    "$value": "{color.periwinkle.100}",
-    "$extensions": {
-      "org.samisdat.a11y": {
-        "textTier": "ink"
-      }
-    }
-  },
-  "nvim": {
-    "$type": "color",
-    "$description": "Nur für Mode-Parität: das nvim-Theme wird ausschließlich in Dark erzeugt. Light-Werte sind Aliase auf highlight/selection.",
-    "cursorline": {
-      "$value": "{highlight}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    },
-    "visual": {
-      "$value": "{selection}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    }
+    "$value": "{color.periwinkle.100}"
   },
   "diff": {
     "$type": "color",
-    "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
+    "$description": "Deckende Diff-Zeilen (Web, nvim DiffAdd/DiffDelete/DiffText); Fläche für alle Inks (ADR 0032).",
     "add": {
-      "$value": "{color.green.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.green.100}"
     },
     "delete": {
-      "$value": "{color.red.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "change": {
-      "$value": "{color.blue.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
+      "$value": "{color.red.100}"
     }
   },
   "syntax": {
     "$type": "color",
     "foreground": {
       "$value": "{text.default}"
-    },
-    "background": {
-      "$value": "{surface.raised}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
     },
     "comment": {
       "$value": "{ink.lapis}",
@@ -219,19 +129,19 @@
       "$value": "{ink.jade}"
     },
     "string-special": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "number": {
-      "$value": "{ink.jade}"
+      "$value": "{ink.copper}"
     },
     "constant": {
-      "$value": "{ink.jade}"
+      "$value": "{ink.copper}"
     },
     "function": {
       "$value": "{ink.sapphire}"
     },
     "type": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "variable": {
       "$value": "{text.default}"
@@ -240,13 +150,13 @@
       "$value": "{ink.gold}"
     },
     "property": {
-      "$value": "{ink.turquoise}"
+      "$value": "{text.default}"
     },
     "tag": {
       "$value": "{ink.rose}"
     },
     "tag-attribute": {
-      "$value": "{ink.amethyst}"
+      "$value": "{ink.copper}"
     },
     "operator": {
       "$value": "{text.secondary}"
@@ -285,11 +195,11 @@
       "$description": "blue"
     },
     "ansi5": {
-      "$value": "{ink.amethyst}",
+      "$value": "{ink.rose}",
       "$description": "magenta"
     },
     "ansi6": {
-      "$value": "{ink.steel}",
+      "$value": "{ink.turquoise}",
       "$description": "cyan"
     },
     "ansi7": {
@@ -328,5 +238,71 @@
       "$value": "{surface.raised}",
       "$description": "bright white"
     }
+  },
+  "cursor": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.turquoise}"
+    },
+    "text": {
+      "$value": "{text.on-ink}"
+    }
+  },
+  "match": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.gold}"
+    },
+    "current": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "link": {
+    "$type": "color",
+    "$value": "{ink.turquoise}"
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{ink.turquoise}"
+    },
+    "secondary": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "demo": {
+    "$type": "color",
+    "$description": "Fixed order across the seven inks, neighbours far apart in hue (ADR 0032).",
+    "1": {
+      "$value": "{ink.ruby}"
+    },
+    "2": {
+      "$value": "{ink.jade}"
+    },
+    "3": {
+      "$value": "{ink.sapphire}"
+    },
+    "4": {
+      "$value": "{ink.copper}"
+    },
+    "5": {
+      "$value": "{ink.turquoise}"
+    },
+    "6": {
+      "$value": "{ink.rose}"
+    },
+    "7": {
+      "$value": "{ink.gold}"
+    }
+  },
+  "shadow": {
+    "$type": "color",
+    "$description": "Opaque; transparency is added where it is used (color-mix).",
+    "$value": "{color.aubergine.950}"
+  },
+  "control": {
+    "$type": "color",
+    "$value": "{ink.rose}",
+    "$description": "Bedienelemente der Demos (PlaybackControl), mit text.on-ink. Rose statt Gold, weil Gold auf hellem Grund olivbraun wirkt."
   }
 }

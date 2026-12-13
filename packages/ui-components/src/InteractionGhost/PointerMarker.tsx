@@ -3,13 +3,13 @@ import { styled } from '@linaria/react';
 import { NameTag } from './NameTag';
 
 const Group = styled.g`
-    --ghost-kind-color: var(--color-ink-sapphire);
+    --ghost-kind-color: var(--color-link);
 
     pointer-events: none;
 `;
 
 const Arrow = styled.path`
-    fill: var(--color-surface-emphasis);
+    fill: var(--color-surface-default);
     stroke: var(--ghost-color, var(--ghost-kind-color));
     stroke-width: 2.4;
     stroke-linejoin: round;

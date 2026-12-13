@@ -13,7 +13,6 @@ const EXCLUDED = /^(color|terminal)\./;
 // syntax.* captures and aliases, is in the CSS and the skill only.
 const INSTRUCTION_ROLES = [
     'surface.default',
-    'surface.emphasis',
     'surface.raised',
     'text.default',
     'text.emphasis',
@@ -26,12 +25,11 @@ const INSTRUCTION_ROLES = [
     'ink.gold',
     'ink.jade',
     'ink.turquoise',
-    'ink.steel',
     'ink.sapphire',
-    'ink.amethyst',
     'ink.rose',
     'ink.lapis',
-    'syntax.background',
+    'link',
+    'selection',
 ];
 
 const cssName = (id: string) => `--color-${id.replaceAll('.', '-')}`;
@@ -92,9 +90,9 @@ export default function pluginArtifactCss(): Plugin {
                 'When you create an artifact (HTML, React, SVG, charts, PDFs), use the samisdat color scheme.',
                 '- Default is dark. Use light only if I ask for it (light, hell, print, PDF).',
                 '- Define the variables on :root with the dark value; define the light values on :root[data-theme="light"] and set data-theme="light" on <html> when light is wanted. Reference colors only via var(); never invent others. For PDFs without CSS use the light hex values.',
-                '- Page background --color-surface-default, text --color-text-default, code blocks --color-syntax-background.',
-                '- Cards and panels use --color-surface-raised with --color-text-default/-emphasis/-secondary only; accent (ink) text goes only on --color-surface-default or --color-syntax-background.',
-                '- Accents come only from --color-ink-*. Status colors: success = ink-jade, danger = ink-ruby, warning = ink-copper, info = ink-sapphire. Focus = ink-turquoise.',
+                '- Page and code blocks on --color-surface-default (code has no box of its own), text --color-text-default.',
+                '- Cards and panels use --color-surface-raised; every ink holds 4.5:1 there except ink-ruby, which stays on --color-surface-default.',
+                '- Links --color-link, charts and demos --color-demo-1 to -7, status --color-status-* (success jade, danger ruby, warning gold, info sapphire), focus --color-border-focus.',
                 '- text-* and ink-* are for text, surface-* for backgrounds, border-* for borders.',
                 '',
                 'Values (dark / light):',
@@ -121,9 +119,9 @@ export default function pluginArtifactCss(): Plugin {
                 '',
                 'Generated – do not edit. Paste the CSS below into the artifact\'s `<style>` and use only these variables. Dark is the default; set `data-theme="light"` on `<html>` only when the user asks for light (or for print).',
                 '',
-                '- Page background `--color-surface-default`, text `--color-text-default`, code blocks `--color-syntax-background`.',
-                '- Cards and panels use `--color-surface-raised` with `--color-text-default`, `-emphasis` or `-secondary` only. Accent (`ink-*`) text goes only on `--color-surface-default` or `--color-syntax-background`.',
-                '- Accents come only from `--color-ink-*`; status uses `--color-status-*`.',
+                '- Page and code blocks on `--color-surface-default` (code has no box of its own), text `--color-text-default`.',
+                '- Cards and panels use `--color-surface-raised`; every `ink-*` holds 4.5:1 there except `ink-ruby`, which stays on `--color-surface-default`.',
+                '- Links use `--color-link`, charts and demos `--color-demo-1` to `-7`, status `--color-status-*`, focus `--color-border-focus`.',
                 '- `text-*` and `ink-*` are for text, `surface-*` for backgrounds, `border-*` for borders.',
                 '',
                 '```css',

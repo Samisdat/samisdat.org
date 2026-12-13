@@ -1,5 +1,6 @@
 import { SandpackFiles } from '@codesandbox/sandpack-react';
 import { BlogCollectorCard } from '@samisdat/ui-components/BlogCollectorCard';
+import { HistoryCode, HistorySteps } from '@samisdat/ui-components/ColorHistory';
 import {
     SnapshotCode,
     SnapshotCvd,
@@ -27,6 +28,8 @@ import { Sandbox } from '../Sandbox';
 import { SandPackCSS } from '../Sandbox/SandPackCSS';
 import { TypeSpecimen } from '../TypeSpecimen';
 import * as ClientDemos from './ClientAnimations';
+import { HistoryFrame } from './HistoryFrame';
+import { InkWheelFrame } from './InkWheelFrame';
 import { SnapshotFrame } from './SnapshotFrame';
 import { TypographySnapshotFrame } from './TypographySnapshotFrame';
 
@@ -71,6 +74,12 @@ const baseComponents = {
     a: (props: any) => <Link {...props} />,
     Quote: (props: any) => <Quote {...props} />,
     pre: (props: any) => <Code {...props} />,
+    // wide tables scroll on their own instead of widening the page
+    table: (props: any) => (
+        <div style={{ overflowX: 'auto' }}>
+            <table {...props} />
+        </div>
+    ),
     DemoContext: (props: any) => <DemoContext {...props} />,
     DemoBox: (props: any) => {
         return <DemoBox {...props} />;
@@ -107,6 +116,18 @@ const baseComponents = {
     DemoSmilDisc: ClientDemos.DemoSmilDisc,
     DemoSmilCrank: ClientDemos.DemoSmilCrank,
     DemoSmilCrankFormula: ClientDemos.DemoSmilCrankFormula,
+    GamutComparison: ClientDemos.GamutComparison,
+    HueSlice: ClientDemos.HueSlice,
+    GradientCompare: ClientDemos.GradientCompare,
+    GradientPaths: ClientDemos.GradientPaths,
+    GradientExplorer: ClientDemos.GradientExplorer,
+    RampCompare: ClientDemos.RampCompare,
+    RampPairs: ClientDemos.RampPairs,
+    HueLightness: ClientDemos.HueLightness,
+    NeutralAxis: ClientDemos.NeutralAxis,
+    InkPlanner: ClientDemos.InkPlanner,
+    RampBuilder: ClientDemos.RampBuilder,
+    FillPlanner: ClientDemos.FillPlanner,
     // Color scheme snapshot: frame loads content/snapshots/<id>.json, blocks render it
     ColorSchemeSnapshot: SnapshotFrame,
     SnapshotInks,
@@ -118,6 +139,12 @@ const baseComponents = {
     SnapshotScales,
     SnapshotExceptions,
     SnapshotEditor,
+    // Color history: frame loads content/history/<id>.json
+    ColorHistory: HistoryFrame,
+    HistorySteps,
+    HistoryCode,
+    // Ink hue wheel: frame loads content/history/ink-history.json
+    InkWheel: InkWheelFrame,
     TypeSpecimen,
     TypographySnapshot: TypographySnapshotFrame,
 };

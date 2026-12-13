@@ -15,15 +15,15 @@ export const caseType = ['good', 'middle', 'bad'] as const;
 export type CaseType = (typeof caseType)[number];
 
 const Good = styled.g`
-    color: var(--color-ink-jade);
+    color: var(--color-demo-2);
 `;
 
 const Middle = styled.g`
-    color: var(--color-ink-gold);
+    color: var(--color-demo-7);
 `;
 
 const Bad = styled.g`
-    color: var(--color-ink-ruby);
+    color: var(--color-demo-1);
 `;
 
 type CaseGroupComponent = ComponentType<SVGProps<SVGGElement>>;

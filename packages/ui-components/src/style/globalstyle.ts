@@ -139,7 +139,7 @@ export const globalStyles = css`
       font-variation-settings: var(--v-mono, normal);
       font-size: 0.92em;
       letter-spacing: 0;
-      color: var(--color-ink-turquoise);
+      color: var(--color-text-emphasis);
     }
 
     /* Shiki's fontStyle only knows bold (700); keywords get 650 to offset the weak red contrast */

@@ -9,6 +9,7 @@ export type SnapshotToken = {
     /** Raw DTCG value, e.g. `{color.aubergine.900}` or `{ink.ruby}`. */
     raw?: string;
     exempt?: string;
+    /** Only in snapshots taken before ADR 0032. */
     textTier?: string;
 };
 
@@ -34,6 +35,7 @@ export type ModeSnapshot = {
     /** foreground id -> surface id -> rating. */
     contrast: Record<string, Record<string, Rating>>;
     code: {
+        /** Background of code blocks on the site (`surface.default`). */
         bg: string;
         fg: string;
         theme: CodeLine[];

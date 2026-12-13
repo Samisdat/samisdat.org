@@ -22,14 +22,14 @@ export const metal = css`
         repeating-linear-gradient(
             90deg,
             transparent 0 2px,
-            color-mix(in oklab, var(--color-surface-emphasis) 10%, transparent) 2px 3px
+            color-mix(in oklab, var(--card-metal-1) 10%, transparent) 2px 3px
         ),
         linear-gradient(
             115deg,
             var(--color-surface-raised) 0%,
-            var(--color-surface-muted) 25%,
-            var(--color-surface-subtle) 45%,
-            var(--color-surface-muted) 65%,
+            var(--card-metal-3) 25%,
+            var(--card-metal-2) 45%,
+            var(--card-metal-3) 65%,
             var(--color-surface-raised) 100%
         );
 
@@ -52,7 +52,7 @@ export const metal = css`
             var(--a),
             transparent calc(var(--h) - 69%),
             var(--color-ink-turquoise) calc(var(--h) - 33%),
-            var(--color-ink-amethyst) calc(var(--h) - 12%),
+            var(--card-foil-violet) calc(var(--h) - 12%),
             var(--color-ink-rose) calc(var(--h) + 9%),
             var(--color-ink-gold) calc(var(--h) + 30%),
             transparent calc(var(--h) + 69%)
@@ -80,11 +80,11 @@ export const metal = css`
             ),
             linear-gradient(
                 115deg,
-                var(--color-surface-emphasis) 0%,
-                var(--color-surface-muted) 28%,
-                var(--color-surface-emphasis) 48%,
-                var(--color-surface-subtle) 68%,
-                var(--color-surface-emphasis) 100%
+                var(--card-metal-1) 0%,
+                var(--card-metal-3) 28%,
+                var(--card-metal-1) 48%,
+                var(--card-metal-2) 68%,
+                var(--card-metal-1) 100%
             );
     `)}
 
@@ -102,7 +102,7 @@ export const metal = css`
             background-image: linear-gradient(
                 var(--a),
                 transparent calc(var(--c) - 18%),
-                var(--color-surface-emphasis) var(--c),
+                var(--card-metal-1) var(--c),
                 transparent calc(var(--c) + 18%)
             );
         }

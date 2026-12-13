@@ -154,3 +154,19 @@ export const DemoParallaxCirclesScroll = demos.DemoParallaxCirclesScroll;
 export const DemoParallaxHillsHybrid = demos.DemoParallaxHillsHybrid;
 export const DemoParallaxHillsScroll = demos.DemoParallaxHillsScroll;
 export const DemoParallaxScroll = demos.DemoParallaxScroll;
+
+// Color space demos: the comparison renders its box and stills on the server, three.js loads lazily
+// inside it once the demo is near the viewport (ADR 0030)
+export const GamutComparison = dynamic(() => import('@samisdat/ui-components/ColorSpace/GamutComparison'));
+export const HueSlice = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueSlice'));
+export const GradientCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientCompare'));
+export const GradientPaths = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientPaths'));
+export const GradientExplorer = dynamic(() => import('@samisdat/ui-components/ColorSpace/GradientExplorer'));
+export const RampCompare = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampCompare'));
+export const RampPairs = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampPairs'));
+export const HueLightness = dynamic(() => import('@samisdat/ui-components/ColorSpace/HueLightness'));
+// reads its last state from localStorage on the first render, so it renders on the client only
+export const NeutralAxis = dynamic(() => import('@samisdat/ui-components/ColorSpace/NeutralAxis'), { ssr: false });
+export const InkPlanner = dynamic(() => import('@samisdat/ui-components/ColorSpace/InkPlanner'), { ssr: false });
+export const RampBuilder = dynamic(() => import('@samisdat/ui-components/ColorSpace/RampBuilder'), { ssr: false });
+export const FillPlanner = dynamic(() => import('@samisdat/ui-components/ColorSpace/FillPlanner'), { ssr: false });

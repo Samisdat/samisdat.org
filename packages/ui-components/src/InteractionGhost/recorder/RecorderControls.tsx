@@ -37,7 +37,7 @@ export const Button = styled.button`
     }
 
     &:focus-visible {
-        outline: 2px solid var(--color-ink-sapphire);
+        outline: 2px solid var(--color-border-focus);
         outline-offset: 2px;
     }
 `;
@@ -63,7 +63,7 @@ const Fieldset = styled.fieldset`
     }
 
     & input:focus-visible {
-        outline: 2px solid var(--color-ink-sapphire);
+        outline: 2px solid var(--color-border-focus);
         outline-offset: 2px;
     }
 `;
@@ -85,11 +85,11 @@ export const ToleranceLabel = styled.label`
 
     & input {
         width: 10rem;
-        accent-color: var(--color-ink-sapphire);
+        accent-color: var(--color-link);
     }
 
     & input:focus-visible {
-        outline: 2px solid var(--color-ink-sapphire);
+        outline: 2px solid var(--color-border-focus);
         outline-offset: 2px;
     }
 `;
@@ -107,7 +107,7 @@ export const Code = styled.pre`
     border: 1px solid var(--color-border-default);
 
     &:focus-visible {
-        outline: 2px solid var(--color-ink-sapphire);
+        outline: 2px solid var(--color-border-focus);
         outline-offset: 2px;
     }
 `;
