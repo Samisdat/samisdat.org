@@ -10,36 +10,11 @@
         }
       }
     },
-    "emphasis": {
-      "$value": "{color.aubergine.950}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
     "raised": {
       "$value": "{color.plum.800}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "ink"
-        }
-      }
-    },
-    "subtle": {
-      "$value": "{color.aubergine.700}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "muted": {
-      "$value": "{color.aubergine.600}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only",
-          "exempt": "no text on this surface; border.* tokens now own all border and scroll-progress uses"
         }
       }
     }
@@ -88,28 +63,8 @@
     "turquoise": {
       "$value": "{color.turquoise.300}"
     },
-    "steel": {
-      "$value": "{color.cyan.400}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "exempt": "dropped by ADR 0032; kept until its consumers move to demo.* and link"
-        }
-      }
-    },
     "sapphire": {
       "$value": "{color.sapphire.400}"
-    },
-    "amethyst": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.779, 0.112, 275.1]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Chroma um 0,001 unter dem Briefing, damit der Wert in sRGB liegt. Vorher {color.purple.400}; nur Dark, die Primitive-Stufe bleibt für Light.",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "exempt": "dropped by ADR 0032; kept until its consumers move to demo.* and link"
-        }
-      }
     },
     "rose": {
       "$value": "{color.rose.300}"
@@ -172,26 +127,6 @@
       }
     }
   },
-  "nvim": {
-    "$type": "color",
-    "$description": "Eigene nvim-Füllungen (CursorLine, Visual). Getrennt von highlight/selection, weil nvim drei unterscheidbare Stufen braucht: Cursorzeile, Visual und invertierte Wort-Referenzen/Suche (text.default auf syntax.background). Beide Füllungen müssen auch auf surface.default (Sidebars, Floats, Picker) sichtbar bleiben, siehe scripts/lint-fill.ts.",
-    "cursorline": {
-      "$value": "{highlight}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    },
-    "visual": {
-      "$value": "{selection}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    }
-  },
   "diff": {
     "$type": "color",
     "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
@@ -216,28 +151,12 @@
           "textTier": "ink"
         }
       }
-    },
-    "change": {
-      "$value": "{surface.raised}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
     }
   },
   "syntax": {
     "$type": "color",
     "foreground": {
       "$value": "{text.default}"
-    },
-    "background": {
-      "$value": "{surface.default}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
     },
     "comment": {
       "$value": "{ink.lapis}",

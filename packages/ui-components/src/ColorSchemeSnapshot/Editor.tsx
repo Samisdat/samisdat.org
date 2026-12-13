@@ -165,7 +165,7 @@ export const SnapshotEditor: FC<BlockProps> = props => {
                     </Code>
                     <Status
                         style={{
-                            background: cs('surface.emphasis'),
+                            background: cs('surface.raised'),
                             color: cs('text.secondary'),
                             borderTop: `1px solid ${cs('border.default')}`,
                         }}

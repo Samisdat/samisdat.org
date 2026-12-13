@@ -10,36 +10,11 @@
         }
       }
     },
-    "emphasis": {
-      "$value": "{color.linen.600}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
     "raised": {
       "$value": "{color.linen.100}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "neutral-only"
-        }
-      }
-    },
-    "subtle": {
-      "$value": "{color.linen.400}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    },
-    "muted": {
-      "$value": "{color.linen.500}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only",
-          "exempt": "no text on this surface; border.* tokens now own all border and scroll-progress uses"
         }
       }
     }
@@ -88,14 +63,8 @@
     "turquoise": {
       "$value": "{color.teal.700}"
     },
-    "steel": {
-      "$value": "{color.cyan.700}"
-    },
     "sapphire": {
       "$value": "{color.blue.700}"
-    },
-    "amethyst": {
-      "$value": "{color.purple.700}"
     },
     "rose": {
       "$value": "{color.pink.700}"
@@ -125,7 +94,7 @@
   "border": {
     "$type": "color",
     "muted": {
-      "$value": "{surface.muted}"
+      "$value": "{color.linen.500}"
     },
     "default": {
       "$value": "{color.linen.800}"
@@ -155,26 +124,6 @@
       }
     }
   },
-  "nvim": {
-    "$type": "color",
-    "$description": "Nur für Mode-Parität: das nvim-Theme wird ausschließlich in Dark erzeugt. Light-Werte sind Aliase auf highlight/selection.",
-    "cursorline": {
-      "$value": "{highlight}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "ink"
-        }
-      }
-    },
-    "visual": {
-      "$value": "{selection}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
-    }
-  },
   "diff": {
     "$type": "color",
     "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
@@ -193,28 +142,12 @@
           "textTier": "neutral-only"
         }
       }
-    },
-    "change": {
-      "$value": "{color.blue.100}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "neutral-only"
-        }
-      }
     }
   },
   "syntax": {
     "$type": "color",
     "foreground": {
       "$value": "{text.default}"
-    },
-    "background": {
-      "$value": "{surface.raised}",
-      "$extensions": {
-        "org.samisdat.a11y": {
-          "textTier": "full"
-        }
-      }
     },
     "comment": {
       "$value": "{ink.lapis}",
@@ -231,7 +164,7 @@
       "$value": "{ink.jade}"
     },
     "string-special": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "number": {
       "$value": "{ink.copper}"
@@ -243,7 +176,7 @@
       "$value": "{ink.sapphire}"
     },
     "type": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "variable": {
       "$value": "{text.default}"
@@ -258,7 +191,7 @@
       "$value": "{ink.rose}"
     },
     "tag-attribute": {
-      "$value": "{ink.amethyst}"
+      "$value": "{ink.copper}"
     },
     "operator": {
       "$value": "{text.secondary}"
@@ -297,11 +230,11 @@
       "$description": "blue"
     },
     "ansi5": {
-      "$value": "{ink.amethyst}",
+      "$value": "{ink.rose}",
       "$description": "magenta"
     },
     "ansi6": {
-      "$value": "{ink.steel}",
+      "$value": "{ink.turquoise}",
       "$description": "cyan"
     },
     "ansi7": {

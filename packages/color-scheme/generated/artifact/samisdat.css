@@ -2,10 +2,7 @@
 /* Dark is the default; set data-theme="light" on <html> for light. */
 :root {
   --color-surface-default: oklch(22% 0.05 300);
-  --color-surface-emphasis: oklch(15% 0.05 300);
   --color-surface-raised: oklch(37% 0.05 300);
-  --color-surface-subtle: oklch(44% 0.05 300);
-  --color-surface-muted: oklch(57% 0.04 300);
   --color-text-default: oklch(86.7% 0.037 30);
   --color-text-emphasis: oklch(92% 0.037 30);
   --color-text-secondary: oklch(82.6% 0.037 30);
@@ -17,9 +14,7 @@
   --color-ink-gold: oklch(83.4% 0.171 95.3);
   --color-ink-jade: oklch(74.6% 0.221 140.2);
   --color-ink-turquoise: oklch(79.4% 0.1354 195);
-  --color-ink-steel: oklch(72% 0.114 200.89);
   --color-ink-sapphire: oklch(76.7% 0.1346 238.7);
-  --color-ink-amethyst: oklch(77.9% 0.112 275.1);
   --color-ink-rose: oklch(80.7% 0.171 325.1);
   --color-ink-lapis: oklch(83.8% 0.0808 276.8);
   --color-status-danger: oklch(68% 0.22 5.3);
@@ -33,13 +28,9 @@
   --color-border-focus: oklch(79.4% 0.1354 195);
   --color-selection: oklch(35% 0.12 260);
   --color-highlight: oklch(37% 0.05 300);
-  --color-nvim-cursorline: oklch(37% 0.05 300);
-  --color-nvim-visual: oklch(35% 0.12 260);
   --color-diff-add: oklch(33% 0.05 140);
   --color-diff-delete: oklch(33% 0.093 9);
-  --color-diff-change: oklch(37% 0.05 300);
   --color-syntax-foreground: oklch(86.7% 0.037 30);
-  --color-syntax-background: oklch(22% 0.05 300);
   --color-syntax-comment: oklch(83.8% 0.0808 276.8);
   --color-syntax-keyword: oklch(68% 0.22 5.3);
   --color-syntax-string: oklch(74.6% 0.221 140.2);
@@ -76,10 +67,7 @@
 
 :root[data-theme="light"] {
   --color-surface-default: oklch(93% 0.02 50);
-  --color-surface-emphasis: oklch(65% 0.026 50);
   --color-surface-raised: oklch(96.5% 0.01 50);
-  --color-surface-subtle: oklch(82% 0.028 50);
-  --color-surface-muted: oklch(74% 0.028 50);
   --color-text-default: oklch(22% 0.05 300);
   --color-text-emphasis: oklch(15% 0.05 300);
   --color-text-secondary: oklch(37% 0.06 300);
@@ -91,9 +79,7 @@
   --color-ink-gold: oklch(51.9% 0.108 77.2);
   --color-ink-jade: oklch(48.3% 0.131 150.1);
   --color-ink-turquoise: oklch(50.7% 0.085 193.7);
-  --color-ink-steel: oklch(46.4% 0.028 199.6);
   --color-ink-sapphire: oklch(49.2% 0.096 240.6);
-  --color-ink-amethyst: oklch(51.4% 0.155 299.1);
   --color-ink-rose: oklch(53% 0.245 326.9);
   --color-ink-lapis: oklch(49.4% 0.239 262.6);
   --color-status-danger: oklch(52% 0.197 32);
@@ -107,26 +93,22 @@
   --color-border-focus: oklch(50.7% 0.085 193.7);
   --color-selection: oklch(75.1% 0.164 307.17);
   --color-highlight: oklch(93% 0.032 263);
-  --color-nvim-cursorline: oklch(93% 0.032 263);
-  --color-nvim-visual: oklch(75.1% 0.164 307.17);
   --color-diff-add: oklch(94.66% 0.0422 155);
   --color-diff-delete: oklch(92.8% 0.0373 10);
-  --color-diff-change: oklch(94.52% 0.0259 265);
   --color-syntax-foreground: oklch(22% 0.05 300);
-  --color-syntax-background: oklch(96.5% 0.01 50);
   --color-syntax-comment: oklch(49.4% 0.239 262.6);
   --color-syntax-keyword: oklch(52% 0.197 32);
   --color-syntax-string: oklch(48.3% 0.131 150.1);
-  --color-syntax-string-special: oklch(46.4% 0.028 199.6);
+  --color-syntax-string-special: oklch(50.7% 0.085 193.7);
   --color-syntax-number: oklch(48% 0.05 76.4);
   --color-syntax-constant: oklch(48% 0.05 76.4);
   --color-syntax-function: oklch(49.2% 0.096 240.6);
-  --color-syntax-type: oklch(46.4% 0.028 199.6);
+  --color-syntax-type: oklch(50.7% 0.085 193.7);
   --color-syntax-variable: oklch(22% 0.05 300);
   --color-syntax-parameter: oklch(51.9% 0.108 77.2);
   --color-syntax-property: oklch(22% 0.05 300);
   --color-syntax-tag: oklch(53% 0.245 326.9);
-  --color-syntax-tag-attribute: oklch(51.4% 0.155 299.1);
+  --color-syntax-tag-attribute: oklch(48% 0.05 76.4);
   --color-syntax-operator: oklch(37% 0.06 300);
   --color-syntax-punctuation: oklch(37% 0.06 300);
   --color-syntax-diff-plus: oklch(48.3% 0.131 150.1);

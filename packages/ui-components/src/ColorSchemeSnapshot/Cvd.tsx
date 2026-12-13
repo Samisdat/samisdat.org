@@ -101,7 +101,7 @@ export const SnapshotCvd: FC<BlockProps> = props => {
                 }
             />
             <Scroll>
-                <Swatches style={{ background: cs('syntax.background'), padding: '0.75rem', borderRadius: 12 }}>
+                <Swatches style={{ background: cs('surface.default'), padding: '0.75rem', borderRadius: 12 }}>
                     {data.inks.map((ink, i) => (
                         <li key={ink}>
                             <i style={{ background: seen[i] }} />

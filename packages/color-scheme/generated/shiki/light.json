@@ -57,7 +57,7 @@
         "keyword.control.anchor.regexp"
       ],
       "settings": {
-        "foreground": "#475e5f"
+        "foreground": "#087473"
       }
     },
     {
@@ -102,7 +102,7 @@
         "meta.type.annotation entity.name.type"
       ],
       "settings": {
-        "foreground": "#475e5f"
+        "foreground": "#087473"
       }
     },
     {
@@ -153,7 +153,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#754db2"
+        "foreground": "#6e5a3d"
       }
     },
     {

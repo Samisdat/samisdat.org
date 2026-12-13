@@ -75,11 +75,7 @@ export default function pluginShiki(): Plugin {
                 };
             };
 
-            const knownIds = new Set([
-                'syntax.foreground',
-                'syntax.background',
-                ...captures.map(c => tokenIdOf(c.capture)),
-            ]);
+            const knownIds = new Set(['syntax.foreground', ...captures.map(c => tokenIdOf(c.capture))]);
 
             let cssTheme: Theme | undefined;
             for (const permutation of resolver.listPermutations?.() ?? []) {
@@ -111,10 +107,6 @@ export default function pluginShiki(): Plugin {
                 // first mode is enough for the CSS variable theme.
                 if (!cssTheme) {
                     cssTheme = build(id => `var(--color-${id.replaceAll('.', '-')})`, fontStyleOf);
-                    // Code blocks render on surface-default; syntax-background is kept
-                    // for VS Code / hex themes only.
-                    cssTheme.bg = 'var(--color-surface-default)';
-                    cssTheme.colors['editor.background'] = 'var(--color-surface-default)';
                 }
             }
 

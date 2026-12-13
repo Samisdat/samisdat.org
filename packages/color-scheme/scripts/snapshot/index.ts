@@ -43,21 +43,10 @@ const hex = (value: string): string => {
 
 const git = (args: string) => execSync(`git ${args}`, { encoding: 'utf8' }).trim();
 
-const INKS = ['ruby', 'copper', 'gold', 'jade', 'turquoise', 'steel', 'sapphire', 'amethyst', 'rose', 'lapis'].map(
-    n => `ink.${n}`
-);
-const SURFACES = [
-    'surface.default',
-    'surface.raised',
-    'surface.subtle',
-    'surface.muted',
-    'surface.emphasis',
-    'syntax.background',
-    'highlight',
-    'selection',
-];
-// Where ink text is allowed or used: page, raised (nav bar), code, editor fills.
-const INK_SURFACES = ['surface.default', 'surface.raised', 'syntax.background', 'highlight', 'selection'];
+const INKS = ['ruby', 'copper', 'gold', 'jade', 'turquoise', 'sapphire', 'rose', 'lapis'].map(n => `ink.${n}`);
+// The five surfaces of ADR 0032; every ink is gated on all of them (ruby exempt). highlight is raised.
+const SURFACES = ['surface.default', 'surface.raised', 'selection', 'diff.add', 'diff.delete'];
+const INK_SURFACES = SURFACES;
 const TEXTS = ['text.emphasis', 'text.default', 'text.secondary', 'text.subtle', 'text.muted'];
 const FOREGROUNDS = [...INKS, ...TEXTS];
 
@@ -104,7 +93,7 @@ function buildMode(mode: Mode): ModeSnapshot {
     // Code blocks on the site render on surface-default (see plugin-shiki); measure against that.
     const bg = colors['surface.default'];
     const legend = tokens
-        .filter(t => t.id.startsWith('syntax.') && t.id !== 'syntax.background')
+        .filter(t => t.id.startsWith('syntax.'))
         .map(t => {
             const w = wcag(t.hex, bg);
             return {
@@ -144,7 +133,8 @@ function buildMode(mode: Mode): ModeSnapshot {
 
     const fill = (token: string) => ({
         token,
-        toSyntax: Math.round(deltaE(colors[token], colors['syntax.background']) * 1000) / 1000,
+        // code sits on the page since ADR 0029, so the code ground is surface.default
+        toSyntax: Math.round(deltaE(colors[token], colors['surface.default']) * 1000) / 1000,
         toSurface: Math.round(deltaE(colors[token], colors['surface.default']) * 1000) / 1000,
     });
 

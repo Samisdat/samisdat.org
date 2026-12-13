@@ -95,8 +95,8 @@ export const MIN_TEXT = 4.5;
 // matrix, since every status pair would duplicate an ink pair.
 //
 // `syntax.*` (level 3) is checked separately: every foreground on
-// `syntax.background` (the code block) AND `surface.default` (inline code in
-// running text). `syntax.background` itself is the background, not a foreground.
+// `surface.default` (code sits on the page, ADR 0029) and on every `ink`-tier
+// surface (CursorLine, selection, diff lines).
 //
 // `border.strong` and `border.focus` are checked against `surface.default` with
 // min 3 (WCAG 1.4.11 non-text contrast). Checking against all surfaces is not
@@ -150,10 +150,9 @@ const pair = (mode: Mode, foreground: string, background: string): ContrastPair 
     min: MIN_TEXT,
 });
 
-export const SYNTAX_BACKGROUND = 'syntax.background';
-const SYNTAX_BASE_BACKGROUNDS = [SYNTAX_BACKGROUND, 'surface.default'];
+const SYNTAX_BASE_BACKGROUNDS = ['surface.default'];
 
-/** Syntax backdrops of a mode: code block, page, and every `ink`-tier surface. */
+/** Syntax backdrops of a mode: the page and every `ink`-tier surface. */
 export const syntaxBackgrounds = (mode: Mode): string[] => [
     ...SYNTAX_BASE_BACKGROUNDS,
     ...tokensOf(mode)
@@ -161,9 +160,9 @@ export const syntaxBackgrounds = (mode: Mode): string[] => [
         .map(t => t.id),
 ];
 
-/** `syntax.*` foregrounds of a mode (everything but `syntax.background`). */
+/** `syntax.*` foregrounds of a mode. */
 export const syntaxForegrounds = (mode: Mode): FlatToken[] =>
-    tokensOf(mode).filter(t => startsWith(t, 'syntax') && t.id !== SYNTAX_BACKGROUND && !t.exempt);
+    tokensOf(mode).filter(t => startsWith(t, 'syntax') && !t.exempt);
 
 /** Every syntax foreground on the code background and on the page. */
 export const syntaxPairs = (mode: Mode): ContrastPair[] =>

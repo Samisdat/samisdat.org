@@ -258,10 +258,7 @@ export interface Tokens {
   "color.lapis.900": Color;
   "color.lapis.950": Color;
   "surface.default": Color;
-  "surface.emphasis": Color;
   "surface.raised": Color;
-  "surface.subtle": Color;
-  "surface.muted": Color;
   "text.default": Color;
   "text.emphasis": Color;
   "text.secondary": Color;
@@ -273,9 +270,7 @@ export interface Tokens {
   "ink.gold": Color;
   "ink.jade": Color;
   "ink.turquoise": Color;
-  "ink.steel": Color;
   "ink.sapphire": Color;
-  "ink.amethyst": Color;
   "ink.rose": Color;
   "ink.lapis": Color;
   "status.danger": Color;
@@ -289,13 +284,9 @@ export interface Tokens {
   "border.focus": Color;
   "selection": Color;
   "highlight": Color;
-  "nvim.cursorline": Color;
-  "nvim.visual": Color;
   "diff.add": Color;
   "diff.delete": Color;
-  "diff.change": Color;
   "syntax.foreground": Color;
-  "syntax.background": Color;
   "syntax.comment": Color;
   "syntax.keyword": Color;
   "syntax.string": Color;

@@ -8,7 +8,6 @@ import {
     MIN_BORDER,
     MIN_TEXT,
     modes,
-    SYNTAX_BACKGROUND,
     syntaxBackgrounds,
     syntaxForegrounds,
     syntaxPairs,
@@ -97,19 +96,18 @@ describe.each(modes)('contrast matrix (%s)', mode => {
     });
 
     describe('syntax pairs', () => {
-        it('uses every syntax token except the background as foreground', () => {
+        it('uses every syntax token as foreground', () => {
             const fgs = syntaxForegrounds(mode).map(t => t.id);
 
             expect(fgs.length).toBeGreaterThan(0);
-            expect(fgs).not.toContain(SYNTAX_BACKGROUND);
             expect(fgs.every(id => id.startsWith('syntax.'))).toBe(true);
         });
 
-        it('checks against the code block, the page and the ink-tier surfaces', () => {
+        it('checks against the page and the ink-tier surfaces', () => {
             const backgrounds = syntaxBackgrounds(mode);
 
-            expect(backgrounds.slice(0, 2)).toEqual([SYNTAX_BACKGROUND, 'surface.default']);
-            for (const id of backgrounds.slice(2)) {
+            expect(backgrounds[0]).toBe('surface.default');
+            for (const id of backgrounds.slice(1)) {
                 expect(byId.get(id)?.textTier).toBe('ink');
             }
         });

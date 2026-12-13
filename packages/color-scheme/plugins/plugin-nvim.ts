@@ -16,8 +16,6 @@ const TERMINAL_ANSI_IDS = Array.from({ length: 16 }, (_, i) => `terminal.ansi${i
 // Base tokens for the tokyonight \`on_colors\` surfaces/text/status mapping.
 const BASE_IDS = [
     'syntax.foreground',
-    // still a token until the obsolete roles go; no longer drawn
-    'syntax.background',
     'surface.default',
     'surface.raised',
     'text.emphasis',

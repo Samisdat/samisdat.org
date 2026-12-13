@@ -106,7 +106,7 @@ const BadgeRoot = styled.span`
     padding: 0.15em 0.6em 0.15em 0.5em;
     border: 1px solid var(--status);
     border-radius: 999px;
-    background: var(--cs-surface-emphasis);
+    background: var(--cs-surface-default);
     color: var(--label);
     font-size: 0.75rem;
     font-weight: 600;

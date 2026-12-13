@@ -4,26 +4,17 @@
     "dark:ink.ruby/surface.raised": 3.3,
     "dark:ink.ruby/selection": 3.58,
     "dark:ink.ruby/highlight": 3.3,
-    "dark:ink.ruby/nvim.cursorline": 3.3,
-    "dark:ink.ruby/nvim.visual": 3.58,
     "dark:ink.ruby/diff.add": 3.73,
     "dark:ink.ruby/diff.delete": 3.97,
-    "dark:ink.ruby/diff.change": 3.3,
     "dark:syntax.keyword/surface.raised": 3.3,
     "dark:syntax.keyword/selection": 3.58,
     "dark:syntax.keyword/highlight": 3.3,
-    "dark:syntax.keyword/nvim.cursorline": 3.3,
-    "dark:syntax.keyword/nvim.visual": 3.58,
     "dark:syntax.keyword/diff.add": 3.73,
     "dark:syntax.keyword/diff.delete": 3.97,
-    "dark:syntax.keyword/diff.change": 3.3,
     "dark:syntax.diff-minus/surface.raised": 3.3,
     "dark:syntax.diff-minus/selection": 3.58,
     "dark:syntax.diff-minus/highlight": 3.3,
-    "dark:syntax.diff-minus/nvim.cursorline": 3.3,
-    "dark:syntax.diff-minus/nvim.visual": 3.58,
     "dark:syntax.diff-minus/diff.add": 3.73,
-    "dark:syntax.diff-minus/diff.delete": 3.97,
-    "dark:syntax.diff-minus/diff.change": 3.3
+    "dark:syntax.diff-minus/diff.delete": 3.97
   }
 }

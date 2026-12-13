@@ -9,7 +9,6 @@
 
 local t = {
   ["syntax.foreground"] = "#ebcbc5",
-  ["syntax.background"] = "#1e142e",
   ["surface.default"] = "#1e142e",
   ["surface.raised"] = "#443a56",
   ["text.emphasis"] = "#fcdcd6",
