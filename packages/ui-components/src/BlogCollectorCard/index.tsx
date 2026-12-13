@@ -2,7 +2,7 @@
 
 import { css } from '@linaria/core';
 import { styled } from '@linaria/react';
-import { aubergine } from '@samisdat/color-scheme/primitives';
+import { aubergine, purple } from '@samisdat/color-scheme/primitives';
 import { useParallax } from '@samisdat/tools';
 import { useRef, useState } from 'react';
 
@@ -33,6 +33,12 @@ const BlogCollectorCardStyling = styled.div`
     width: 100%;
     max-width: 15rem;
     container-type: inline-size;
+
+    /* Decorative metal and foil: neutral primitives, not roles (ADR 0032) */
+    --card-metal-1: ${aubergine[950]};
+    --card-metal-2: ${aubergine[700]};
+    --card-metal-3: ${aubergine[600]};
+    --card-foil-violet: ${purple[400]};
 
     ${light(lightPalette)}
 `;

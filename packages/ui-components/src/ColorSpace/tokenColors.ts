@@ -2,7 +2,7 @@ import type { Rgb } from './color/oklab';
 
 /** Line tokens of the 3D viewers: grey axis, ring/cube edges, marker. */
 const TOKENS = {
-    axis: '--color-ink-steel',
+    axis: '--color-border-strong',
     edge: '--color-border-default',
     marker: '--color-text-emphasis',
 } as const;

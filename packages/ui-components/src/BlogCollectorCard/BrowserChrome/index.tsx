@@ -27,7 +27,7 @@ export const BrowserChrome = styled.div`
         height: 100%;
         min-height: 0;
         border-radius: 0 0 1.4cqw 1.4cqw;
-        background: var(--color-surface-emphasis);
+        background: var(--card-metal-1);
         box-shadow: 0 0 0 0.3cqw var(--color-surface-raised);
         object-fit: cover;
         object-position: top center;

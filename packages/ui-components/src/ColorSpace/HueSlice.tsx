@@ -15,7 +15,7 @@ const Root = styled.figure`
         position: relative;
         block-size: clamp(280px, 46vh, 420px);
         border-radius: var(--border-radius-default, 16px);
-        background: var(--color-surface-emphasis);
+        background: var(--color-surface-raised);
         color: var(--color-text-emphasis);
         overflow: hidden;
     }

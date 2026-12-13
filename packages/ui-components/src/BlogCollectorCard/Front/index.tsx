@@ -15,10 +15,10 @@ const FrontInner = styled(Inner)`
         radial-gradient(60% 37.5% at 50% 32.5%, color-mix(in oklab, var(--hue) 35%, transparent), transparent),
         radial-gradient(
             120% 70% at 50% 25%,
-            color-mix(in oklab, var(--hue) 30%, var(--color-surface-subtle)),
+            color-mix(in oklab, var(--hue) 30%, var(--card-metal-2)),
             transparent 70%
         ),
-        var(--color-surface-emphasis);
+        var(--card-metal-1);
 
     ${light(`
         background:
@@ -28,7 +28,7 @@ const FrontInner = styled(Inner)`
                 color-mix(in oklab, var(--hue) 18%, var(--color-surface-raised)),
                 transparent 70%
             ),
-            var(--color-surface-emphasis);
+            var(--card-metal-1);
     `)}
 `;
 
