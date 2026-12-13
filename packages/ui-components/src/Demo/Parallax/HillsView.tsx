@@ -26,7 +26,7 @@ const Svg = styled.svg`
         stroke-miterlimit: 1.5;
         display: block;
         border-radius: 0.5rem;
-        border: 1px solid var(--color-surface-subtle);
+        border: 1px solid var(--color-border-default);
     }
 
     & .parallax {

@@ -1,35 +1,15 @@
 import { styled } from '@linaria/react';
-import { purple } from '@samisdat/color-scheme/primitives';
 import { FC, HTMLAttributes } from 'react';
 
+// Hue names onto the demo.* slots that carry that hue (ADR 0032)
 const demoBoxColors = {
-    red: {
-        background: 'var(--color-ink-ruby)',
-    },
-    blue: {
-        background: 'var(--color-ink-sapphire)',
-    },
-    yellow: {
-        background: 'var(--color-ink-gold)',
-    },
-    orange: {
-        background: 'var(--color-ink-copper)',
-    },
-    green: {
-        background: 'var(--color-ink-jade)',
-    },
-    teal: {
-        background: 'var(--color-ink-turquoise)',
-    },
-    purple: {
-        background: purple[600],
-    },
-    pink: {
-        background: 'var(--color-ink-rose)',
-    },
-    cyan: {
-        background: 'var(--color-ink-steel)',
-    },
+    red: { background: 'var(--color-demo-1)' },
+    green: { background: 'var(--color-demo-2)' },
+    blue: { background: 'var(--color-demo-3)' },
+    orange: { background: 'var(--color-demo-4)' },
+    cyan: { background: 'var(--color-demo-5)' },
+    pink: { background: 'var(--color-demo-6)' },
+    yellow: { background: 'var(--color-demo-7)' },
 };
 
 type DemoBoxColors = keyof typeof demoBoxColors;
@@ -44,7 +24,7 @@ const DemoBoxStyling = styled.div<{
     padding: 1rem;
     margin-bottom: 1rem;
     background: ${props => demoBoxColors[props.$color].background};
-    color: contrast-color(${props => demoBoxColors[props.$color].background});
+    color: var(--color-text-on-ink);
 `;
 
 export const DemoBox: FC<DemoBoxProps> = ({ color = 'blue', children, ...props }) => {

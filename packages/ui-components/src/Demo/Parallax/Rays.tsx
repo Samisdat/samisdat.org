@@ -26,11 +26,11 @@ const Styling = styled.div`
 
     & .map-bg,
     & .sky {
-        fill: var(--color-surface-emphasis);
+        fill: var(--color-surface-default);
     }
 
     & .ground {
-        fill: var(--color-surface-subtle);
+        fill: var(--color-border-muted);
     }
 
     & .horizon,
@@ -46,7 +46,7 @@ const Styling = styled.div`
 
     & .axis,
     & .cone {
-        stroke: var(--color-ink-turquoise);
+        stroke: var(--color-demo-5);
         stroke-dasharray: 5 5;
     }
 
@@ -55,14 +55,14 @@ const Styling = styled.div`
     }
 
     & .cone {
-        fill: var(--color-ink-turquoise);
+        fill: var(--color-demo-5);
         fill-opacity: 0.07;
         stroke-opacity: 0.5;
     }
 
     & .contour {
         fill: none;
-        stroke: var(--color-ink-amethyst);
+        stroke: var(--color-demo-6);
         stroke-opacity: 0.3;
     }
 
@@ -76,28 +76,28 @@ const Styling = styled.div`
     }
 
     & .train rect {
-        fill: var(--color-ink-turquoise);
+        fill: var(--color-demo-5);
     }
 
     & .train circle {
-        fill: var(--color-ink-gold);
+        fill: var(--color-demo-7);
     }
 
     & .k-tree .wedge,
     & .k-tree circle,
     & .crown {
-        fill: var(--color-ink-jade);
+        fill: var(--color-demo-2);
     }
 
     & .k-house .wedge,
     & .house-mark rect,
     & .wall {
-        fill: var(--color-ink-lapis);
+        fill: var(--color-demo-3);
     }
 
     & .k-hill .wedge,
     & .hill-mark {
-        fill: var(--color-ink-amethyst);
+        fill: var(--color-demo-6);
     }
 
     & .wedge {
@@ -110,32 +110,32 @@ const Styling = styled.div`
     }
 
     & .k-tree .ray {
-        stroke: var(--color-ink-jade);
+        stroke: var(--color-demo-2);
     }
 
     & .k-house .ray,
     & .house-mark line {
-        stroke: var(--color-ink-lapis);
+        stroke: var(--color-demo-3);
     }
 
     & .k-hill .ray {
-        stroke: var(--color-ink-amethyst);
+        stroke: var(--color-demo-6);
     }
 
     & .trunk {
-        fill: var(--color-ink-copper);
+        fill: var(--color-demo-4);
     }
 
     & .roof {
-        fill: var(--color-ink-steel);
+        fill: var(--color-demo-1);
     }
 
     & .opening {
-        fill: var(--color-surface-emphasis);
+        fill: var(--color-surface-default);
     }
 
     & .ridge {
-        fill: var(--color-ink-amethyst);
+        fill: var(--color-demo-6);
     }
 
     & .ridge.far {

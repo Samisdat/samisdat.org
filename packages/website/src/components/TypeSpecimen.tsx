@@ -36,7 +36,7 @@ const FontLine = styled.p`
 const token = (name: string): CSSProperties => ({ color: `var(--color-syntax-${name})` });
 
 const Ideas = styled.span`
-    color: var(--color-ink-rose);
+    color: var(--color-demo-6);
 `;
 
 /** The text block alone; it takes its fonts from the surrounding preset variables. */

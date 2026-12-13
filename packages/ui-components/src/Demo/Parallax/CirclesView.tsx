@@ -34,23 +34,23 @@ const Svg = styled.svg`
     }
 
     & circle.red {
-        fill: var(--color-ink-ruby);
+        fill: var(--color-demo-1);
     }
 
     & circle.blue {
-        fill: var(--color-ink-sapphire);
+        fill: var(--color-demo-3);
     }
 
     & circle.yellow {
-        fill: var(--color-ink-gold);
+        fill: var(--color-demo-7);
 
         [data-theme='light'] & {
-            fill: var(--color-ink-jade);
+            fill: var(--color-demo-2);
         }
 
         @media (prefers-color-scheme: light) {
             :root:not([data-theme]) & {
-                fill: var(--color-ink-jade);
+                fill: var(--color-demo-2);
             }
         }
     }

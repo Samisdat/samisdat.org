@@ -69,7 +69,7 @@ const Styling = styled.div`
     }
 
     & svg circle {
-        fill: var(--color-ink-ruby);
+        fill: var(--color-demo-1);
     }
 `;
 

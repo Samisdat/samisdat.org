@@ -6,7 +6,7 @@ import { config, DemoAnimationsCompareProps, SvgStyling } from './shared';
 
 const JsCssStyling = styled(SvgStyling)`
     & circle.jscss {
-        fill: var(--color-ink-sapphire);
+        fill: var(--color-demo-3);
         transform: translateX(calc(1px * var(--posX)));
     }
 `;

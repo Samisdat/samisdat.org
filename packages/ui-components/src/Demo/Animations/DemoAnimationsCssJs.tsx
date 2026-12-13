@@ -46,12 +46,12 @@ const ClockSvg = styled.svg`
     }
 
     & .secondHand {
-        fill: var(--color-ink-ruby);
+        fill: var(--color-demo-1);
         transform: rotate(calc(1deg * var(--second, 0)));
     }
 
     & .secondHandCover {
-        fill: var(--color-ink-ruby);
+        fill: var(--color-demo-1);
     }
 `;
 
