@@ -94,7 +94,7 @@ export const TEXT_MIN: Record<string, number> = {
     'text.muted': MIN_BORDER,
 };
 
-// `status.*`, `link`, `brand.*`, `demo.*`, `cursor` and `match*` alias inks and
+// `status.*`, `link`, `brand.*`, `control`, `demo.*`, `cursor` and `match*` alias inks and
 // are not checked twice. `border.focus` must show on every surface,
 // `border.strong` (control outlines) on the page and on raised (WCAG 1.4.11).
 const BORDER_SURFACES: Record<string, readonly string[]> = {

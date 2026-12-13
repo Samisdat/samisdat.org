@@ -329,5 +329,10 @@
       "colorSpace": "oklch",
       "components": [0.1, 0.03, 300]
     }
+  },
+  "control": {
+    "$type": "color",
+    "$value": "{ink.gold}",
+    "$description": "Bedienelemente der Demos (PlaybackControl), mit text.on-ink."
   }
 }

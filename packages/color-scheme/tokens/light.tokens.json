@@ -299,5 +299,10 @@
     "$type": "color",
     "$description": "Opaque; transparency is added where it is used (color-mix).",
     "$value": "{color.aubergine.950}"
+  },
+  "control": {
+    "$type": "color",
+    "$value": "{ink.rose}",
+    "$description": "Bedienelemente der Demos (PlaybackControl), mit text.on-ink. Rose statt Gold, weil Gold auf hellem Grund olivbraun wirkt."
   }
 }

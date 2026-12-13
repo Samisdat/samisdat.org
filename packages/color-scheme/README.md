@@ -9,7 +9,7 @@ Quelle der Wahrheit sind absolute OKLCH-Werte im W3C-DTCG-Format (`tokens/*.toke
 | Ebene          | Inhalt                                                                                                                                                                                                                       | Status                                                               |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | 1 · Wert       | Skalen `50–950` (50 = hell). Dark: `plum`, `ivory`, `ruby`, `copper`, `gold`, `jade`, `turquoise`, `sapphire`, `rose`, `lapis`. Light nutzt bis zu seinem Umbau noch die alten Skalen (`aubergine`, `linen`, `red` … `pink`) | vorhanden (`tokens/primitives.tokens.json`)                          |
-| 2 · Bedeutung  | Rollen nach ADR 0032: `surface`, `selection`, `diff`, `text`, `ink`, `status`, `border`, `link`, `brand`, `cursor`, `match`, `demo`, `shadow`                                                                                | vorhanden (`tokens/dark.tokens.json`, `tokens/light.tokens.json`)    |
+| 2 · Bedeutung  | Rollen nach ADR 0032: `surface`, `selection`, `diff`, `text`, `ink`, `status`, `border`, `link`, `brand`, `control`, `cursor`, `match`, `demo`, `shadow`                                                                     | vorhanden (`tokens/dark.tokens.json`, `tokens/light.tokens.json`)    |
 | 3 · Einsatzort | `syntax.*`, `terminal.*`                                                                                                                                                                                                     | vorhanden (in `tokens/dark.tokens.json`, `tokens/light.tokens.json`) |
 
 Ebene 1 wird nie zu einer CSS-Variable. Im Web gelangt sie als typisierter Import ins CSS:
@@ -63,7 +63,7 @@ Die Prüfmatrix wird aus den Token-Dateien abgeleitet (`src/contrast.ts`, Export
 - jedes `ink.*` und jedes `syntax.*` auf allen fünf Flächen ≥ 4,5
 - `text.on-ink` auf jedem `ink.*` ≥ 4,5 (Badges, invertierte Suche, Cursor-Zelle)
 - `border.focus` auf allen fünf Flächen ≥ 3, `border.strong` auf `surface.default` und `surface.raised` ≥ 3 (WCAG 1.4.11)
-- `status.*`, `link`, `brand.*`, `demo.*`, `cursor` und `match*` sind Aliase auf Inks und werden nicht doppelt geprüft
+- `status.*`, `link`, `brand.*`, `control`, `demo.*`, `cursor` und `match*` sind Aliase auf Inks und werden nicht doppelt geprüft
 - Tokens mit `$extensions["org.samisdat.a11y"].exempt` (Begründung als String) sind ausgenommen
 
 Pair-IDs haben die Form `dark:text.muted/surface.default`.

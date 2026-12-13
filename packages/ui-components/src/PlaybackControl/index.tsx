@@ -20,7 +20,7 @@ const Styling = styled.div`
     padding: 0.5rem 0.75rem;
     font-family: var(--font-code);
     font-weight: bold;
-    background-color: var(--color-brand-primary);
+    background-color: var(--color-control);
     color: var(--color-text-on-ink);
 
     /* Wraps the speed group below the buttons once it no longer fits */

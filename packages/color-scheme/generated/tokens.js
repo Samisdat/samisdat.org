@@ -323,6 +323,7 @@ export const PERMUTATIONS = {
     "demo.6":{"$type":"color","$value":{"colorSpace":"oklch","components":[0.807,0.171,325.1],"alpha":1}},
     "demo.7":{"$type":"color","$value":{"colorSpace":"oklch","components":[0.834,0.171,95.3],"alpha":1}},
     "shadow":{"$type":"color","$description":"Opaque; transparency is added where it is used (color-mix).","$value":{"colorSpace":"oklch","components":[0.1,0.03,300],"alpha":1}},
+    "control":{"$type":"color","$description":"Bedienelemente der Demos (PlaybackControl), mit text.on-ink.","$value":{"colorSpace":"oklch","components":[0.834,0.171,95.3],"alpha":1}},
   },
   "{\"mode\":\"light\"}": {
     "color.aubergine.50":{"$type":"color","$value":{"colorSpace":"oklch","components":[0.9745,0.0125,300],"alpha":1}},
@@ -645,6 +646,7 @@ export const PERMUTATIONS = {
     "demo.6":{"$type":"color","$value":{"colorSpace":"oklch","components":[0.53,0.245,326.9],"alpha":1}},
     "demo.7":{"$type":"color","$value":{"colorSpace":"oklch","components":[0.519,0.108,77.2],"alpha":1}},
     "shadow":{"$type":"color","$description":"Opaque; transparency is added where it is used (color-mix).","$value":{"colorSpace":"oklch","components":[0.15,0.05,300],"alpha":1}},
+    "control":{"$type":"color","$description":"Bedienelemente der Demos (PlaybackControl), mit text.on-ink. Rose statt Gold, weil Gold auf hellem Grund olivbraun wirkt.","$value":{"colorSpace":"oklch","components":[0.53,0.245,326.9],"alpha":1}},
   },
 };
 const INPUT_DEFAULTS = {"mode":"dark"};

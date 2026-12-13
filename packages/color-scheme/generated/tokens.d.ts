@@ -335,6 +335,7 @@ export interface Tokens {
   "demo.6": Color;
   "demo.7": Color;
   "shadow": Color;
+  "control": Color;
 }
 
 /** Produce a token set from a given input. */

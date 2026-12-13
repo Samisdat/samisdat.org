@@ -84,7 +84,7 @@ Sechs Farbtöne gibt das Terminal vor, dazu eine 7. Ink und die Kommentarfarbe.
 | Ink       | Syntax                              | weitere Rollen                                                            | Terminal |
 | --------- | ----------------------------------- | ------------------------------------------------------------------------- | -------- |
 | Rot       | keyword, diff-minus                 | `status.danger`, `brand.secondary` (Logo, aktive Navi, Anführungszeichen) | 1        |
-| Gelb      | parameter                           | `status.warning`, `match` (alle Suchtreffer)                              | 3        |
+| Gelb      | parameter                           | `status.warning`, `match` (alle Suchtreffer), `control`                   | 3        |
 | Grün      | string, number, constant, diff-plus | `status.success`                                                          | 2        |
 | Cyan      | type, string-special                | `link`, `brand.primary`, `border.focus`                                   | 6        |
 | Blau      | function                            | `status.info`, „geändert“ am Rand                                         | 4        |
@@ -111,8 +111,9 @@ Sechs Farbtöne gibt das Terminal vor, dazu eine 7. Ink und die Kommentarfarbe.
   Regenbogen-Klammern nutzen sie statt `ink.*`.
 - `shadow` ist eine deckende Farbe; die Transparenz kommt erst beim Einsatz
   dazu (`color-mix`).
-- Bedienelemente: PlaybackControl ist `brand.primary`, der InteractionGhost
-  `link`. Hover bekommt keine eigene Farbrolle, sondern eine stärkere
+- Bedienelemente: PlaybackControl ist `control` mit `text.on-ink`, in Dark
+  Gold, in Light Rose (Gold wirkt auf hellem Grund olivbraun); der
+  InteractionGhost ist `link`. Hover bekommt keine eigene Farbrolle, sondern eine stärkere
   Unterstreichung oder `text.emphasis`.
 - Terminal: `ansi0` ist `surface.raised`, `ansi7` `text.default`, `ansi8`
   `text.subtle`, `ansi15` `text.emphasis`. Die Brights 9 bis 14 sind eine

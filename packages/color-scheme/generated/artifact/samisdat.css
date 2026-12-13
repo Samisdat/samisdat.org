@@ -63,6 +63,7 @@
   --color-demo-6: oklch(80.7% 0.171 325.1);
   --color-demo-7: oklch(83.4% 0.171 95.3);
   --color-shadow: oklch(10% 0.03 300);
+  --color-control: oklch(83.4% 0.171 95.3);
 }
 
 :root[data-theme="light"] {
@@ -128,4 +129,5 @@
   --color-demo-6: oklch(53% 0.245 326.9);
   --color-demo-7: oklch(51.9% 0.108 77.2);
   --color-shadow: oklch(15% 0.05 300);
+  --color-control: oklch(53% 0.245 326.9);
 }

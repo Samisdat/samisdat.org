@@ -83,6 +83,7 @@ export const semantic = {
     "demo.6": "oklch(0.807 0.171 325.1)",
     "demo.7": "oklch(0.834 0.171 95.3)",
     "shadow": "oklch(0.1 0.03 300)",
+    "control": "oklch(0.834 0.171 95.3)",
   },
   light: {
     "surface.default": "oklch(0.93 0.02 50)",
@@ -163,6 +164,7 @@ export const semantic = {
     "demo.6": "oklch(0.53 0.245 326.9)",
     "demo.7": "oklch(0.519 0.108 77.2)",
     "shadow": "oklch(0.15 0.05 300)",
+    "control": "oklch(0.53 0.245 326.9)",
   },
 } as const;
 
