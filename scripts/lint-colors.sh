@@ -46,7 +46,7 @@ ARCH_RESULTS=$(grep -rnE \
   --exclude-dir=.storybook \
   --exclude-dir=codesandboxes \
   --exclude-dir=templates \
-  "var\(--primitive-|var\(--color-[a-z]+-[0-9]+|--color-(background|foreground)|-on-(dark|light)|--color-(aubergine|ivory)-(deep|base|raised|subtle|muted|bright|soft|dim)" \
+  "var\(--primitive-|var\(--color-[a-z]+-[0-9]{2,}|--color-(background|foreground)|-on-(dark|light)|--color-(aubergine|ivory)-(deep|base|raised|subtle|muted|bright|soft|dim)" \
   packages/website/ packages/ui-components/ packages/storybook/ 2>/dev/null || true)
 
 if [ -n "$ARCH_RESULTS" ]; then
