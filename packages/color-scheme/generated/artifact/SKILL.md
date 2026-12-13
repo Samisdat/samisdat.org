@@ -26,6 +26,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-text-secondary: oklch(82.6% 0.037 30);
   --color-text-subtle: oklch(73.8% 0.037 30);
   --color-text-muted: oklch(63.2% 0.037 30);
+  --color-text-on-ink: oklch(22% 0.05 300);
   --color-ink-ruby: oklch(68% 0.22 5.3);
   --color-ink-copper: oklch(77.6% 0.145 50.3);
   --color-ink-gold: oklch(83.4% 0.171 95.3);
@@ -40,6 +41,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-status-warning: oklch(77.6% 0.145 50.3);
   --color-status-success: oklch(74.6% 0.221 140.2);
   --color-status-info: oklch(76.7% 0.147 230.6);
+  --color-status-hint: oklch(83.8% 0.08 262.6);
   --color-border-muted: oklch(57% 0.04 300);
   --color-border-default: oklch(66.22% 0.05 300);
   --color-border-strong: oklch(63.2% 0.037 30);
@@ -70,6 +72,21 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-syntax-punctuation: oklch(82.6% 0.037 30);
   --color-syntax-diff-plus: oklch(74.6% 0.221 140.2);
   --color-syntax-diff-minus: oklch(68% 0.22 5.3);
+  --color-cursor: oklch(79.4% 0.139 185.4);
+  --color-cursor-text: oklch(22% 0.05 300);
+  --color-match: oklch(83.4% 0.171 95.3);
+  --color-match-current: oklch(68% 0.22 5.3);
+  --color-link: oklch(79.4% 0.139 185.4);
+  --color-brand-primary: oklch(79.4% 0.139 185.4);
+  --color-brand-secondary: oklch(68% 0.22 5.3);
+  --color-demo-1: oklch(68% 0.22 5.3);
+  --color-demo-2: oklch(74.6% 0.221 140.2);
+  --color-demo-3: oklch(76.7% 0.147 230.6);
+  --color-demo-4: oklch(77.6% 0.145 50.3);
+  --color-demo-5: oklch(79.4% 0.139 185.4);
+  --color-demo-6: oklch(80.7% 0.159 320.2);
+  --color-demo-7: oklch(83.4% 0.171 95.3);
+  --color-shadow: oklch(10% 0.03 300);
 }
 
 :root[data-theme="light"] {
@@ -83,6 +100,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-text-secondary: oklch(37% 0.06 300);
   --color-text-subtle: oklch(44% 0.05 300);
   --color-text-muted: oklch(44% 0.02 50);
+  --color-text-on-ink: oklch(93% 0.02 50);
   --color-ink-ruby: oklch(52% 0.197 32);
   --color-ink-copper: oklch(48% 0.05 76.4);
   --color-ink-gold: oklch(51.9% 0.108 77.2);
@@ -97,6 +115,7 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-status-warning: oklch(48% 0.05 76.4);
   --color-status-success: oklch(48.3% 0.131 150.1);
   --color-status-info: oklch(49.2% 0.096 240.6);
+  --color-status-hint: oklch(49.4% 0.239 262.6);
   --color-border-muted: oklch(74% 0.028 50);
   --color-border-default: oklch(44% 0.02 50);
   --color-border-strong: oklch(44% 0.05 300);
@@ -127,5 +146,20 @@ Generated – do not edit. Paste the CSS below into the artifact's `<style>` and
   --color-syntax-punctuation: oklch(37% 0.06 300);
   --color-syntax-diff-plus: oklch(48.3% 0.131 150.1);
   --color-syntax-diff-minus: oklch(52% 0.197 32);
+  --color-cursor: oklch(50.7% 0.085 193.7);
+  --color-cursor-text: oklch(93% 0.02 50);
+  --color-match: oklch(51.9% 0.108 77.2);
+  --color-match-current: oklch(52% 0.197 32);
+  --color-link: oklch(50.7% 0.085 193.7);
+  --color-brand-primary: oklch(50.7% 0.085 193.7);
+  --color-brand-secondary: oklch(52% 0.197 32);
+  --color-demo-1: oklch(52% 0.197 32);
+  --color-demo-2: oklch(48.3% 0.131 150.1);
+  --color-demo-3: oklch(49.2% 0.096 240.6);
+  --color-demo-4: oklch(48% 0.05 76.4);
+  --color-demo-5: oklch(50.7% 0.085 193.7);
+  --color-demo-6: oklch(53% 0.245 326.9);
+  --color-demo-7: oklch(51.9% 0.108 77.2);
+  --color-shadow: oklch(15% 0.05 300);
 }
 ```

@@ -60,6 +60,15 @@
     },
     "muted": {
       "$value": "{color.linen.800}"
+    },
+    "on-ink": {
+      "$value": "{surface.default}",
+      "$description": "Text on an ink fill; WCAG contrast is symmetric, so every ink that passes on surface.default carries it (ADR 0032).",
+      "$extensions": {
+        "org.samisdat.a11y": {
+          "exempt": "sits on inks, not on surfaces; its ink pairs join the matrix with the ADR 0032 contrast rework"
+        }
+      }
     }
   },
   "ink": {
@@ -108,6 +117,9 @@
     },
     "info": {
       "$value": "{ink.sapphire}"
+    },
+    "hint": {
+      "$value": "{ink.lapis}"
     }
   },
   "border": {
@@ -328,5 +340,66 @@
       "$value": "{surface.raised}",
       "$description": "bright white"
     }
+  },
+  "cursor": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.turquoise}"
+    },
+    "text": {
+      "$value": "{text.on-ink}"
+    }
+  },
+  "match": {
+    "$type": "color",
+    "$root": {
+      "$value": "{ink.gold}"
+    },
+    "current": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "link": {
+    "$type": "color",
+    "$value": "{ink.turquoise}"
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{ink.turquoise}"
+    },
+    "secondary": {
+      "$value": "{ink.ruby}"
+    }
+  },
+  "demo": {
+    "$type": "color",
+    "$description": "Fixed order across the seven inks, neighbours far apart in hue (ADR 0032).",
+    "1": {
+      "$value": "{ink.ruby}"
+    },
+    "2": {
+      "$value": "{ink.jade}"
+    },
+    "3": {
+      "$value": "{ink.sapphire}"
+    },
+    "4": {
+      "$value": "{ink.copper}"
+    },
+    "5": {
+      "$value": "{ink.turquoise}"
+    },
+    "6": {
+      "$value": "{ink.rose}"
+    },
+    "7": {
+      "$value": "{ink.gold}"
+    }
+  },
+  "shadow": {
+    "$type": "color",
+    "$description": "Opaque; transparency is added where it is used (color-mix).",
+    "$value": "{color.aubergine.950}"
   }
 }

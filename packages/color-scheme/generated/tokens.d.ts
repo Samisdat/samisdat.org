@@ -267,6 +267,7 @@ export interface Tokens {
   "text.secondary": Color;
   "text.subtle": Color;
   "text.muted": Color;
+  "text.on-ink": Color;
   "ink.ruby": Color;
   "ink.copper": Color;
   "ink.gold": Color;
@@ -281,6 +282,7 @@ export interface Tokens {
   "status.warning": Color;
   "status.success": Color;
   "status.info": Color;
+  "status.hint": Color;
   "border.muted": Color;
   "border.default": Color;
   "border.strong": Color;
@@ -327,6 +329,21 @@ export interface Tokens {
   "terminal.ansi13": Color;
   "terminal.ansi14": Color;
   "terminal.ansi15": Color;
+  "cursor": Color;
+  "cursor.text": Color;
+  "match": Color;
+  "match.current": Color;
+  "link": Color;
+  "brand.primary": Color;
+  "brand.secondary": Color;
+  "demo.1": Color;
+  "demo.2": Color;
+  "demo.3": Color;
+  "demo.4": Color;
+  "demo.5": Color;
+  "demo.6": Color;
+  "demo.7": Color;
+  "shadow": Color;
 }
 
 /** Produce a token set from a given input. */
