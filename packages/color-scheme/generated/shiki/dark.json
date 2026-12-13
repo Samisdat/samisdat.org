@@ -1,10 +1,10 @@
 {
   "name": "samisdat",
   "fg": "#ebcbc5",
-  "bg": "#0f051d",
+  "bg": "#1e142e",
   "colors": {
     "editor.foreground": "#ebcbc5",
-    "editor.background": "#0f051d"
+    "editor.background": "#1e142e"
   },
   "tokenColors": [
     {
@@ -13,7 +13,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#aecbff",
+        "foreground": "#bcc6ff",
         "fontStyle": "italic"
       }
     },
@@ -57,7 +57,7 @@
         "keyword.control.anchor.regexp"
       ],
       "settings": {
-        "foreground": "#2bbac2"
+        "foreground": "#25dab1"
       }
     },
     {
@@ -89,7 +89,7 @@
         "meta.definition.method entity.name.function"
       ],
       "settings": {
-        "foreground": "#24c3ff"
+        "foreground": "#54beff"
       }
     },
     {
@@ -102,7 +102,7 @@
         "meta.type.annotation entity.name.type"
       ],
       "settings": {
-        "foreground": "#2bbac2"
+        "foreground": "#25dab1"
       }
     },
     {
@@ -136,7 +136,7 @@
         "entity.name.tag.yaml"
       ],
       "settings": {
-        "foreground": "#07d8c8"
+        "foreground": "#ff985b"
       }
     },
     {
@@ -145,7 +145,7 @@
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "#ed9cff"
+        "foreground": "#f696fc"
       }
     },
     {
@@ -153,7 +153,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#a2b1ff"
+        "foreground": "#ff985b"
       }
     },
     {

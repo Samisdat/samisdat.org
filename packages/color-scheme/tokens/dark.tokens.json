@@ -3,7 +3,7 @@
   "surface": {
     "$type": "color",
     "default": {
-      "$value": "{color.aubergine.900}",
+      "$value": "{color.plum.950}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "full"
@@ -19,7 +19,7 @@
       }
     },
     "raised": {
-      "$value": "{color.aubergine.800}",
+      "$value": "{color.plum.800}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "ink"
@@ -74,66 +74,48 @@
   "ink": {
     "$type": "color",
     "ruby": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.68, 0.22, 5.3]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Chroma um 0,001 unter dem Briefing, damit der Wert in sRGB liegt. Vorher {color.red.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.ruby.500}"
     },
     "copper": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.776, 0.145, 50.3]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Chroma um 0,001 unter dem Briefing, damit der Wert in sRGB liegt. Vorher {color.orange.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.copper.400}"
     },
     "gold": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.834, 0.171, 95.3]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Vorher {color.yellow.300}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.gold.300}"
     },
     "jade": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.746, 0.221, 140.2]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Vorher {color.green.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.jade.400}"
     },
     "turquoise": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.794, 0.139, 185.4]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Vorher {color.teal.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.turquoise.300}"
     },
     "steel": {
-      "$value": "{color.cyan.400}"
+      "$value": "{color.cyan.400}",
+      "$extensions": {
+        "org.samisdat.a11y": {
+          "exempt": "dropped by ADR 0032; kept until its consumers move to demo.* and link"
+        }
+      }
     },
     "sapphire": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.767, 0.147, 230.6]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Vorher {color.blue.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.sapphire.400}"
     },
     "amethyst": {
       "$value": {
         "colorSpace": "oklch",
         "components": [0.779, 0.112, 275.1]
       },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Chroma um 0,001 unter dem Briefing, damit der Wert in sRGB liegt. Vorher {color.purple.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Chroma um 0,001 unter dem Briefing, damit der Wert in sRGB liegt. Vorher {color.purple.400}; nur Dark, die Primitive-Stufe bleibt für Light.",
+      "$extensions": {
+        "org.samisdat.a11y": {
+          "exempt": "dropped by ADR 0032; kept until its consumers move to demo.* and link"
+        }
+      }
     },
     "rose": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.807, 0.159, 320.2]
-      },
-      "$description": "45°-Palette: Farbtöne in 45°-Schritten, Anker Gelb bei 95°, maximale Chroma je L. Vorher {color.pink.400}; nur Dark, die Primitive-Stufe bleibt für Light."
+      "$value": "{color.rose.300}"
     },
     "lapis": {
-      "$value": "{color.periwinkle.300}"
+      "$value": "{color.lapis.300}"
     }
   },
   "status": {
@@ -142,7 +124,7 @@
       "$value": "{ink.ruby}"
     },
     "warning": {
-      "$value": "{ink.copper}"
+      "$value": "{ink.gold}"
     },
     "success": {
       "$value": "{ink.jade}"
@@ -157,10 +139,10 @@
   "border": {
     "$type": "color",
     "muted": {
-      "$value": "{surface.muted}"
+      "$value": "{color.plum.700}"
     },
     "default": {
-      "$value": "{color.aubergine.500}"
+      "$value": "{color.plum.600}"
     },
     "strong": {
       "$value": "{color.ivory.500}"
@@ -171,7 +153,10 @@
   },
   "selection": {
     "$type": "color",
-    "$value": "{color.aubergine.800}",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [0.35, 0.12, 260]
+    },
     "$extensions": {
       "org.samisdat.a11y": {
         "textTier": "ink"
@@ -180,7 +165,7 @@
   },
   "highlight": {
     "$type": "color",
-    "$value": "{color.aubergine.800}",
+    "$value": "{surface.raised}",
     "$extensions": {
       "org.samisdat.a11y": {
         "textTier": "ink"
@@ -191,7 +176,7 @@
     "$type": "color",
     "$description": "Eigene nvim-Füllungen (CursorLine, Visual). Getrennt von highlight/selection, weil nvim drei unterscheidbare Stufen braucht: Cursorzeile, Visual und invertierte Wort-Referenzen/Suche (text.default auf syntax.background). Beide Füllungen müssen auch auf surface.default (Sidebars, Floats, Picker) sichtbar bleiben, siehe scripts/lint-fill.ts.",
     "cursorline": {
-      "$value": "{color.blue.900}",
+      "$value": "{highlight}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "ink"
@@ -199,7 +184,7 @@
       }
     },
     "visual": {
-      "$value": "{color.purple.900}",
+      "$value": "{selection}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "ink"
@@ -211,26 +196,32 @@
     "$type": "color",
     "$description": "Opake nvim-Diff-Hintergründe (DiffAdd/DiffDelete, DiffChange/DiffText), ersetzen tokyonights alpha-blendete Defaults. textTier neutral-only wie selection/highlight.",
     "add": {
-      "$value": "{color.green.800}",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.05, 140]
+      },
       "$extensions": {
         "org.samisdat.a11y": {
-          "textTier": "neutral-only"
+          "textTier": "ink"
         }
       }
     },
     "delete": {
-      "$value": "{color.red.800}",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.33, 0.093, 9]
+      },
       "$extensions": {
         "org.samisdat.a11y": {
-          "textTier": "neutral-only"
+          "textTier": "ink"
         }
       }
     },
     "change": {
-      "$value": "{color.blue.800}",
+      "$value": "{surface.raised}",
       "$extensions": {
         "org.samisdat.a11y": {
-          "textTier": "neutral-only"
+          "textTier": "ink"
         }
       }
     }
@@ -241,7 +232,7 @@
       "$value": "{text.default}"
     },
     "background": {
-      "$value": "{surface.emphasis}",
+      "$value": "{surface.default}",
       "$extensions": {
         "org.samisdat.a11y": {
           "textTier": "full"
@@ -263,7 +254,7 @@
       "$value": "{ink.jade}"
     },
     "string-special": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "number": {
       "$value": "{ink.jade}"
@@ -275,7 +266,7 @@
       "$value": "{ink.sapphire}"
     },
     "type": {
-      "$value": "{ink.steel}"
+      "$value": "{ink.turquoise}"
     },
     "variable": {
       "$value": "{text.default}"
@@ -284,13 +275,13 @@
       "$value": "{ink.gold}"
     },
     "property": {
-      "$value": "{ink.turquoise}"
+      "$value": "{ink.copper}"
     },
     "tag": {
       "$value": "{ink.rose}"
     },
     "tag-attribute": {
-      "$value": "{ink.amethyst}"
+      "$value": "{ink.copper}"
     },
     "operator": {
       "$value": "{text.secondary}"
@@ -309,7 +300,7 @@
     "$type": "color",
     "$description": "ANSI-Palette (0-7 normal, 8-15 bright), geteilt für zsh/herdr/nvim (ADR 0019). Aliase auf bestehende Ebene-2-Werte, keine neuen Primitiven. black/white folgen dem jeweils dunkelsten/hellsten Neutralton des Modes (surface im Dark Mode, text im Light Mode); bright-Varianten der Bunttöne nutzen, wo verfügbar, einen zweiten Ink-Ton derselben Farbfamilie, sonst denselben Ton wie normal.",
     "ansi0": {
-      "$value": "{surface.emphasis}",
+      "$value": "{surface.raised}",
       "$description": "black"
     },
     "ansi1": {
@@ -329,11 +320,11 @@
       "$description": "blue"
     },
     "ansi5": {
-      "$value": "{ink.amethyst}",
+      "$value": "{ink.rose}",
       "$description": "magenta"
     },
     "ansi6": {
-      "$value": "{ink.steel}",
+      "$value": "{ink.turquoise}",
       "$description": "cyan"
     },
     "ansi7": {
@@ -341,32 +332,50 @@
       "$description": "white"
     },
     "ansi8": {
-      "$value": "{surface.muted}",
+      "$value": "{text.subtle}",
       "$description": "bright black (muted/dim foreground used by many TUI tools, e.g. shell completion descriptions; needs real contrast against background, not a near-identical surface tone)"
     },
     "ansi9": {
-      "$value": "{ink.copper}",
-      "$description": "bright red"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.75, 0.1589, 5.3]
+      },
+      "$description": "Bright red: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi10": {
-      "$value": "{ink.jade}",
-      "$description": "bright green (keine zweite Grün-Ink verfügbar, identisch mit ansi2)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.83, 0.221, 140.2]
+      },
+      "$description": "Bright green: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi11": {
-      "$value": "{ink.gold}",
-      "$description": "bright yellow (keine zweite Gelb-Ink verfügbar, identisch mit ansi3)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.1687, 95.3]
+      },
+      "$description": "Bright yellow: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi12": {
-      "$value": "{ink.sapphire}",
-      "$description": "bright blue (keine zweite Blau-Ink verfügbar, identisch mit ansi4)"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.83, 0.0959, 238.7]
+      },
+      "$description": "Bright blue: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi13": {
-      "$value": "{ink.rose}",
-      "$description": "bright magenta"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.094, 325.1]
+      },
+      "$description": "Bright magenta: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi14": {
-      "$value": "{ink.turquoise}",
-      "$description": "bright cyan"
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.895, 0.148, 172]
+      },
+      "$description": "Bright cyan: one step lighter than its ink at the ink's full chroma capped to sRGB, off the ramp (ADR 0032)."
     },
     "ansi15": {
       "$value": "{text.emphasis}",
