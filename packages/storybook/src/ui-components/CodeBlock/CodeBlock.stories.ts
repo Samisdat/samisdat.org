@@ -40,7 +40,7 @@ export const Css: Story = {
 }
 
 .demo-canvas {
-  border: var(--border-width-default) solid var(--color-surface-muted);
+  border: var(--border-width-default) solid var(--color-border-muted);
   border-radius: var(--border-radius-none);
   background-image: conic-gradient(
     #d4d4d4 25%,
