@@ -11,13 +11,5 @@ import type { Mode } from '../src/contrast';
 export const MIN_INK_DELTA_E: Record<Mode, number> = { dark: 0.08, light: 0.05 };
 export const MIN_CVD_DELTA_E: Record<Mode, number> = { dark: 0.04, light: 0.02 };
 
-/**
- * Fill distinguishability (ΔE OK to `surface.default`).
- * Light `highlight` is lighter than the other fills: it carries `textTier: ink`
- * (every ink >= 4.5:1), and a fill that light cannot get further from the grounds
- * than ~0.05 (gate 0.045). `selection` stays strong, it is transient.
- */
-export const MIN_FILL_DELTA_E: Record<Mode, { highlight: number; selection: number }> = {
-    dark: { highlight: 0.1, selection: 0.1 },
-    light: { highlight: 0.045, selection: 0.1 },
-};
+/** Fill distinguishability (ADR 0032): ΔE OK of each fill to the page, to raised and between fills. */
+export const MIN_FILL_DELTA_E = { ground: 0.1, raised: 0.08, between: 0.08 };
