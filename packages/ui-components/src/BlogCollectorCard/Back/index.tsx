@@ -60,7 +60,7 @@ const Chips = styled.ul`
     li {
         padding: 1.6cqw 2.8cqw;
         border: 0.4cqw solid var(--hue);
-        border-radius: 0.8cqw;
+        border-radius: 0.8cqw; /* cqw: scales with the flip-card container, not a fixed token */
         font-size: 4cqw;
         font-weight: 600;
         line-height: 1;

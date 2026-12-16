@@ -15,7 +15,7 @@ const SegmentedRoot = styled.fieldset`
     margin: 0;
     padding: 0;
     border: 1px solid var(--cs-border-muted, var(--color-border-muted));
-    border-radius: 999px;
+    border-radius: var(--radius-md);
     min-inline-size: 0;
 
     /* One row, never wraps: overflow scrolls inside the pill. Padding leaves room for the focus ring. */
@@ -84,7 +84,9 @@ const SegmentedRoot = styled.fieldset`
         align-items: center;
         justify-content: center;
         padding: 0.25rem 0.7rem;
-        border-radius: 999px;
+
+        /* Concentric with the pill: --radius-md minus the scroller's 3px padding. */
+        border-radius: calc(var(--radius-md) - 3px);
         font-size: 0.8125rem;
         font-weight: 600;
         color: var(--cs-text-secondary, var(--color-text-secondary));

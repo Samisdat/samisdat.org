@@ -28,7 +28,7 @@ export const Block = styled.div`
     }
 
     .v {
-        border-radius: 2px;
+        border-radius: 2px; /* animated formula glyph box, scaled to the SMIL demo geometry, not UI chrome */
     }
 
     .v-t {

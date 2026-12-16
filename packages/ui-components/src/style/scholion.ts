@@ -19,7 +19,7 @@ export const scholionStyles = `
     text-decoration: none;
     /* box-shadow rule (not text-decoration) to match .ref-target's inset underline; inline-block keeps the padded chip from fragmenting across line breaks */
     box-shadow: 0 1.5px 0 0 color-mix(in srgb, currentColor 55%, transparent);
-    border-radius: 2px;
+    border-radius: 2px; /* inline text chip: smaller than --radius-sm so it doesn't clip ascenders/descenders */
     padding: 0.05em 0.1em;
     scroll-margin: 35vh 2rem;
     transition: background-color 0.12s ease;
@@ -48,7 +48,7 @@ export const scholionStyles = `
     font-family: var(--font-code, monospace);
     /* The inner <code> already scales to 0.92em; shrinking here too would compound */
     font-size: 1em;
-    border-radius: 2px;
+    border-radius: 2px; /* inline text chip: smaller than --radius-sm so it doesn't clip ascenders/descenders */
     padding: 0.05em 0.2em;
     color: var(--color-ink-turquoise);
     box-shadow: inset 0 -1.5px 0 color-mix(in srgb, currentColor 55%, transparent);
@@ -64,7 +64,7 @@ export const scholionStyles = `
 
   /* ── B: explanation paragraph ────────────────────────────────────────── */
   [data-explains] {
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     scroll-margin: 30vh 0;
     outline: none;
   }
@@ -136,7 +136,7 @@ export const scholionStyles = `
     margin-inline: auto;
     width: min(39.5rem, calc(100vw - 24px));
     border: 1.5px dashed currentColor;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 0.45rem 0 0.55rem;
     text-align: left;
     cursor: pointer;
@@ -201,7 +201,7 @@ export const scholionStyles = `
   }
 
   .scholion-peek__token {
-    border-radius: 3px;
+    border-radius: 3px; /* inline token chip, smaller than --radius-sm, same family as .ref-target */
     background: color-mix(in srgb, currentColor 22%, transparent);
   }
 
@@ -212,7 +212,7 @@ export const scholionStyles = `
     order: 1;
     align-self: center;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--color-text-default);
     color: var(--color-surface-default);
     font: 600 0.9rem / 1 inherit;

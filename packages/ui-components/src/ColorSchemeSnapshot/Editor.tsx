@@ -11,7 +11,7 @@ const Window = styled.div`
     display: grid;
     grid-template-columns: 11rem 1fr;
     border: 1px solid var(--cs-border-default);
-    border-radius: 12px;
+    border-radius: 12px; /* snapshot frame chrome radius, consistent across Panel/Figure/Editor, not on the sm/md/full scale */
     overflow: hidden;
     font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.8125rem;

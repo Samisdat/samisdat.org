@@ -20,7 +20,7 @@ const List = styled.ul`
         padding: 0.6rem 0.75rem;
         border: 1px solid var(--cs-border-default);
         border-left-width: 4px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         font-size: 0.875rem;
     }
 

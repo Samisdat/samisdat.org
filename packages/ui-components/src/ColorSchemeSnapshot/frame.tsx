@@ -43,7 +43,7 @@ const tokenVars = (m: ModeSnapshot): CSSProperties =>
 const Figure = styled.figure`
     margin: 2rem 0;
     border: 1px solid var(--color-border-default);
-    border-radius: 12px;
+    border-radius: 12px; /* snapshot frame chrome radius, consistent across Panel/Figure/Editor, not on the sm/md/full scale */
     overflow: hidden;
     background: var(--color-surface-default);
 `;
@@ -76,7 +76,7 @@ const Switch = styled.fieldset`
     margin: 0;
     padding: 2px;
     border: 1px solid var(--color-border-default);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     min-inline-size: 0;
 
     legend {
@@ -102,7 +102,7 @@ const Switch = styled.fieldset`
     span {
         display: block;
         padding: 0.2rem 0.75rem;
-        border-radius: 999px;
+        border-radius: var(--radius-full);
         font-weight: 600;
         color: var(--color-text-secondary);
     }

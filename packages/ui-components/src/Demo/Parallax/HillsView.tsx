@@ -25,7 +25,7 @@ const Svg = styled.svg`
         stroke-linejoin: round;
         stroke-miterlimit: 1.5;
         display: block;
-        border-radius: 0.5rem;
+        border-radius: var(--radius-md);
         border: 1px solid var(--color-surface-subtle);
     }
 

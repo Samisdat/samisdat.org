@@ -12,13 +12,13 @@ const Styling = styled.input`
     &::-webkit-slider-runnable-track {
         height: 2px;
         background: var(--color-surface-default);
-        border-radius: 1px;
+        border-radius: var(--radius-full);
     }
 
     &::-moz-range-track {
         height: 2px;
         background: var(--color-surface-default);
-        border-radius: 1px;
+        border-radius: var(--radius-full);
     }
 
     /* ---- Thumb ---- */
@@ -26,7 +26,7 @@ const Styling = styled.input`
         appearance: none;
         width: 10px;
         height: 10px;
-        border-radius: 50%;
+        border-radius: var(--radius-full);
         background: var(--color-surface-default);
         margin-top: -4px;
     }
@@ -35,7 +35,7 @@ const Styling = styled.input`
         width: 10px;
         height: 10px;
         border: none;
-        border-radius: 50%;
+        border-radius: var(--radius-full);
         background: var(--color-surface-default);
     }
 

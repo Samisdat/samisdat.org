@@ -16,7 +16,7 @@ const Grid = styled.div`
 
 const Cell = styled.div`
     min-height: 2.6rem;
-    border-radius: 6px;
+    border-radius: 6px; /* swatch grid cell corner, independent of card/chip scale */
     padding: 0.2rem 0.3rem;
     display: flex;
     align-items: flex-end;

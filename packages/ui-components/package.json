@@ -57,6 +57,10 @@
       "types": "./src/tokens/themes.ts",
       "import": "./src/tokens/themes.ts"
     },
+    "./tokens/border": {
+      "types": "./src/tokens/border.ts",
+      "import": "./src/tokens/border.ts"
+    },
     "./tokens/space": {
       "types": "./src/tokens/space/index.ts",
       "import": "./src/tokens/space/index.ts"

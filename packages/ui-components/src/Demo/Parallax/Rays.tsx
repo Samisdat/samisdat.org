@@ -21,7 +21,7 @@ const Styling = styled.div`
         display: block;
         width: 100%;
         height: auto;
-        border-radius: 0.5rem;
+        border-radius: var(--radius-md);
     }
 
     & .map-bg,
