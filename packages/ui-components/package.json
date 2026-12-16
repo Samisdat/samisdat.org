@@ -63,7 +63,7 @@
     }
   },
   "dependencies": {
-    "@babel/runtime": "^8.1.4",
+    "@babel/runtime": "^8.1.5",
     "@fortawesome/fontawesome-svg-core": "catalog:",
     "@fortawesome/free-regular-svg-icons": "catalog:",
     "@fortawesome/free-solid-svg-icons": "catalog:",

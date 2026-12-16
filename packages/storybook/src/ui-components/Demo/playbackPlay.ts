@@ -1,11 +1,11 @@
 import { expect, fireEvent, userEvent, waitFor } from 'storybook/test';
 
-import type { PlayFunctionContext } from 'storybook/internal/csf';
+import type { StoryContext } from '@storybook/react';
 
 // Many story pages run side by side in one headless browser; state updates can lag behind the default 1s.
 const PATIENT = { timeout: 5000 };
 
-const speedLabel = (canvas: PlayFunctionContext['canvas']) => canvas.getByText(/Speed \(/).textContent;
+const speedLabel = (canvas: StoryContext['canvas']) => canvas.getByText(/Speed \(/).textContent;
 
 /**
  * Shared play function for demos that render a PlaybackControl: autoplay in view, pause/play
@@ -14,7 +14,7 @@ const speedLabel = (canvas: PlayFunctionContext['canvas']) => canvas.getByText(/
  */
 export const exercisePlayback =
     ({ resetsSpeed = true } = {}) =>
-    async ({ canvas, step }: Pick<PlayFunctionContext, 'canvas' | 'step'>) => {
+    async ({ canvas, step }: Pick<StoryContext, 'canvas' | 'step'>) => {
         const toggleButton = (name: RegExp) => canvas.findByRole('button', { name }, PATIENT);
 
         await step('Autoplay', async () => {
