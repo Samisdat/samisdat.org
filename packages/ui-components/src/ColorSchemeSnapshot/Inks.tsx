@@ -65,6 +65,7 @@ const Bar = styled.div`
     bottom: 0;
     width: min(2.4rem, 64%);
     transform: translateX(-50%);
+
     /* Shares the --radius-md corner with the segmented control and code card; the baseline edge stays sharp with --radius-sm. */
     border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-sm);
     transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);

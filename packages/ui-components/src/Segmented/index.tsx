@@ -84,6 +84,7 @@ const SegmentedRoot = styled.fieldset`
         align-items: center;
         justify-content: center;
         padding: 0.25rem 0.7rem;
+
         /* Concentric with the pill: --radius-md minus the scroller's 3px padding. */
         border-radius: calc(var(--radius-md) - 3px);
         font-size: 0.8125rem;
