@@ -75,19 +75,19 @@ name = "osv-scanner"
 # qlty installs with npm, which cannot resolve "catalog:".
 [[plugin]]
 name = "prettier"
-version = "3.9.10"
+version = "3.10.2"
 extra_packages = ["prettier-plugin-organize-imports@4.3.0", "prettier-plugin-multiline-arrays@4.1.11"]
 prefix = "packages/panorama"
 
 [[plugin]]
 name = "prettier"
-version = "3.9.10"
+version = "3.10.2"
 extra_packages = ["prettier-plugin-organize-imports@4.3.0", "prettier-plugin-multiline-arrays@4.1.11"]
 prefix = "packages/website"
 
 [[plugin]]
 name = "prettier"
-version = "3.9.10"
+version = "3.10.2"
 extra_packages = ["prettier-plugin-organize-imports@4.3.0", "prettier-plugin-multiline-arrays@4.1.11"]
 prefix = "packages/ui-components"
 
