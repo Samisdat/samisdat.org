@@ -44,7 +44,7 @@ const Styling = styled.div`
 
     & svg {
         display: block;
-        border-radius: 0.5rem;
+        border-radius: var(--radius-md);
         border: 1px solid var(--color-border-default);
         background-color: var(--color-surface-raised);
     }

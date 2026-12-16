@@ -9,7 +9,7 @@ const duration = 0.7;
 const MiniPanoWrapper = styled.div`
     background: var(--color-text-muted);
     padding: 1px;
-    border-radius: 1rem;
+    border-radius: 1rem; /* theme-switcher preview chrome, larger than --radius-md by design */
     height: var(--typo-h5-size);
 
     @media (max-width: ${breakpoints.narrow}) {
@@ -34,7 +34,7 @@ const MiniPanoWrapper = styled.div`
 `;
 
 const MiniPanoSvg = styled.svg`
-    border-radius: 1rem;
+    border-radius: 1rem; /* theme-switcher preview chrome, larger than --radius-md by design */
 
     --end: 122px; /* funny -> even this is px, it is rendered as viewBox units */
 

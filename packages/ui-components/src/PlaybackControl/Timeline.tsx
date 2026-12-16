@@ -64,7 +64,7 @@ const Bar = styled.span`
     height: 6px;
     margin-top: -3px;
     background: currentColor;
-    border-radius: 3px;
+    border-radius: var(--radius-full);
     opacity: 0.55;
 `;
 

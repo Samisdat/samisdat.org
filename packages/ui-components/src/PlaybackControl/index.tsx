@@ -16,7 +16,7 @@ const Icon = styled.span`
 
 const Styling = styled.div`
     border: 1px solid var(--color-border-default);
-    border-radius: 0.75rem;
+    border-radius: 0.75rem; /* player frame chrome, same family as ColorSchemeSnapshot panels */
     padding: 0.5rem 0.75rem;
     font-family: var(--font-code);
     font-weight: bold;

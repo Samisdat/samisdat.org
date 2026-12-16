@@ -94,7 +94,7 @@ export const Scroll = styled.div`
 
 export const Panel = styled.div`
     border: 1px solid var(--cs-border-default);
-    border-radius: 12px;
+    border-radius: 12px; /* snapshot frame chrome radius, consistent across Panel/Figure/Editor, not on the sm/md/full scale */
     padding: 0.75rem;
     transition: background-color 0.3s;
 `;
@@ -105,7 +105,7 @@ const BadgeRoot = styled.span`
     gap: 0.4em;
     padding: 0.15em 0.6em 0.15em 0.5em;
     border: 1px solid var(--status);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--cs-surface-emphasis);
     color: var(--label);
     font-size: 0.75rem;
@@ -117,7 +117,7 @@ const BadgeRoot = styled.span`
         content: '';
         width: 0.5em;
         height: 0.5em;
-        border-radius: 50%;
+        border-radius: var(--radius-full);
         background: var(--status);
     }
 `;

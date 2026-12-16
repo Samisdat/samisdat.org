@@ -66,7 +66,7 @@ const Face = styled.div`
     grid-template-rows: minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
     backface-visibility: hidden;
-    border-radius: 5cqw;
+    border-radius: 5cqw; /* cqw: scales with the flip-card container, not a fixed token */
     padding: 3.2cqw;
     overflow: hidden;
     box-shadow:
@@ -90,7 +90,7 @@ const FlipCard = styled.button`
     border: 0;
     background: none;
     cursor: pointer;
-    border-radius: 5cqw;
+    border-radius: 5cqw; /* cqw: scales with the flip-card container, not a fixed token */
     color: inherit;
     font: inherit;
 

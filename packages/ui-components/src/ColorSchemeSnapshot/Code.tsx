@@ -14,7 +14,7 @@ type CodeData = ReturnType<typeof useSnapshot>['m']['code'];
 export const Pre = styled.pre`
     margin: 0;
     padding: 1rem 0;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     overflow-x: auto;
     font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.8125rem;
@@ -78,7 +78,7 @@ const Legend = styled.table`
         width: 0.8rem;
         height: 0.8rem;
         margin-right: 0.5rem;
-        border-radius: 3px;
+        border-radius: 3px; /* not on scale: swatch dot corner, smaller than --radius-sm to read as a chip at 0.8rem size */
         vertical-align: -1px;
         border: 1px solid var(--cs-border-default);
     }

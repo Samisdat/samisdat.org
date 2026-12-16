@@ -24,7 +24,7 @@ const Table = styled.table`
 
     td {
         border: 1px solid var(--cs-border-default);
-        border-radius: 9px;
+        border-radius: 9px; /* matrix cell corner, independent of card/chip scale */
         padding: 0.5rem 0.55rem 0.55rem;
         vertical-align: top;
     }

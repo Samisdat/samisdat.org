@@ -16,7 +16,7 @@ const Grid = styled.div`
 
 const Side = styled.div`
     border: 1px solid var(--cs-border-default);
-    border-radius: 12px;
+    border-radius: 12px; /* snapshot frame chrome radius, consistent across Panel/Figure/Editor, not on the sm/md/full scale */
     padding: 0.75rem;
     display: grid;
     gap: 0.35rem;
@@ -32,12 +32,12 @@ const Row = styled.div`
 
 const Track = styled.div`
     height: 0.55rem;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--track);
 
     > div {
         height: 100%;
-        border-radius: 999px;
+        border-radius: var(--radius-full);
     }
 `;
 

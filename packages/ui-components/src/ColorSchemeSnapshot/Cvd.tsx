@@ -40,7 +40,7 @@ const Swatches = styled.ol`
     i {
         width: 100%;
         height: 3rem;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         border: 1px solid var(--cs-border-default);
     }
 `;
@@ -62,7 +62,7 @@ const Pairs = styled.ol`
     i {
         width: 1.1rem;
         height: 1.1rem;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--cs-border-default);
     }
 
@@ -101,7 +101,7 @@ export const SnapshotCvd: FC<BlockProps> = props => {
                 }
             />
             <Scroll>
-                <Swatches style={{ background: cs('syntax.background'), padding: '0.75rem', borderRadius: 12 }}>
+                <Swatches style={{ background: cs('syntax.background'), padding: '0.75rem', borderRadius: 12 }}> {/* snapshot frame radius, see ColorSchemeSnapshot/ui.tsx Panel */}
                     {data.inks.map((ink, i) => (
                         <li key={ink}>
                             <i style={{ background: seen[i] }} />

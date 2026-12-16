@@ -4,7 +4,7 @@ export const Inner = styled.div`
     position: relative;
     box-sizing: border-box;
     height: 100%;
-    border-radius: 3cqw;
+    border-radius: 3cqw; /* cqw: scales with the flip-card container, not a fixed token */
     background: var(--color-surface-emphasis);
     color: var(--color-text-default);
     overflow: hidden;
