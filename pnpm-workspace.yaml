@@ -28,11 +28,11 @@ catalog:
   # React ecosystem - shared across all packages
   react: ^19.3.1
   react-dom: ^19.3.1
-  '@types/react': ^19.3.3
+  '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
 
   # Next.js
-  next: ^16.5.1
+  next: ^16.5.3
 
   # TypeScript
   typescript: ^6.0.3
@@ -44,7 +44,7 @@ catalog:
   '@wyw-in-js/vite': ^2.8.0
 
   # Prettier
-  prettier: ^3.10.2
+  prettier: ^3.10.3
   prettier-plugin-multiline-arrays: ^4.1.11
   prettier-plugin-organize-imports: ^4.3.0
 
@@ -61,13 +61,13 @@ catalog:
   # Shared utils
   normalize.css: ^8.0.1
   fs-extra: ^11.4.1
-  '@types/node': ^26.6.11
+  '@types/node': ^26.6.12
 
   # Testing
   vitest: ^5.1.2
   '@vitest/browser-playwright': ^5.1.2
   '@vitest/coverage-v8': ^5.1.2
-  playwright: ^1.65.2
+  playwright: ^1.66.0
   '@testing-library/react': ^16.3.0
   '@testing-library/dom': ^10.4.0
   happy-dom: ^21.0.4
