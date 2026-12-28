@@ -104,6 +104,7 @@ const baseComponents = {
     DemoParallaxHillsHybrid: ClientDemos.DemoParallaxHillsHybrid,
     DemoParallaxHillsScroll: ClientDemos.DemoParallaxHillsScroll,
     DemoParallaxScroll: ClientDemos.DemoParallaxScroll,
+    DemoRobotArm: ClientDemos.DemoRobotArm,
     DemoSmilDisc: ClientDemos.DemoSmilDisc,
     DemoSmilCrank: ClientDemos.DemoSmilCrank,
     DemoSmilCrankFormula: ClientDemos.DemoSmilCrankFormula,

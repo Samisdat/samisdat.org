@@ -103,6 +103,7 @@ const demoRegistry = {
         })),
     DemoParallaxScroll: () =>
         import('@samisdat/ui-components/Demo/Parallax/Scroll').then(mod => ({ default: mod.DemoParallaxScroll })),
+    DemoRobotArm: () => import('@samisdat/ui-components/Demo/RobotArm').then(mod => ({ default: mod.DemoRobotArm })),
 } as const satisfies Record<string, DemoLoader>;
 
 /**
@@ -154,3 +155,4 @@ export const DemoParallaxCirclesScroll = demos.DemoParallaxCirclesScroll;
 export const DemoParallaxHillsHybrid = demos.DemoParallaxHillsHybrid;
 export const DemoParallaxHillsScroll = demos.DemoParallaxHillsScroll;
 export const DemoParallaxScroll = demos.DemoParallaxScroll;
+export const DemoRobotArm = demos.DemoRobotArm;
