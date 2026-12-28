@@ -17,7 +17,7 @@
   "embeddedLanguageFormatting": "auto",
   "singleAttributePerLine": true,
   "sortPackageJson": false,
-  "ignorePatterns": ["**/generated/**"],
+  "ignorePatterns": ["**/generated/**", "**/vendor/**"],
   "sortImports": {
     "groups": [
       "side_effect",

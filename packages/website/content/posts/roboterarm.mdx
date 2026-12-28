@@ -1,0 +1,127 @@
+---
+title: Der Roboterarm von Fumadocs
+date: 2026-12-28T00:00:00.000Z
+published: false
+description: Auf der Landingpage von Fumadocs zeigte ein paar Wochen lang ein Roboterarm mit einem Bleistift auf den Mauszeiger. Wie er das macht, mit zwei Winkeln, einer Schiene und ein paar Federn.
+---
+
+Ende Oktober 2026 hat [Fumadocs](https://github.com/fuma-nama/fumadocs) eine neue Landingpage bekommen, und da stand ein Roboterarm drauf, der mit einem Bleistift dem Mauszeiger hinterherfährt.
+Anfang Dezember war er nach dem nächsten Redesign schon wieder weg.
+
+Dafür ist er zu schön. Hier ist er:
+
+<DemoRobotArm />
+
+Der Arm ist von [Fuma Nama](https://github.com/fuma-nama), nicht von mir. Der Code steht unter MIT-Lizenz, darum darf ich ihn hier zeigen: Es ist der Originalcode aus dem [Stand vom 27. November](https://github.com/fuma-nama/fumadocs/tree/5096d7931485ab41bbffcfdf7acff8d594fd4d53/apps/docs/app/%5Blang%5D/%28landing%29/sections/write), samt Originalfarben.
+
+Auf einem schmalen Bildschirm gibt es keinen Platz für die große Geste. Da fährt der Arm zusammengeklappt an der Seite mit, wenn Du scrollst. Auch das ist im Original so.
+
+## Zwei Knochen und ein Dreieck
+
+Der Arm hat eine Schulter, einen Ellbogen und eine Spitze. Oberarm und Stift sind immer gleich lang.
+Die Frage ist also: Welche Winkel brauchen Schulter und Ellbogen, damit die Spitze am Mauszeiger landet?
+
+Das heißt inverse Kinematik und klingt schlimmer, als es ist. Hier ist derselbe Arm mit Röntgenblick:
+
+<DemoRobotArm skeleton />
+
+Oberarm, Stift und die gestrichelte Linie von der Schulter zur Spitze sind ein Dreieck, und von dem sind alle drei Seiten bekannt.
+Den Rest erledigt der Kosinussatz aus der Schule:
+
+```ts scholion:clamp=clamp#1 scholion:shoulder=Math.atan2 scholion:side=bend#2
+function reachTo(x, y, bend, l1, l2) {
+    // so weit ist das Ziel von der Schulter weg
+    const d = clamp(Math.hypot(x, y), Math.abs(l1 - l2) + 0.5, l1 + l2 - 0.5);
+    // Winkel an der Schulter, zwischen Oberarm und Ziel
+    const a = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d));
+    // Winkel am Ellbogen
+    const inner = Math.acos((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2));
+
+    return [Math.atan2(y, x) - bend * a, bend * (Math.PI - inner)];
+}
+```
+
+[`atan2`](#shoulder) liefert die Richtung zum Ziel. Davon geht der Winkel an der Schulter ab, weil der Oberarm ja nicht direkt aufs Ziel zeigt, sondern einen Umweg über den Ellbogen macht.
+
+Für jedes Ziel gibt es zwei Lösungen: Ellbogen links oder Ellbogen rechts. [`bend`](#side) ist 1 oder -1 und sucht eine aus. Fahr oben mit der Maus über die Schiene, dann klappt der Arm um.
+
+Und [`clamp`](#clamp) fängt die Ziele ab, die zu weit weg oder zu nah dran sind. Ohne das gäbe es kein Dreieck, `acos` würde `NaN` liefern und der Arm wäre weg.
+
+## Die Schiene
+
+Mit Schulter und Ellbogen ist die Aufgabe eigentlich gelöst. Die Schiene ist eine Achse mehr, als es bräuchte, und damit gibt es auf einmal unendlich viele Lösungen: Der Schlitten kann fast überall stehen, die Winkel gleichen es aus.
+
+Das Original löst das über den Ellbogen, der sich bei 100 Grad am wohlsten fühlt. Also wird rückwärts gerechnet, wo der Schlitten dafür stehen muss:
+
+```ts
+const r = span(AIMED); // Abstand Schulter–Spitze bei 100° im Ellbogen
+const h = Math.abs(y - rail.y);
+const reach = Math.sqrt(Math.max(0, r * r - h * h));
+const carriage = clamp(x + Math.max(60 * scale, reach), rail.start, rail.end);
+```
+
+`span` ist nochmal der Kosinussatz, nur andersrum, und danach kommt Pythagoras.
+Erst wenn der Schlitten am Ende der Schiene ansteht, muss der Ellbogen aus seiner Komfortzone. Das kannst Du oben am Winkel γ ablesen.
+
+## Federn statt Easing
+
+Bis hierhin würde der Arm am Mauszeiger kleben. Dass er schwer aussieht, liegt an den Federn: Schlitten, Schulter und Ellbogen haben jeweils eine eigene.
+
+```ts
+speed += (stiff * stiff * (target - value) - 2 * stiff * speed) * dt;
+speed = clamp(speed, -top, top);
+value += speed * dt;
+```
+
+Der erste Teil zieht zum Ziel, der zweite bremst. Der Faktor 2 ist die kritische Dämpfung: so schnell wie möglich ankommen, ohne überzuschwingen.
+
+Eine CSS-Transition mit Easing braucht einen Start, ein Ende und eine Dauer. Der Mauszeiger hat nichts davon, das Ziel ändert sich ständig. Eine Feder kennt nur, wo sie ist, wie schnell sie ist und wo sie hinwill. Ein neues Ziel mitten in der Bewegung ist ihr egal.
+
+Die Höchstgeschwindigkeit ist das, was den Arm nach Maschine aussehen lässt.
+
+## Der Stift ist näher dran
+
+Die Seite ist bei `z = 0`, der Stift schwebt darüber und die Kamera hängt 4000 Pixel hoch. Was höher ist, wird größer und rutscht vom Punkt unter der Kamera nach außen.
+Rechnet man die Winkel einfach für die Mausposition aus, zeigt der Stift also knapp daneben. Deshalb wird das Ziel vorher zurückgerechnet:
+
+```ts
+const k = CAMERA / (CAMERA - z);
+const x = foot.x + (cursor.x - foot.x) / k;
+const y = foot.y + (cursor.y - foot.y) / k;
+```
+
+Das macht hier höchstens ein paar Pixel aus. Aber beim Zeigen sieht man ein paar Pixel.
+
+## Nicht drüberkratzen
+
+Auf der Landingpage lagen unter dem Arm Buttons, und der Stift durfte sie nicht verdecken. Zum Ausprobieren brauchst Du eine Maus und einen breiten Bildschirm:
+
+<DemoRobotArm obstacles={['Kaffee', 'Tastatur', 'Katze']} />
+
+Kommt der Stift einem Hindernis in die Quere, richtet er sich auf. Von oben gesehen wird er dadurch kürzer:
+
+```ts
+for (let l = 0; l <= length; l += 4) {
+    if (blocked(elbow.x + dx * (wrist + l), elbow.y + dy * (wrist + l)))
+        return Math.acos(clamp((l - 4) / length, 0, 1));
+}
+return 0;
+```
+
+In Schritten von 4 Pixeln am Stift entlang, bis etwas im Weg ist. Der Arkuskosinus sagt dann, wie steil der Stift stehen muss, damit er genau davor aufhört.
+
+Bei schnellen Schwüngen hebt er sich auch ohne Hindernis ein bisschen, je schneller, desto mehr.
+
+## Und wer malt das?
+
+Kein three.js. Der Arm besteht aus Kästen, Zylindern, Sechskantprismen und Kugeln, und ein eigener kleiner Renderer zeichnet sie mit WebGL2: ein Draw Call pro Grundform, ein Durchgang für den Schatten, einer für die Teile und einer für die Konturen.
+
+Der Look entsteht im Shader. Graustufen gibt es nicht, nur Papier und Tinte. Halbtöne werden mit einer 8×8-Bayer-Matrix gerastert, wie früher auf Displays mit zwei Farben. Das Raster klebt dabei an den Teilen und nicht am Bildschirm, sonst würde es beim Bewegen flimmern.
+
+## Was fehlt
+
+Im Original hat der Arm gearbeitet: Eine MDX-Datei wurde eingetippt, und er hat sie Block für Block in die fertige Seite verwandelt. Auf dem Schlitten fuhr außerdem eine kleine Figur mit Fernbedienung mit. Beides habe ich weggelassen, hier geht es nur um den Arm.
+
+Renderer und Bauplan des Arms sind unverändert übernommen. Neu zusammengesetzt ist nur das Stück, das ihn der Maus folgen lässt.
+
+Fumadocs ist [MIT-lizenziert](/licenses/fumadocs.txt), Copyright (c) 2023 Fuma.

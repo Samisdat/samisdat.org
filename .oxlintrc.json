@@ -4,6 +4,7 @@
     "**/Buildings/**",
     "**/codesandboxes/**",
     "**/generated/**",
+    "**/vendor/**",
     "**/dist/**",
     "**/__tests__/**",
     "**/*.test.*",
