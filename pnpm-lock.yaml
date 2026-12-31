@@ -22,11 +22,11 @@ catalogs:
       specifier: ^3.5.0
       version: 3.5.0
     '@linaria/core':
-      specifier: ^8.5.1
-      version: 8.5.1
+      specifier: ^8.5.2
+      version: 8.5.2
     '@linaria/react':
-      specifier: ^8.5.1
-      version: 8.5.1
+      specifier: ^8.5.2
+      version: 8.5.2
     '@testing-library/dom':
       specifier: ^10.4.0
       version: 10.4.2
@@ -49,11 +49,11 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
     '@wyw-in-js/nextjs':
-      specifier: ^2.8.1
-      version: 2.8.1
+      specifier: ^2.9.0
+      version: 2.9.0
     '@wyw-in-js/vite':
-      specifier: ^2.8.1
-      version: 2.8.1
+      specifier: ^2.9.0
+      version: 2.9.0
     fs-extra:
       specifier: ^11.4.1
       version: 11.4.1
@@ -323,7 +323,7 @@ importers:
         version: 5.3.1
       '@linaria/react':
         specifier: 'catalog:'
-        version: 8.5.1(react@19.3.1)(supports-color@11.0.0)
+        version: 8.5.2(react@19.3.1)(supports-color@11.0.0)
       '@samisdat/codeprose':
         specifier: workspace:*
         version: link:../codeprose
@@ -380,7 +380,7 @@ importers:
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       '@wyw-in-js/vite':
         specifier: 'catalog:'
-        version: 2.8.1(supports-color@11.0.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
+        version: 2.9.0(supports-color@11.0.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
       culori:
         specifier: ^4.0.2
         version: 4.0.2
@@ -441,10 +441,10 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@linaria/core':
         specifier: 'catalog:'
-        version: 8.5.1(supports-color@11.0.0)
+        version: 8.5.2(supports-color@11.0.0)
       '@linaria/react':
         specifier: 'catalog:'
-        version: 8.5.1(react@19.3.1)(supports-color@11.0.0)
+        version: 8.5.2(react@19.3.1)(supports-color@11.0.0)
       '@samisdat/color-scheme':
         specifier: workspace:*
         version: link:../color-scheme
@@ -634,10 +634,10 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@linaria/core':
         specifier: 'catalog:'
-        version: 8.5.1(supports-color@11.0.0)
+        version: 8.5.2(supports-color@11.0.0)
       '@linaria/react':
         specifier: 'catalog:'
-        version: 8.5.1(react@19.3.1)(supports-color@11.0.0)
+        version: 8.5.2(react@19.3.1)(supports-color@11.0.0)
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1(supports-color@11.0.0)
@@ -661,7 +661,7 @@ importers:
         version: 2.0.1(next@16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@wyw-in-js/nextjs':
         specifier: 'catalog:'
-        version: 2.8.1(next@16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))
+        version: 2.9.0(next@16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))
       fs-extra:
         specifier: 'catalog:'
         version: 11.4.1
@@ -1716,12 +1716,12 @@ packages:
   '@lezer/lr@1.4.10':
     resolution: {integrity: sha512-rnCpTIBafOx4mRp43xOxDJbFipJm/c0cia/V5TiGlhmMa+wsSdoGmUN3w5Bqrks/09Q/D4tNAmWaT8p6NRi77A==}
 
-  '@linaria/core@8.5.1':
-    resolution: {integrity: sha512-Emt7jWdjXnohxLAs+0kR7JgyfzOfMau0uqAMvpI+Pt15ZNv7qOv1MN0FsFrgMBOKVrdWZsHmoBSJPEH9DZ1OQA==}
+  '@linaria/core@8.5.2':
+    resolution: {integrity: sha512-In1fLXVXD+ied8HWNucZBBCrJEJh99WsfSBbZiOVNk9lXw7I6wWAs7Ue/zm9VQce8Mvd34rMt0SahlxmNw9AlQ==}
     engines: {node: '>=22.12.0'}
 
-  '@linaria/react@8.5.1':
-    resolution: {integrity: sha512-pIn6560fAUrelfodVK/CAB94cwquyuRD3tDV62oqmKtBq3mqmZu7g+b66G4YznNq6dW9cWsH6D4/yvSqzb2Ztg==}
+  '@linaria/react@8.5.2':
+    resolution: {integrity: sha512-AH8dZPnRStwRe0bgfiHBoszgM2nTgAKTq1NuNqkyLKFfo0kXyBIHMOGJqRcwGV2uqUQJ7dkWT8A7AXKifFjEqA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       react: '>=16'
@@ -3618,8 +3618,8 @@ packages:
   '@webassemblyjs/wast-printer@1.14.1':
     resolution: {integrity: sha512-kPSSXE6De1XOR820C90RIo2ogvZG+c3KiHzqUoO/F34Y2shGzesfqv7o57xrxovZJH/MetF5UjroJ/R/3isoiw==}
 
-  '@wyw-in-js/nextjs@2.8.1':
-    resolution: {integrity: sha512-YFcXAlmf5fMItAyDgWqhKo1xhlaep8pG0wGse5wnuZ+kI6lPZ2HKN0rf96qRnSEZniPeKMIAtz8Sm3mtBJAxbw==}
+  '@wyw-in-js/nextjs@2.9.0':
+    resolution: {integrity: sha512-LCLA67AxMnitfwgggLsAc4VELJW4AeSnmE/AJvKK2LGhGbYhuCApoAr2eMp/IxR1tVPZKHgtQkKwo/5aUBEf7Q==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       next: '>=13.0.0'
@@ -3633,22 +3633,22 @@ packages:
     resolution: {integrity: sha512-lxvwgwVNA7AOvi+B0XFndGaSCpzuTr1+DmzQPyggFd0voLr0HXOzB+HN7aFePAD/XUaQzq+gj3wuIAGyjnrh/A==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/transform@2.8.1':
-    resolution: {integrity: sha512-J9jsNSekPfvRKqRy+nQeHxkxcwQSjCSwE0tLRbIq/wauXNXaNpJJUs8ePn9zG1F9uVtdpHVMbmsZrHdEXiSj6Q==}
+  '@wyw-in-js/transform@2.9.0':
+    resolution: {integrity: sha512-LM4VwQw3InuNVthVbxI2W1x275yxQVqn6lYdAkOagDF0YGXItcNxyZHeOInlWFVuCkA+Mae3yvJMBtl3/e9zeg==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/turbopack-loader@2.8.1':
-    resolution: {integrity: sha512-icBOZOxMpT33TSJM+P8qoSX7YipL7sTDFBH4a+E012Q6O4WOMXu7zppJXAu7+6VVMuXXssek8fliGKocbKXseA==}
+  '@wyw-in-js/turbopack-loader@2.9.0':
+    resolution: {integrity: sha512-2sbDdgYHeaVgigFAUHbiLjGLeP6WgqMVyXxs2003Y4pSCflCrRQ6L6UKHlqzYBlCLUPfg8OPJJrxJCr4TgXCZQ==}
     engines: {node: '>=22.0.0'}
 
-  '@wyw-in-js/vite@2.8.1':
-    resolution: {integrity: sha512-K0J7tV5+Q9kHB8g77oHjhip3zZZaazhD++gvslpMcm4PGJ2KW7r5SWaUu2hPrDCCAf5nFMMg0KXD9NZ+zBIaNA==}
+  '@wyw-in-js/vite@2.9.0':
+    resolution: {integrity: sha512-x8KR4del1yPxoayeOcmnRGZ4X2CeTu/+rtOevzDKJfyCqvf5t+tiwR2bSJQ+nNUYruDzSX/VWXnL8vT2YHbXCw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       vite: ^7.1.0
 
-  '@wyw-in-js/webpack-loader@2.8.1':
-    resolution: {integrity: sha512-WLwU+Sdhna5t5rDkdJYrJa1YKkH8iXzVpOMjpDqNi7EDm9mJiiyYXiB2UjINHVF1PVcRIyyx9M+cBGJTdo2CeA==}
+  '@wyw-in-js/webpack-loader@2.9.0':
+    resolution: {integrity: sha512-G7HKtoxKqHrqPSMZUOFs9yJqT4pFPYaCZiVhX9i0gjLi41PkLfc8kaR9LJWtVFOJrEgwLT70MBfXORbAwKirzQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       webpack: ^5.76.0
@@ -7004,16 +7004,16 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.3
 
-  '@linaria/core@8.5.1(supports-color@11.0.0)':
+  '@linaria/core@8.5.2(supports-color@11.0.0)':
     dependencies:
       '@wyw-in-js/processor-utils': 2.8.0(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@linaria/react@8.5.1(react@19.3.1)(supports-color@11.0.0)':
+  '@linaria/react@8.5.2(react@19.3.1)(supports-color@11.0.0)':
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
-      '@linaria/core': 8.5.1(supports-color@11.0.0)
+      '@linaria/core': 8.5.2(supports-color@11.0.0)
       '@wyw-in-js/processor-utils': 2.8.0(supports-color@11.0.0)
       '@wyw-in-js/shared': 2.8.0(supports-color@11.0.0)
       minimatch: 11.0.9
@@ -8354,11 +8354,11 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@xtuc/long': 4.2.2
 
-  '@wyw-in-js/nextjs@2.8.1(next@16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))':
+  '@wyw-in-js/nextjs@2.9.0(next@16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))':
     dependencies:
       '@wyw-in-js/shared': 2.8.0(supports-color@11.0.0)
-      '@wyw-in-js/turbopack-loader': 2.8.1(supports-color@11.0.0)(typescript@6.0.3)
-      '@wyw-in-js/webpack-loader': 2.8.1(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))
+      '@wyw-in-js/turbopack-loader': 2.9.0(supports-color@11.0.0)(typescript@6.0.3)
+      '@wyw-in-js/webpack-loader': 2.9.0(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))
       next: 16.5.3(@babel/core@8.0.6)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       webpack: 5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12))
     transitivePeerDependencies:
@@ -8381,7 +8381,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@wyw-in-js/transform@2.8.1(supports-color@11.0.0)(typescript@6.0.3)':
+  '@wyw-in-js/transform@2.9.0(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/trace-mapping': 0.3.31
@@ -8402,10 +8402,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wyw-in-js/turbopack-loader@2.8.1(supports-color@11.0.0)(typescript@6.0.3)':
+  '@wyw-in-js/turbopack-loader@2.9.0(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@wyw-in-js/shared': 2.8.0(supports-color@11.0.0)
-      '@wyw-in-js/transform': 2.8.1(supports-color@11.0.0)(typescript@6.0.3)
+      '@wyw-in-js/transform': 2.9.0(supports-color@11.0.0)(typescript@6.0.3)
       source-map: 0.7.6
     transitivePeerDependencies:
       - bufferutil
@@ -8413,10 +8413,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wyw-in-js/vite@2.8.1(supports-color@11.0.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))':
+  '@wyw-in-js/vite@2.9.0(supports-color@11.0.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@wyw-in-js/shared': 2.8.0(supports-color@11.0.0)
-      '@wyw-in-js/transform': 2.8.1(supports-color@11.0.0)(typescript@6.0.3)
+      '@wyw-in-js/transform': 2.9.0(supports-color@11.0.0)(typescript@6.0.3)
       vite: 7.3.8(@types/node@26.6.12)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
@@ -8424,10 +8424,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wyw-in-js/webpack-loader@2.8.1(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))':
+  '@wyw-in-js/webpack-loader@2.9.0(supports-color@11.0.0)(typescript@6.0.3)(webpack@5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12)))':
     dependencies:
       '@wyw-in-js/shared': 2.8.0(supports-color@11.0.0)
-      '@wyw-in-js/transform': 2.8.1(supports-color@11.0.0)(typescript@6.0.3)
+      '@wyw-in-js/transform': 2.9.0(supports-color@11.0.0)(typescript@6.0.3)
       webpack: 5.111.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12))
     transitivePeerDependencies:
       - bufferutil
