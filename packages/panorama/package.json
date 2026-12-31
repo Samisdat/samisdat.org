@@ -80,7 +80,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "tsup": "^9.0.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
